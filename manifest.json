@@ -1,0 +1,45 @@
+{
+  "name": "Newsoyes Hub",
+  "team": "Team Newsoyes",
+  "version": "3.8.0",
+  "builtAt": "2026-12-16 10:49:25",
+  "bundle": "dist/NewsoyesHub.luau",
+  "coreModules": [
+    "core/maid.luau",
+    "core/i18n.luau",
+    "core/config.luau",
+    "core/registry.luau",
+    "core/themes.luau",
+    "core/hud_overlay.luau",
+    "core/webhook.luau",
+    "core/companion.luau",
+    "core/universal_features.luau",
+    "core/launcher.luau"
+  ],
+  "games": [
+    {
+      "id": "operation_zday",
+      "name": "Operation Z-Day",
+      "category": "Shooter / Simulator",
+      "version": "3.8.0",
+      "universeId": 10774046818,
+      "module": "games/operation_zday.luau"
+    },
+    {
+      "id": "voxel_wars",
+      "name": "Voxel Wars",
+      "category": "Shooter / PvP",
+      "version": "3.8.0",
+      "universeId": 10773416193,
+      "module": "games/voxel_wars.luau"
+    },
+    {
+      "id": "universal",
+      "name": "Universal Hub",
+      "category": "Universal",
+      "version": "3.8.0",
+      "universeId": null,
+      "module": "games/universal.luau"
+    }
+  ]
+}

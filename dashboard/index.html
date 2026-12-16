@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Newsoyes Hub v3.8 — Companion Dashboard</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0d1426;
+      --card: #121c33;
+      --border: rgba(0, 229, 255, 0.16);
+      --cyan: #00e5ff;
+      --violet: #7c4dff;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ff3b5c;
+      --text: #e8f4ff;
+      --muted: #8ea3c2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(124, 77, 255, 0.16), transparent 40%),
+        radial-gradient(circle at 88% 12%, rgba(0, 229, 255, 0.14), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px; padding: 18px 22px; margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(18, 28, 51, 0.92), rgba(12, 19, 38, 0.92));
+      border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .crown {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      display: grid; place-items: center; font-size: 22px;
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.35);
+    }
+    .brand h1 { font-size: 20px; font-weight: 700; letter-spacing: 0.3px; }
+    .brand p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill {
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+    .pill.live { border-color: rgba(34, 197, 94, 0.45); color: #86efac; }
+    .pill.live .dot { background: var(--green); box-shadow: 0 0 10px var(--green); }
+    .pill.zone { border-color: rgba(124, 77, 255, 0.5); color: #c4b5fd; }
+    .grid-4 {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px; margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 18px; position: relative; overflow: hidden;
+    }
+    .kpi::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet));
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+    .kpi-value { font-size: 26px; font-weight: 700; margin-top: 6px; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .progress-wrap {
+      width: 100%; height: 7px; background: rgba(255,255,255,0.08);
+      border-radius: 999px; margin-top: 10px; overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%; width: 0%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet));
+      transition: width 0.4s ease;
+    }
+    .main-grid {
+      display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px;
+    }
+    @media (max-width: 860px) { .main-grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .card h2 {
+      font-size: 15px; font-weight: 700; display: flex; align-items: center;
+      justify-content: space-between; color: var(--text);
+    }
+    .card h2 span { font-size: 12px; font-weight: 500; color: var(--muted); }
+    canvas {
+      width: 100%; height: 200px; border-radius: 10px;
+      background: rgba(7, 11, 20, 0.7); border: 1px solid rgba(255,255,255,0.05);
+    }
+    .toggles-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 10px;
+    }
+    .toggle-item {
+      background: var(--card); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 12px; padding: 11px 13px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      cursor: pointer; transition: border-color 0.2s, transform 0.1s;
+    }
+    .toggle-item:hover { border-color: rgba(0, 229, 255, 0.45); }
+    .toggle-item.on { border-color: rgba(0, 229, 255, 0.55); background: rgba(0, 229, 255, 0.08); }
+    .toggle-name { font-size: 13px; font-weight: 600; }
+    .switch {
+      width: 38px; height: 21px; border-radius: 999px; background: #26324d;
+      position: relative; flex-shrink: 0; transition: background 0.2s;
+    }
+    .switch::after {
+      content: ""; position: absolute; top: 3px; left: 3px; width: 15px; height: 15px;
+      border-radius: 50%; background: #fff; transition: transform 0.2s;
+    }
+    .toggle-item.on .switch { background: linear-gradient(90deg, var(--cyan), var(--violet)); }
+    .toggle-item.on .switch::after { transform: translateX(17px); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    button.btn {
+      flex: 1 1 150px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.15), rgba(124, 77, 255, 0.18));
+      color: var(--text); font-weight: 600; font-size: 13px; cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.2s;
+    }
+    button.btn:hover { box-shadow: 0 0 16px rgba(0, 229, 255, 0.28); transform: translateY(-1px); }
+    button.btn:active { transform: translateY(0); }
+    .log-list {
+      max-height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
+      font-size: 12.5px;
+    }
+    .log-row {
+      padding: 9px 11px; border-radius: 9px; background: var(--card);
+      border-left: 3px solid var(--cyan); display: flex; justify-content: space-between; gap: 10px;
+    }
+    .log-row.rebirth { border-left-color: var(--violet); }
+    .log-row.cmd { border-left-color: var(--green); }
+    .log-row.disconnect { border-left-color: var(--red); }
+    .log-time { color: var(--muted); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="crown">👑</div>
+        <div>
+          <h1>Newsoyes Hub v3.8 — Companion Dashboard</h1>
+          <p id="subHeader">Team Newsoyes • Real-Time Telemetry &amp; Remote Control</p>
+        </div>
+      </div>
+      <div class="badges">
+        <div id="statusPill" class="pill"><span class="dot"></span><span id="statusText">WAITING FOR ROBLOX</span></div>
+        <div id="zonePill" class="pill zone">ZONE: --</div>
+        <div id="perfPill" class="pill">FPS: -- • PING: --ms</div>
+      </div>
+    </header>
+
+    <section class="grid-4">
+      <div class="kpi">
+        <div class="kpi-label">Rebirths</div>
+        <div id="kpiRebirths" class="kpi-value">-- / --</div>
+        <div id="kpiRebirthsSub" class="kpi-sub">Session: +0</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Strength Level</div>
+        <div id="kpiLevel" class="kpi-value">-- / --</div>
+        <div id="kpiEta" class="kpi-sub">ETA: --</div>
+        <div class="progress-wrap"><div id="levelBar" class="progress-bar"></div></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Strength &amp; Speed</div>
+        <div id="kpiStrength" class="kpi-value">--</div>
+        <div id="kpiCps" class="kpi-sub">0.00 curls/sec</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Credits • Bells • SP</div>
+        <div id="kpiWallet" class="kpi-value">--</div>
+        <div id="kpiSp" class="kpi-sub">Skill Points: -- • Uptime: 0s</div>
+      </div>
+    </section>
+
+    <section class="main-grid">
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div class="card">
+          <h2>Remote Control <span>สั่งเปิด/ปิดฟีเจอร์ในเกมแบบเรียลไทม์</span></h2>
+          <div id="togglesGrid" class="toggles-grid"></div>
+          <div class="actions">
+            <button class="btn" onclick="sendCmd('rebirth_now')">⚡ Rebirth Now</button>
+            <button class="btn" onclick="sendCmd('claim_rush')">🔥 Claim Free +10x Rush</button>
+            <button class="btn" onclick="sendCmd('claim_all')">🎁 Claim All Rewards</button>
+            <button class="btn" onclick="sendCmd('claim_tree')">🎄 Xmas Tree Gift</button>
+            <button class="btn" onclick="sendCmd('equip_best_implants')">🧬 Auto-Equip Best Implants</button>
+            <button class="btn" onclick="sendCmd('join_mat')">🏋️ Join Gym Mat</button>
+            <button class="btn" onclick="sendCmd('test_webhook')">🔔 Test Discord Webhook</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Live Training Speed Chart <span>Curls / sec (ล่าสุด 120 วินาที)</span></h2>
+          <canvas id="speedChart" width="640" height="200"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Live Event Log <span id="logCount">0 events</span></h2>
+        <div id="logList" class="log-list">
+          <div class="log-row"><span>กำลังรอเชื่อมต่อจาก Roblox Newsoyes Hub...</span><span class="log-time">--:--:--</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const TOGGLE_LABELS = {
+      autoClick: "Auto Click (Gym)",
+      autoRebirth: "Auto Rebirth",
+      autoJoinMat: "Auto-Join Mat",
+      autoClaimFreeRush: "Auto Free +10x Rush",
+      autoSpendSkills: "Auto Skill Tree",
+      autoClaimRewards: "Auto Claim Rewards",
+      autoClaimGuildQuests: "Auto Guild Quests",
+      autoClaimTreeGift: "Auto Xmas Tree Gift",
+      autoSelfRevive: "Auto Self-Revive",
+      autoOpenImplantCases: "Auto Implant Cases",
+      autoLockHighImplants: "Auto-Lock Implants",
+      autoResolveImplantOffer: "Auto-Pick Reforge",
+      autoFarmMaster: "Auto-Farm Master",
+      autoFastForward: "Auto Fast-Forward",
+      autoPickUpgrade: "Smart Upgrade",
+      aimbotEnabled: "PvE Aimbot",
+      rapidFire: "Rapid Fire",
+      forceFullAuto: "Force Full-Auto",
+      fastReload: "Fast Reload",
+      autoReload: "Auto-Reload",
+      autoSwitchWeapon: "Auto-Switch Weapon",
+      autoMelee: "Auto-Melee",
+      instantEquip: "Instant Swap",
+      noWeaponSlow: "No Weapon Slow",
+      fastMelee: "Fast Melee",
+      noRecoil: "No Recoil",
+      noShake: "No Shake",
+      noSpread: "No Spread",
+      autoDodge: "Auto-Dodge",
+      smartKiteEnabled: "Smart Kite 360°",
+      smartKiteAutoInMaster: "Kite in Master",
+      smartQuestLoadout: "Smart Quest Loadout",
+      autoMissionWalk: "Auto-Walk Mission",
+      autoWalkSupply: "Walk Supply",
+      autoInteractF: "Auto-Interact F",
+      zombieEsp: "Zombie ESP",
+      dangerEsp: "Danger/Acid ESP",
+      walkSpeedEnabled: "WalkSpeed",
+      flyEnabled: "Smooth Fly",
+      fullbright: "Fullbright",
+    };
+
+    let ws = null;
+    let historyPoints = [];
+    let currentToggles = {};
+
+    function formatUptime(sec) {
+      sec = Math.max(0, Math.floor(sec || 0));
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      if (h > 0) return `${h}h ${m}m`;
+      if (m > 0) return `${m}m ${s}s`;
+      return `${s}s`;
+    }
+
+    function setConnectedUI(connected) {
+      const pill = document.getElementById("statusPill");
+      const text = document.getElementById("statusText");
+      if (connected) {
+        pill.classList.add("live");
+        text.textContent = "ROBLOX CONNECTED";
+      } else {
+        pill.classList.remove("live");
+        text.textContent = "WAITING FOR ROBLOX";
+      }
+    }
+
+    function renderTelemetry(t) {
+      if (!t) return;
+      document.getElementById("subHeader").textContent =
+        `Team Newsoyes • ${t.player || "-"} (@${t.username || "-"}) • ${t.gameName || "-"} [Profile: ${t.profile || "Default"}]`;
+      document.getElementById("zonePill").textContent = `ZONE: ${t.zone || "--"}`;
+      document.getElementById("perfPill").textContent = `FPS: ${t.fps ?? "--"} • PING: ${t.ping ?? "--"}ms`;
+
+      const s = t.stats || {};
+      if (s.rebirths !== undefined) {
+        document.getElementById("kpiRebirths").textContent = `${s.rebirths} / ${s.maxRebirths}`;
+        const rushStr = (s.rushLeft && s.rushLeft > 0) ? ` • ⚡RUSH ${formatUptime(s.rushLeft)}` : "";
+        document.getElementById("kpiRebirthsSub").textContent = `Session: +${s.sessionRebirths || 0} • ${s.curling ? "Curling" : "Idle"}${rushStr}`;
+        document.getElementById("kpiLevel").textContent = `${s.strengthLevel} / ${s.rebirthAt}`;
+        document.getElementById("kpiEta").textContent = `${s.progressPct || 0}% • ETA: ${s.eta || "--"}`;
+        document.getElementById("levelBar").style.width = `${Math.min(100, s.progressPct || 0)}%`;
+        document.getElementById("kpiStrength").textContent = s.strengthFormatted || "--";
+        const dpsPart = (s.liveDps && s.liveDps > 0) ? ` • DPS: ${s.liveDps.toLocaleString()}/s` : "";
+        document.getElementById("kpiCps").textContent = `${(s.curlsPerSec || 0).toFixed(2)} curls/s • Z: ${s.zombieCount || 0}${dpsPart}`;
+        document.getElementById("kpiWallet").textContent = `${s.creditsFormatted || "0"} Cr`;
+        document.getElementById("kpiSp").textContent = `Bells: ${s.bells || 0} • Imp: ${s.implantCount ?? 0} (Pity ${s.elitePity ?? 0}/50) • SP: ${s.skillPoints || 0} • Up: ${formatUptime(t.uptime)}`;
+      }
+
+      if (t.toggles) {
+        currentToggles = t.toggles;
+        renderToggles();
+      }
+    }
+
+    function renderToggles() {
+      const grid = document.getElementById("togglesGrid");
+      const keys = Object.keys(currentToggles);
+      if (keys.length === 0) {
+        grid.innerHTML = `<div style="color:var(--muted);font-size:13px;">รอรับสถานะสวิตช์จาก Roblox...</div>`;
+        return;
+      }
+      grid.innerHTML = keys.map((k) => {
+        const on = !!currentToggles[k];
+        const label = TOGGLE_LABELS[k] || k;
+        return `
+          <div class="toggle-item ${on ? "on" : ""}" onclick="toggleRemote('${k}')">
+            <span class="toggle-name">${label}</span>
+            <span class="switch"></span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderEvents(events) {
+      const list = document.getElementById("logList");
+      document.getElementById("logCount").textContent = `${events.length} events`;
+      if (!events.length) return;
+      list.innerHTML = events.map((ev) => `
+        <div class="log-row ${ev.kind || ""}">
+          <span>${ev.detail || ""}</span>
+          <span class="log-time">${ev.time || ""}</span>
+        </div>
+      `).join("");
+    }
+
+    function drawChart() {
+      const canvas = document.getElementById("speedChart");
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle grid
+      ctx.strokeStyle = "rgba(255,255,255,0.06)";
+      ctx.lineWidth = 1;
+      for (let i = 1; i <= 4; i++) {
+        const y = (h / 5) * i;
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+
+      if (historyPoints.length < 2) return;
+      const maxVal = Math.max(2.0, ...historyPoints.map((p) => p.cps || 0));
+      const pad = 18;
+
+      const grad = ctx.createLinearGradient(0, 0, w, 0);
+      grad.addColorStop(0, "#00e5ff");
+      grad.addColorStop(1, "#7c4dff");
+
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      historyPoints.forEach((p, idx) => {
+        const x = pad + (idx / Math.max(1, historyPoints.length - 1)) * (w - pad * 2);
+        const y = h - pad - ((p.cps || 0) / maxVal) * (h - pad * 2);
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      // Label latest value
+      const last = historyPoints[historyPoints.length - 1];
+      ctx.fillStyle = "#e8f4ff";
+      ctx.font = "600 12px Segoe UI, sans-serif";
+      ctx.fillText(`Latest: ${(last.cps || 0).toFixed(2)} curls/s  |  FPS: ${last.fps || 0}`, 14, 20);
+    }
+
+    function sendCmd(action, extra = {}) {
+      if (!ws || ws.readyState !== WebSocket.OPEN) return;
+      ws.send(JSON.stringify({ type: "cmd", action, ...extra }));
+    }
+
+    function toggleRemote(key) {
+      const nextVal = !currentToggles[key];
+      currentToggles[key] = nextVal;
+      renderToggles();
+      sendCmd("set_toggle", { key, value: nextVal });
+    }
+
+    let eventBuffer = [];
+
+    function connectWS() {
+      const proto = location.protocol === "https:" ? "wss:" : "ws:";
+      ws = new WebSocket(`${proto}//${location.host}`);
+      ws.onopen = () => {
+        ws.send(JSON.stringify({ type: "web_hello" }));
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const msg = JSON.parse(ev.data);
+          if (msg.type === "snapshot") {
+            setConnectedUI(msg.robloxConnected);
+            if (msg.telemetry) renderTelemetry(msg.telemetry);
+            historyPoints = msg.history || [];
+            eventBuffer = msg.events || [];
+            renderEvents(eventBuffer);
+            drawChart();
+          } else if (msg.type === "telemetry") {
+            setConnectedUI(true);
+            renderTelemetry(msg.telemetry);
+            if (msg.point) {
+              historyPoints.push(msg.point);
+              if (historyPoints.length > 120) historyPoints.shift();
+              drawChart();
+            }
+          } else if (msg.type === "status") {
+            setConnectedUI(msg.robloxConnected);
+            if (msg.event) {
+              eventBuffer.unshift(msg.event);
+              renderEvents(eventBuffer.slice(0, 60));
+            }
+          } else if (msg.type === "event" && msg.event) {
+            eventBuffer.unshift(msg.event);
+            renderEvents(eventBuffer.slice(0, 60));
+          }
+        } catch (_) {}
+      };
+      ws.onclose = () => {
+        setConnectedUI(false);
+        setTimeout(connectWS, 2000);
+      };
+    }
+
+    connectWS();
+  </script>
+</body>
+</html>
