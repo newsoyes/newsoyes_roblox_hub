@@ -323,7 +323,7 @@ async def handle_client(reader: asyncio.StreamReader, writer: asyncio.StreamWrit
             {
                 "ok": True,
                 "team": "Team Newsoyes",
-                "version": "3.10.0",
+                "version": "3.11.0",
                 "robloxConnected": len(STATE.roblox_clients) > 0,
                 "telemetry": STATE.latest_telemetry,
                 "eventsCount": len(STATE.events),
@@ -369,7 +369,7 @@ async def main() -> None:
     server = await asyncio.start_server(handle_client, HOST, PORT)
     lan_ip = get_lan_ip()
     print("=" * 60)
-    print("  Newsoyes Hub v3.10.0 — Web Companion Dashboard Server")
+    print("  Newsoyes Hub v3.11.0 — Web Companion Dashboard Server")
     print("  Team Newsoyes")
     print(f"  PC Browser : http://localhost:{PORT}")
     print(f"  Phone/WiFi : http://{lan_ip}:{PORT}")

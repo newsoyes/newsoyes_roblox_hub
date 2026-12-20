@@ -1,4 +1,4 @@
-# 👑 Newsoyes Hub v3.10.0 (Flagship Edition) — Team Newsoyes
+# 👑 Newsoyes Hub v3.11.0 (Flagship Edition) — Team Newsoyes
 
 แพลตฟอร์มรวมสคริปต์ Roblox แบบ Modular ที่รวม **7 โมดูลเกมไว้ในไฟล์เดียว** พร้อมระบบ **Smart-SHA 1-Line Cloud Loader** (อัปเดตทันทีไม่ติดแคช 5 นาที), **Game Selector Launcher**, **3 ธีมเฉพาะทีม**, **Mini-HUD**, **Multi-Profile JSON Config**, และ **Local WebSocket Companion**
 

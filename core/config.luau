@@ -393,12 +393,18 @@ function Config.ArmTeleportQueue(forceGameId: string?)
 
 	local payload = overrideLine
 		.. 'task.spawn(function()\n'
-		.. '  if not game:IsLoaded() then game.Loaded:Wait() end\n'
-		.. '  task.wait(1.2)\n'
-		.. string.format('  if type(isfile) == "function" and isfile(%q) and type(loadfile) == "function" then\n', AUTOLOAD_BUNDLE_FILE)
-		.. string.format('    local fn = loadfile(%q)\n', AUTOLOAD_BUNDLE_FILE)
-		.. '    if type(fn) == "function" then fn() end\n'
-		.. '  end\n'
+		.. '  pcall(function()\n'
+		.. '    if not game:IsLoaded() then game.Loaded:Wait() end\n'
+		.. '    local plrs = game:GetService("Players")\n'
+		.. '    local t0 = os.clock()\n'
+		.. '    while not plrs.LocalPlayer and (os.clock() - t0) < 10 do task.wait(0.1) end\n'
+		.. '    task.wait(2.4)\n'
+		.. string.format('    if type(isfile) == "function" and isfile(%q) then\n', AUTOLOAD_BUNDLE_FILE)
+		.. '      local fn = nil\n'
+		.. string.format('      if type(readfile) == "function" and type(loadstring) == "function" then\n        local src = readfile(%q)\n        if type(src) == "string" and #src > 100 then fn = loadstring(src, "@NewsoyesAutoload") end\n      elseif type(loadfile) == "function" then\n        fn = loadfile(%q)\n      end\n', AUTOLOAD_BUNDLE_FILE, AUTOLOAD_BUNDLE_FILE)
+		.. '      if type(fn) == "function" then fn() end\n'
+		.. '    end\n'
+		.. '  end)\n'
 		.. 'end)\n'
 
 	pcall(queueFn, payload)

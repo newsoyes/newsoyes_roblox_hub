@@ -31,7 +31,7 @@ function Companion.Attach(maid: any, opts: {
 	local socketConns: { RBXScriptConnection } = {}
 	local connected = false
 	local startClock = os.clock()
-	local hubVersion = opts.version or "3.10.0"
+	local hubVersion = opts.version or "3.11.0"
 
 	local fpsAccum = 0
 	local fpsFrames = 0

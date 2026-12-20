@@ -1,10 +1,19 @@
--- Newsoyes Hub | Core Maid & Lifecycle Manager
--- จัดการ Connections, Drawing, Table Overrides, และ Loops อย่างสะอาดไม่ให้ค้างหรือซ้อนกัน
+-- Newsoyes Hub | Core Maid & Anti-Crash Lifecycle Manager
+-- จัดการ Connections, RenderSteps, Drawing, Table Overrides, และ Loops อย่างปลอดภัย
+-- มาพร้อม pcall Guard + Error Circuit Breaker + Drawing Handle Cap เพื่อกันเกมค้างหรือ Crash
 
 local RunService = game:GetService("RunService")
 
 local Maid = {}
 Maid.__index = Maid
+
+local MAX_DRAWINGS_PER_MAID = 360
+
+local function ensureIdentity()
+	if type(setthreadidentity) == "function" then
+		pcall(setthreadidentity, 8)
+	end
+end
 
 type MaidObject = typeof(setmetatable({} :: {
 	_alive: boolean,
@@ -14,6 +23,7 @@ type MaidObject = typeof(setmetatable({} :: {
 	_overrides: { { tbl: any, key: any, original: any } },
 	_cleanups: { () -> () },
 	_liveState: any,
+	_errorCount: number,
 }, Maid))
 
 function Maid.new(liveState: any?): MaidObject
@@ -25,6 +35,7 @@ function Maid.new(liveState: any?): MaidObject
 		_overrides = {},
 		_cleanups = {},
 		_liveState = liveState,
+		_errorCount = 0,
 	}, Maid)
 	return self
 end
@@ -34,17 +45,51 @@ function Maid:IsAlive(): boolean
 		return false
 	end
 	if type(self._liveState) == "table" and type(self._liveState.alive) == "function" then
-		return self._liveState.alive()
+		local ok, res = pcall(self._liveState.alive)
+		return ok and res == true
 	end
 	return true
 end
 
+function Maid:GetErrorCount(): number
+	return self._errorCount
+end
+
+function Maid:GetDrawingCount(): number
+	return #self._drawings
+end
+
 function Maid:Connect(signal: RBXScriptSignal, fn: (...any) -> ()): RBXScriptConnection
+	local consecErrs = 0
+	local pauseUntil = 0
+	local lastWarnAt = 0
+
 	local conn = signal:Connect(function(...)
 		if not self:IsAlive() then
 			return
 		end
-		fn(...)
+		if pauseUntil > 0 then
+			if os.clock() < pauseUntil then
+				return
+			end
+			pauseUntil = 0
+		end
+		local ok, err = pcall(fn, ...)
+		if ok then
+			consecErrs = 0
+		else
+			self._errorCount += 1
+			consecErrs += 1
+			local now = os.clock()
+			if now - lastWarnAt >= 5.0 then
+				lastWarnAt = now
+				warn("[Newsoyes Shield] Signal error isolated:", tostring(err))
+			end
+			if consecErrs >= 12 then
+				pauseUntil = now + 0.5
+				consecErrs = 0
+			end
+		end
 	end)
 	table.insert(self._connections, conn)
 	return conn
@@ -54,11 +99,40 @@ function Maid:BindRenderStep(name: string, priority: number, fn: (number) -> ())
 	pcall(function()
 		RunService:UnbindFromRenderStep(name)
 	end)
+
+	local consecErrs = 0
+	local pauseUntil = 0
+	local lastWarnAt = 0
+
 	RunService:BindToRenderStep(name, priority, function(dt: number)
 		if not self:IsAlive() then
+			pcall(function()
+				RunService:UnbindFromRenderStep(name)
+			end)
 			return
 		end
-		fn(dt)
+		if pauseUntil > 0 then
+			if os.clock() < pauseUntil then
+				return
+			end
+			pauseUntil = 0
+		end
+		local ok, err = pcall(fn, dt)
+		if ok then
+			consecErrs = 0
+		else
+			self._errorCount += 1
+			consecErrs += 1
+			local now = os.clock()
+			if now - lastWarnAt >= 5.0 then
+				lastWarnAt = now
+				warn("[Newsoyes Shield] RenderStep '" .. name .. "' error isolated:", tostring(err))
+			end
+			if consecErrs >= 10 then
+				pauseUntil = now + 0.5
+				consecErrs = 0
+			end
+		end
 	end)
 	table.insert(self._renderSteps, name)
 end
@@ -70,6 +144,12 @@ function Maid:Add(fn: () -> ())
 end
 
 function Maid:AddDrawing(drawType: string, props: { [string]: any }?): any
+	if not self._alive then
+		return nil
+	end
+	if #self._drawings >= MAX_DRAWINGS_PER_MAID then
+		return nil
+	end
 	if typeof(Drawing) ~= "table" or type(Drawing.new) ~= "function" then
 		return nil
 	end
@@ -148,6 +228,7 @@ function Maid:Spawn(fn: (MaidObject) -> ())
 	task.spawn(function()
 		local ok, err = pcall(fn, self)
 		if not ok and self._alive then
+			self._errorCount += 1
 			warn("[Newsoyes Maid] Task error:", err)
 		end
 	end)
@@ -158,7 +239,9 @@ function Maid:Destroy()
 		return
 	end
 	self._alive = false
+	ensureIdentity()
 
+	-- 1) Unbind render loops & disconnect signals FIRST so nothing touches Drawings during teardown
 	for _, stepName in ipairs(self._renderSteps) do
 		pcall(function()
 			RunService:UnbindFromRenderStep(stepName)
@@ -175,6 +258,7 @@ function Maid:Destroy()
 	end
 	table.clear(self._connections)
 
+	-- 2) Restore game table overrides before removing visuals
 	for i = #self._overrides, 1, -1 do
 		local entry = self._overrides[i]
 		pcall(function()
@@ -183,6 +267,7 @@ function Maid:Destroy()
 	end
 	table.clear(self._overrides)
 
+	-- 3) Remove native Drawing handles cleanly
 	for _, obj in ipairs(self._drawings) do
 		pcall(function()
 			obj.Visible = false
@@ -191,6 +276,7 @@ function Maid:Destroy()
 	end
 	table.clear(self._drawings)
 
+	-- 4) Run custom cleanup callbacks
 	for i = #self._cleanups, 1, -1 do
 		pcall(self._cleanups[i])
 	end

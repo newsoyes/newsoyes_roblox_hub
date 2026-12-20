@@ -1,8 +1,8 @@
 {
   "name": "Newsoyes Hub",
   "team": "Team Newsoyes",
-  "version": "3.10.0",
-  "builtAt": "2026-12-20 14:16:17",
+  "version": "3.11.0",
+  "builtAt": "2026-12-20 14:36:10",
   "bundle": "dist/NewsoyesHub.luau",
   "coreModules": [
     "core/maid.luau",
@@ -21,7 +21,7 @@
       "id": "operation_zday",
       "name": "Operation Z-Day",
       "category": "Shooter / Simulator",
-      "version": "3.10.0",
+      "version": "3.11.0",
       "universeId": 10774046818,
       "module": "games/operation_zday.luau"
     },
@@ -29,7 +29,7 @@
       "id": "voxel_wars",
       "name": "Voxel Wars",
       "category": "Shooter / PvP",
-      "version": "3.10.0",
+      "version": "3.11.0",
       "universeId": 10773416193,
       "module": "games/voxel_wars.luau"
     },
@@ -37,7 +37,7 @@
       "id": "fbi_raid_defense",
       "name": "FBI Raid Defense",
       "category": "Shooter / Defense",
-      "version": "3.10.0",
+      "version": "3.11.0",
       "universeId": 10777898685,
       "module": "games/fbi_raid_defense.luau"
     },
@@ -45,7 +45,7 @@
       "id": "survival_games",
       "name": "Survival Games",
       "category": "Battle Royale / Survival",
-      "version": "3.10.0",
+      "version": "3.11.0",
       "universeId": 10777148863,
       "module": "games/survival_games.luau"
     },
@@ -53,7 +53,7 @@
       "id": "spin_and_hide",
       "name": "Spin and Hide",
       "category": "Hide & Seek / Shooter",
-      "version": "3.10.0",
+      "version": "3.11.0",
       "universeId": 10775439496,
       "module": "games/spin_and_hide.luau"
     },
@@ -61,7 +61,7 @@
       "id": "dropzone_br",
       "name": "Dropzone Battle Royale",
       "category": "Battle Royale / Shooter",
-      "version": "3.10.0",
+      "version": "3.11.0",
       "universeId": 10769850944,
       "module": "games/dropzone_br.luau"
     },
@@ -69,7 +69,7 @@
       "id": "universal",
       "name": "Universal Hub",
       "category": "Universal",
-      "version": "3.10.0",
+      "version": "3.11.0",
       "universeId": null,
       "module": "games/universal.luau"
     }

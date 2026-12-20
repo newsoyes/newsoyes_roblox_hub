@@ -87,6 +87,15 @@ function HudOverlay.Attach(maid: any, initialCfg: {
 	local lastPingRead = 0
 	local currentPing = 0
 
+	-- Dirty-check cache to avoid rewriting Drawing strings/positions 200x per second
+	local wmDirty = true
+	local wmWasVisible = false
+	local chWasVisible = false
+	local lastVpX = 0
+	local lastVpY = 0
+	local lastHeader = ""
+	local lastSub = ""
+
 	local function visualLen(str: string): number
 		local ok, n = pcall(utf8.len, str)
 		if ok and type(n) == "number" then
@@ -118,7 +127,11 @@ function HudOverlay.Attach(maid: any, initialCfg: {
 		fpsAccum += dt
 		fpsFrames += 1
 		if fpsAccum >= 0.5 then
-			currentFps = math.floor((fpsFrames / fpsAccum) + 0.5)
+			local newFps = math.floor((fpsFrames / fpsAccum) + 0.5)
+			if newFps ~= currentFps then
+				currentFps = newFps
+				wmDirty = true
+			end
 			fpsAccum = 0
 			fpsFrames = 0
 		end
@@ -126,44 +139,65 @@ function HudOverlay.Attach(maid: any, initialCfg: {
 		local now = os.clock()
 		if now - lastPingRead >= 1.5 then
 			lastPingRead = now
-			currentPing = readPingMs()
+			local newPing = readPingMs()
+			if newPing ~= currentPing then
+				currentPing = newPing
+				wmDirty = true
+			end
 		end
 
-		-- Render Mini-HUD Watermark
+		if vp.X ~= lastVpX or vp.Y ~= lastVpY then
+			lastVpX = vp.X
+			lastVpY = vp.Y
+			wmDirty = true
+		end
+
+		-- Render Mini-HUD Watermark (only updates Drawing handles when state actually changes!)
 		if wmEnabled and wmBg and wmLine1 and wmLine2 then
-			local header = string.format("NEWSOYES HUB v%s  |  %d FPS  |  %dms", version, currentFps, currentPing)
-			wmLine1.Text = header
-			wmLine2.Text = subtitleText
+			if wmDirty or not wmWasVisible then
+				wmDirty = false
+				wmWasVisible = true
+				local header = string.format("NEWSOYES HUB v%s  |  %d FPS  |  %dms", version, currentFps, currentPing)
+				if header ~= lastHeader then
+					lastHeader = header
+					wmLine1.Text = header
+				end
+				if subtitleText ~= lastSub then
+					lastSub = subtitleText
+					wmLine2.Text = subtitleText
+				end
 
-			local w = math.max(260, math.max(visualLen(header) * 7.4, visualLen(subtitleText) * 6.8) + 24)
-			local h = 44
-			local padX = 14
-			local padY = 58
-			local x = if wmPosition == "TopLeft" then padX else (vp.X - w - padX)
-			local y = padY
+				local w = math.max(260, math.max(visualLen(header) * 7.4, visualLen(subtitleText) * 6.8) + 24)
+				local h = 44
+				local padX = 14
+				local padY = 58
+				local x = if wmPosition == "TopLeft" then padX else (vp.X - w - padX)
+				local y = padY
 
-			wmBg.Position = Vector2.new(x, y)
-			wmBg.Size = Vector2.new(w, h)
-			wmBg.Visible = true
+				wmBg.Position = Vector2.new(x, y)
+				wmBg.Size = Vector2.new(w, h)
+				wmBg.Visible = true
 
-			if wmBorder then
-				wmBorder.Color = accent
-				wmBorder.Position = Vector2.new(x, y)
-				wmBorder.Size = Vector2.new(w, h)
-				wmBorder.Visible = true
+				if wmBorder then
+					wmBorder.Color = accent
+					wmBorder.Position = Vector2.new(x, y)
+					wmBorder.Size = Vector2.new(w, h)
+					wmBorder.Visible = true
+				end
+				if wmAccentBar then
+					wmAccentBar.Color = accent
+					wmAccentBar.Position = Vector2.new(x, y)
+					wmAccentBar.Size = Vector2.new(w, 2.5)
+					wmAccentBar.Visible = true
+				end
+
+				wmLine1.Position = Vector2.new(x + 10, y + 7)
+				wmLine1.Visible = true
+				wmLine2.Position = Vector2.new(x + 10, y + 24)
+				wmLine2.Visible = true
 			end
-			if wmAccentBar then
-				wmAccentBar.Color = accent
-				wmAccentBar.Position = Vector2.new(x, y)
-				wmAccentBar.Size = Vector2.new(w, 2.5)
-				wmAccentBar.Visible = true
-			end
-
-			wmLine1.Position = Vector2.new(x + 10, y + 7)
-			wmLine1.Visible = true
-			wmLine2.Position = Vector2.new(x + 10, y + 24)
-			wmLine2.Visible = true
-		else
+		elseif wmWasVisible then
+			wmWasVisible = false
 			if wmBg then wmBg.Visible = false end
 			if wmBorder then wmBorder.Visible = false end
 			if wmAccentBar then wmAccentBar.Visible = false end
@@ -173,6 +207,7 @@ function HudOverlay.Attach(maid: any, initialCfg: {
 
 		-- Render Dynamic Crosshair
 		if chEnabled and chTop and chBot and chLeft and chRight then
+			chWasVisible = true
 			local cx = vp.X * 0.5
 			local cy = vp.Y * 0.5
 			local gap = if lockActive then 4 else 6
@@ -213,7 +248,8 @@ function HudOverlay.Attach(maid: any, initialCfg: {
 					chLockText.Visible = false
 				end
 			end
-		else
+		elseif chWasVisible then
+			chWasVisible = false
 			if chTop then chTop.Visible = false end
 			if chBot then chBot.Visible = false end
 			if chLeft then chLeft.Visible = false end
@@ -226,18 +262,24 @@ function HudOverlay.Attach(maid: any, initialCfg: {
 	return {
 		SetWatermarkEnabled = function(v: boolean)
 			wmEnabled = v
+			wmDirty = true
 		end,
 		SetWatermarkPosition = function(pos: string)
 			wmPosition = pos
+			wmDirty = true
 		end,
 		SetCrosshairEnabled = function(v: boolean)
 			chEnabled = v
 		end,
 		SetAccentColor = function(col: Color3)
 			accent = col
+			wmDirty = true
 		end,
 		SetSubtitle = function(text: string)
-			subtitleText = text
+			if subtitleText ~= text then
+				subtitleText = text
+				wmDirty = true
+			end
 		end,
 		SetAimbotLock = function(active: boolean, targetName: string?)
 			lockActive = active

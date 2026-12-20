@@ -13,6 +13,12 @@ local env = getfenv()
 local liveState = rawget(env, "STATE") or (env :: any).STATE
 local genv = getgenv()
 
+if not game:IsLoaded() then
+	pcall(function()
+		game.Loaded:Wait()
+	end)
+end
+
 local function ensureIdentity()
 	if type(setthreadidentity) == "function" then
 		pcall(setthreadidentity, 8)
@@ -195,8 +201,10 @@ I18n.SetLanguage(globalCfg.language or "TH")
 local activeWindow: any = nil
 local activeMaid: any = nil
 local isShuttingDown = false
+local teleportGuardConn: RBXScriptConnection? = nil
 
 local function clearActiveSession(destroyWindUI: boolean?)
+	ensureIdentity()
 	if activeMaid then
 		local m = activeMaid
 		activeMaid = nil
@@ -225,10 +233,30 @@ local function shutdownAll()
 		return
 	end
 	isShuttingDown = true
+	if teleportGuardConn then
+		pcall(function()
+			if teleportGuardConn and teleportGuardConn.Connected then
+				teleportGuardConn:Disconnect()
+			end
+		end)
+		teleportGuardConn = nil
+	end
 	ensureIdentity()
 	clearActiveSession(true)
 	print("[Newsoyes Hub] ปิดการทำงานทั้งหมดเรียบร้อยแล้ว")
 end
+
+-- Anti-Crash Teleport Shield: tear down Drawings, RenderSteps, Highlights & Hooks BEFORE Roblox destroys the DataModel!
+pcall(function()
+	local lp = game:GetService("Players").LocalPlayer
+	if lp and lp.OnTeleport then
+		teleportGuardConn = lp.OnTeleport:Connect(function(tpState: Enum.TeleportState)
+			if tpState == Enum.TeleportState.Started or tpState == Enum.TeleportState.InProgress then
+				shutdownAll()
+			end
+		end)
+	end
+end)
 
 genv.__NewsoyesMasterShutdown = shutdownAll
 if type(liveState) == "table" and type(liveState.onCleanup) == "function" then
@@ -349,4 +377,4 @@ else
 	end
 end
 
-print("[Newsoyes Hub v" .. tostring(Themes.VERSION or "3.10.0") .. "] โหลดสำเร็จโดย Team Newsoyes!")
+print("[Newsoyes Hub v" .. tostring(Themes.VERSION or "3.11.0") .. "] โหลดสำเร็จโดย Team Newsoyes!")

@@ -5,7 +5,7 @@ local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 
 local Webhook = {}
-Webhook.Version = "3.10.0"
+Webhook.Version = "3.11.0"
 
 local lastSentAt = 0
 local MIN_INTERVAL = 1.2
@@ -66,7 +66,7 @@ function Webhook.SendEmbed(url: string, embed: {
 				footer = {
 					text = string.format(
 						"Team Newsoyes  •  Newsoyes Hub v%s  •  %s",
-						tostring(Webhook.Version or "3.10.0"),
+						tostring(Webhook.Version or "3.11.0"),
 						if lp then lp.DisplayName else "Player"
 					),
 				},
@@ -111,7 +111,7 @@ end
 function Webhook.SendTest(url: string): (boolean, string)
 	local lp = Players.LocalPlayer
 	return Webhook.SendEmbed(url, {
-		title = "👑 Newsoyes Hub v" .. tostring(Webhook.Version or "3.10.0") .. " — Webhook Connected!",
+		title = "👑 Newsoyes Hub v" .. tostring(Webhook.Version or "3.11.0") .. " — Webhook Connected!",
 		description = "เชื่อมต่อ Discord Webhook สำเร็จแล้ว ระบบพร้อมส่งรายงานการฟาร์มและแจ้งเตือนแบบเรียลไทม์ครับ",
 		color = 0x00E5FF,
 		fields = {

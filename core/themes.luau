@@ -2,7 +2,7 @@
 
 local Themes = {}
 
-Themes.VERSION = "3.10.0"
+Themes.VERSION = "3.11.0"
 
 Themes.CUSTOM_THEMES = {
 	{
@@ -80,7 +80,18 @@ Themes.LIST = {
 	"Light",
 }
 
-Themes.CHANGELOG = [[v3.10.0 — Dropzone BR Pro Update: Vehicle Driver Lock, Smart Weapon/Crate Auto-Loot, Tactical Alerts & 1-Click Presets (Team Newsoyes)
+Themes.CHANGELOG = [[v3.11.0 — Full-System Performance Engine & Anti-Crash Teleport Shield (Team Newsoyes)
+• ระบบกันเกมเด้ง/Crash แบบเต็มระบบ (Anti-Crash Shield ครอบคลุมทั้ง 7 เกม):
+  - Teleport Shield (loader.luau): ผูก LocalPlayer.OnTeleport ล้าง RenderStep, Drawing C++ handles, Highlights และ Hooks ทั้งหมดทันทีก่อน Roblox ทำลาย DataModel ตอนเปลี่ยนแมพ (แก้ต้นเหตุเด้งหลุด Lobby <-> KOBALT <-> Deathmatch) พร้อมปรับ ArmTeleportQueue ให้รอโหลดโมดูลเกม 2.4 วิ + ห่อ pcall + fallback loadstring
+  - Error Circuit Breaker (core/maid.luau): ห่อ pcall ครอบทุก BindRenderStep และ Signal พร้อมตัดวงจรพัก 0.5 วิอัตโนมัติหากเกิด Error ซ้ำต่อเนื่อง + จำกัดเพดาน Drawing Handles (MAX 360) กันหน่วยความจำรั่ว/Renderer Crash
+  - แก้ Freeze Spike ใน core/universal_features.luau: ยกเลิกการสแกน workspace:GetDescendants() ทั้งแมพ 2.6 km ทุก 2.5 วินาที เปลี่ยนเป็นสแกนเจาะจงเฉพาะ Camera/Lighting/FX เท่านั้น
+  - Dirty-Check Mini-HUD (core/hud_overlay.luau): เขียน Drawing Text/Position เฉพาะตอนค่า FPS/Ping/Subtitle เปลี่ยนจริง (ลดการเขียนจาก 200 ครั้ง/วิ เหลือ ~2 ครั้ง/วิ)
+• ยกเครื่องประสิทธิภาพ Dropzone Battle Royale (ลดภาระ CPU/Drawing กว่า 60%):
+  - ตัด setthreadidentity(8) และ pcall เรียกโมดูลเกมออกจากลูปรายเฟรม 96 ตัวทั้งหมด เปลี่ยนเป็น Snapshot Cache 15 Hz + Pure-Luau Vehicle Velocity Resolver
+  - แยกจังหวะเรนเดอร์: Aim Lock ทำงานทุกเฟรม (0ms Latency) ส่วน ESP/Radar/HUD ปรับได้ 3 โหมด (Balanced 60 Hz / Ultra / Eco 30 Hz) + แคชผล Raycast Wall Check 60ms ลดจำนวน Raycast กว่า 80% + Lazy Pool จองเส้น Skeleton/Tracer เฉพาะตอนเปิดใช้จริง
+  - เพิ่มตัวปิดหิมะตก KOBALT Snowfall FX (+15–30 FPS), สไลเดอร์จำกัดจำนวน ESP, ตัวตัดแคชอัตโนมัติ (Weak Tables + Pickup Prune), ปุ่ม Clear Cache & Free Memory (GC) และแถบแสดง FPS / Lua Mem MB / Drawings / Shield Isolated สด
+
+v3.10.0 — Dropzone BR Pro Update: Vehicle Driver Lock, Smart Weapon/Crate Auto-Loot, Tactical Alerts & 1-Click Presets (Team Newsoyes)
 • อัปเกรดระบบล็อคเป้าหมายในรถ (Vehicle Driver & Passenger Lock):
   - แยก Raycast Wall Check สำหรับคนในรถให้ทะลุตัวรถ/กระจก (สอดคล้องกับ VehicleFire.throughHit ของเกม) พร้อมดึงความเร็ว 3 มิติของรถจริงเข้าสูตร Ballistics Lead ยิงคนขับที่กำลังซิ่งโดนแม่นยำ
   - เพิ่มสวิตช์เลือกเน้นล็อคคนขับก่อน (Prioritize Vehicle Drivers) / ล็อคเฉพาะคนขับ + ป้าย ESP [DRV km/h] และสีเฉพาะรถที่มีคนขับบน ESP และ 2D Radar

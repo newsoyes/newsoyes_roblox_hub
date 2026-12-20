@@ -130,6 +130,22 @@ function UniversalFeatures.AttachEngine(maid: any, state: { [string]: any }, opt
 		end)
 	end
 
+	-- Fast targeted weather/FX scanner (NEVER scans workspace:GetDescendants() synchronously on huge maps!)
+	local function getWeatherContainers(): { Instance }
+		local containers: { Instance } = {}
+		local cam = workspace.CurrentCamera
+		if cam then
+			table.insert(containers, cam)
+		end
+		for _, fname in ipairs({ "FX", "Weather", "ChristmasDecorMatch", "FootstepFX", "Effects", "Particles" }) do
+			local f = workspace:FindFirstChild(fname)
+			if f then
+				table.insert(containers, f)
+			end
+		end
+		return containers
+	end
+
 	local function applyFpsBoost(on: boolean)
 		pcall(function()
 			Lighting.GlobalShadows = if on then false else origLighting.GlobalShadows
@@ -156,15 +172,20 @@ function UniversalFeatures.AttachEngine(maid: any, state: { [string]: any }, opt
 				end
 			end
 			if on then
-				for _, inst in ipairs(workspace:GetDescendants()) do
-					if inst:IsA("ParticleEmitter") or inst:IsA("Trail") or inst:IsA("Beam") then
-						local parentName = inst.Parent and inst.Parent.Name or ""
-						local lowerName = string.lower(parentName)
-						if string.find(lowerName, "rain", 1, true)
-							or string.find(lowerName, "snow", 1, true)
-							or string.find(lowerName, "weather", 1, true)
-							or string.find(lowerName, "dust", 1, true) then
-							inst.Enabled = false
+				for _, container in ipairs(getWeatherContainers()) do
+					for _, inst in ipairs(container:GetDescendants()) do
+						if inst:IsA("ParticleEmitter") or inst:IsA("Trail") or inst:IsA("Beam") then
+							local parentName = inst.Parent and inst.Parent.Name or ""
+							local lowerName = string.lower(parentName .. " " .. inst.Name)
+							if string.find(lowerName, "rain", 1, true)
+								or string.find(lowerName, "snow", 1, true)
+								or string.find(lowerName, "weather", 1, true)
+								or string.find(lowerName, "dust", 1, true) then
+								if origWeatherEmitters[inst :: any] == nil then
+									origWeatherEmitters[inst :: any] = (inst :: any).Enabled
+								end
+								(inst :: any).Enabled = false
+							end
 						end
 					end
 				end
@@ -174,19 +195,21 @@ function UniversalFeatures.AttachEngine(maid: any, state: { [string]: any }, opt
 
 	local function disableWeatherNow()
 		pcall(function()
-			for _, inst in ipairs(workspace:GetDescendants()) do
-				if inst:IsA("ParticleEmitter") then
-					local full = string.lower(inst:GetFullName())
-					if string.find(full, "rain", 1, true)
-						or string.find(full, "snow", 1, true)
-						or string.find(full, "weather", 1, true)
-						or string.find(full, "storm", 1, true)
-						or string.find(full, "sand", 1, true)
-						or string.find(full, "dust", 1, true) then
-						if origWeatherEmitters[inst] == nil then
-							origWeatherEmitters[inst] = inst.Enabled
+			for _, container in ipairs(getWeatherContainers()) do
+				for _, inst in ipairs(container:GetDescendants()) do
+					if inst:IsA("ParticleEmitter") then
+						local full = string.lower((inst.Parent and inst.Parent.Name or "") .. " " .. inst.Name)
+						if string.find(full, "rain", 1, true)
+							or string.find(full, "snow", 1, true)
+							or string.find(full, "weather", 1, true)
+							or string.find(full, "storm", 1, true)
+							or string.find(full, "sand", 1, true)
+							or string.find(full, "dust", 1, true) then
+							if origWeatherEmitters[inst] == nil then
+								origWeatherEmitters[inst] = inst.Enabled
+							end
+							inst.Enabled = false
 						end
-						inst.Enabled = false
 					end
 				end
 			end
@@ -346,6 +369,7 @@ function UniversalFeatures.AttachEngine(maid: any, state: { [string]: any }, opt
 	maid:Connect(Players.PlayerRemoving, removePlayerEsp)
 
 	local lastWeatherTick = 0
+	local playerEspWasOn = false
 	maid:Connect(RunService.RenderStepped, function()
 		local cam = workspace.CurrentCamera
 		if cam then
@@ -359,30 +383,30 @@ function UniversalFeatures.AttachEngine(maid: any, state: { [string]: any }, opt
 		end
 
 		if state.fullbright then
-			Lighting.ClockTime = 14
-			Lighting.FogEnd = 100000
+			if Lighting.ClockTime ~= 14 then Lighting.ClockTime = 14 end
+			if Lighting.FogEnd ~= 100000 then Lighting.FogEnd = 100000 end
 		end
 
 		if state.disableWeather then
 			local now = os.clock()
-			if now - lastWeatherTick > 2.5 then
+			if now - lastWeatherTick > 5.0 then
 				lastWeatherTick = now
 				disableWeatherNow()
 			end
 		end
 
-		-- Universal Player / Ally ESP
+		-- Universal Player / Ally ESP (zero-cost early exit when disabled)
 		if not state.playerEsp or not cam then
-			for _, h in pairs(espHandles) do
-				if h.box then
-					h.box.Visible = false
-				end
-				if h.label then
-					h.label.Visible = false
+			if playerEspWasOn then
+				playerEspWasOn = false
+				for _, h in pairs(espHandles) do
+					if h.box then h.box.Visible = false end
+					if h.label then h.label.Visible = false end
 				end
 			end
 			return
 		end
+		playerEspWasOn = true
 
 		local myHrp = select(3, getCharacterParts())
 		for _, plr in ipairs(Players:GetPlayers()) do
