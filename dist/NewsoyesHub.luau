@@ -1,7 +1,7 @@
 -- ============================================================
---  Newsoyes Hub v3.8.0 (Bundled Single-File Release)
+--  Newsoyes Hub v3.9.0 (Bundled Single-File Release)
 --  Team: Newsoyes
---  Built: 2026-12-16 10:49:25
+--  Built: 2026-12-20 13:46:35
 --  DO NOT EDIT DIRECTLY -- edit core/ or games/ and run: python build.py
 -- ============================================================
 
@@ -786,7 +786,7 @@ local GAMES: { GameEntry } = {
 			83114359505103,  -- Missions / Raids / Gauntlet / Conquest
 		},
 		module = "games/operation_zday",
-		version = "3.8.0",
+		version = "3.9.0",
 		status = "Supported",
 		icon = "crosshair",
 		tags = { "zday", "zombie", "shooter", "gym", "rebirth", "aimbot", "esp", "operation", "dodge", "reload", "autofarm", "autoquest", "nospread", "melee", "conquest", "trials", "autoclear", "blink", "xmas", "rapidfire", "fullauto", "overdrive", "daily", "routine", "loadout", "raid", "kiting", "gauntlet", "implants", "reforge", "guild", "rush", "revive", "crates", "slaybells", "weekend", "diagnostics" },
@@ -800,11 +800,74 @@ local GAMES: { GameEntry } = {
 		universeId = 10773416193,
 		placeIds = { 78884249003161 },
 		module = "games/voxel_wars",
-		version = "3.8.0",
+		version = "3.9.0",
 		status = "Supported",
 		icon = "crosshair",
 		tags = { "voxel", "wars", "shooter", "pvp", "esp", "players", "bots", "visuals", "aimbot", "aimlock", "triggerbot", "autofire", "autoreload", "autoads", "norecoil", "hitbox", "chams", "skeleton", "radar", "autowalk", "autobot", "autoteam", "lobby", "autofarm" },
 		featuresCount = 66,
+	},
+	{
+		id = "fbi_raid_defense",
+		name = "FBI Raid Defense",
+		subtitle = "Priority Player Lock + Aim Lock (NPC/Zombie/Juggernaut/Krampus/Drone) + Gun Overdrive + Auto-Heal/Claim/Bot + ESP/Radar",
+		category = "Shooter / Defense",
+		universeId = 10777898685,
+		placeIds = { 99574895096922 },
+		module = "games/fbi_raid_defense",
+		version = "3.9.0",
+		status = "Supported",
+		icon = "shield",
+		tags = { "fbi", "raid", "defense", "shooter", "npc", "zombie", "juggernaut", "krampus", "boss", "priority", "target", "aimbot", "esp", "norecoil", "nospread", "autofire", "autobot", "autoheal", "autoclaim", "hitbox", "pickup", "plates", "radar" },
+		featuresCount = 72,
+	},
+	{
+		id = "survival_games",
+		name = "Survival Games",
+		subtitle = "Aim Lock + Kill Aura + Auto-Eat + Auto-Loot Chests/Pickups + Auto-Forage + Loot/Hunt Bot + Enemy/Chest/Trap ESP + 2D Radar",
+		category = "Battle Royale / Survival",
+		universeId = 10777148863,
+		placeIds = {
+			113891000465384, -- Arena
+			124321724131587, -- Lobby
+		},
+		module = "games/survival_games",
+		version = "3.9.0",
+		status = "Supported",
+		icon = "swords",
+		tags = { "survival", "games", "sg", "br", "battle", "royale", "hollowmere", "dustwater", "rootfall", "aimbot", "killaura", "autoloot", "chest", "esp", "radar", "autoeat", "bot", "trap" },
+		featuresCount = 42,
+	},
+	{
+		id = "spin_and_hide",
+		name = "Spin and Hide",
+		subtitle = "Role-Aware Hard Sticky Aim Lock + Auto-Assassinate/Melee + Auto-Dodge Shooter + Floor Gun ESP + 8-Corner Role ESP/Radar + Auto Rewards",
+		category = "Hide & Seek / Shooter",
+		universeId = 10775439496,
+		placeIds = { 122378709558996 },
+		module = "games/spin_and_hide",
+		version = "3.9.0",
+		status = "Supported",
+		icon = "crosshair",
+		tags = { "spin", "hide", "shooter", "survivor", "seeker", "hider", "aimbot", "esp", "chams", "radar", "assassinate", "dodge", "floorguns", "obby", "rewards" },
+		featuresCount = 38,
+	},
+	{
+		id = "dropzone_br",
+		name = "Dropzone Battle Royale",
+		subtitle = "AC-Safe Ballistics Aim Lock (Drop/Zeroing/Lead) + Recoil/Spread Control + Triggerbot + Player/Bot/Gear/Loot/Crate/Vehicle/Socks/Zone ESP + 2D Radar + Auto-Loot/Heal/Door",
+		category = "Battle Royale / Shooter",
+		universeId = 10769850944,
+		placeIds = {
+			97410220632721,  -- Lobby
+			116409709288055, -- KOBALT (Match)
+			120106997279538, -- Deathmatch (WAREHOUSE)
+		},
+		module = "games/dropzone_br",
+		version = "3.9.0",
+		status = "Supported",
+		icon = "crosshair",
+		tags = { "dropzone", "kobalt", "battle", "royale", "br", "pubg", "deathmatch", "warehouse", "shooter", "ballistics", "aimbot", "aimlock", "recoil", "spread", "triggerbot", "esp", "radar", "loot", "airdrop", "crates", "vehicles", "socks", "christmas", "zone", "autoheal", "autoloot", "doors" },
+		featuresCount = 54,
 	},
 	{
 		id = "universal",
@@ -814,7 +877,7 @@ local GAMES: { GameEntry } = {
 		universeId = nil,
 		placeIds = {},
 		module = "games/universal",
-		version = "3.8.0",
+		version = "3.9.0",
 		status = "Universal",
 		icon = "globe",
 		tags = { "universal", "all", "any", "fly", "speed", "esp", "afk", "fps" },
@@ -890,7 +953,7 @@ __NEWSOYES_MODULES['core/themes'] = function()
 
 local Themes = {}
 
-Themes.VERSION = "3.8.0"
+Themes.VERSION = "3.9.0"
 
 Themes.CUSTOM_THEMES = {
 	{
@@ -968,7 +1031,17 @@ Themes.LIST = {
 	"Light",
 }
 
-Themes.CHANGELOG = [[v3.8.0 — Implant Reforge AI, Xmas Tree Daily Gift, Live Mythic Crate Decoder, Meta Loadout & 100% Error-Check (Team Newsoyes)
+Themes.CHANGELOG = [[v3.9.0 — Dropzone Battle Royale (KOBALT/Deathmatch/Lobby), 7-Game Hub & Instant Smart-SHA Short Loader (Team Newsoyes)
+• เพิ่มเกมใหม่ Dropzone Battle Royale (Universe 10769850944 — รองรับครบทั้ง Lobby, KOBALT และ Deathmatch WAREHOUSE) แบบ AC-Safe Full Suite:
+  - Camera Aim Lock ผ่าน CameraClientService จริง + คำนวณ Ballistics (แรงโน้มถ่วง, แรงต้านอากาศ, หักล้างระยะ Zeroing อัตโนมัติ, ดักหน้าความเร็วเป้าหมาย) พร้อม Wall Check, Sticky Lock, FOV Circle และตัวกรองคน/บอท/คนล้ม/ร่มชูชีพ
+  - Recoil & Camera Kick/Shake Control (0-100%) + Bullet Spread Control (0-100%) + Auto Hold Breath + Auto Reload + Triggerbot / Auto-Fire ผ่าน InputClientService จริง
+  - Player & Bot ESP (กรอบ 8 มุม, HP Bar, ปืนที่ถือ, ระดับหมวก/เกราะ H/V, Skeleton, Tracers, Highlight Chams จำกัด 18 ตัวกันเกินลิมิต) + 2D Tactical Radar
+  - World & Event ESP: Supply Airdrops / Death Crates, Vehicles (HP/น้ำมัน), High-Tier Loot Filter, Christmas Socks, Recall Uplink Towers, Grenade Danger และ Safe Zone / Red Barrage Alert
+  - Anti-Cheat Safe Automation: Smart Auto-Loot (เฉพาะระยะเอื้อมจริงผ่าน LootClientService), Auto-Heal / Auto-Boost, Auto-Open Doors, Clear Scope Vignette, No-Fog, No Zone Blur และ Lobby Auto-Queue (หลีกเลี่ยง Honeypot Remotes ทั้งหมด)
+• เพิ่มไฟล์รันสั้น 1 บรรทัด l.lua (และอัปเกรด cloud_loader.luau) ด้วยระบบ Smart SHA Cache-Buster: เช็ก commit SHA ล่าสุดผ่าน GitHub Git Ref API (354 bytes) แล้วดึง dist/NewsoyesHub.luau ตาม SHA นั้นทันทีแบบไม่ติดแคช 5 นาทีของ GitHub Raw CDN พร้อมแคชลงเครื่อง (เปิดทันทีหาก SHA ไม่เปลี่ยน + Fallback ออฟไลน์)
+• รวมครบทั้งหมด 7 โมดูลบน GitHub: Operation Z-Day, Voxel Wars, FBI Raid Defense, Survival Games, Spin and Hide, Dropzone Battle Royale และ Universal Hub
+
+v3.8.0 — Implant Reforge AI, Xmas Tree Daily Gift, Live Mythic Crate Decoder, Meta Loadout & 100% Error-Check (Team Newsoyes)
 • เพิ่มระบบ Smart Implant Reforge Engine: จัดการข้อเสนอ Reforge ที่ค้างอยู่ (Auto-Resolve Offer) เลือกผลลัพธ์ที่ได้คะแนนสูงสุดระหว่างค่าเดิม/Roll 1/Roll 2 อัตโนมัติ พร้อมปุ่ม Reforge แถวที่อ่อนที่สุดของ Slot 1 / Slot 2 ในคลิกเดียว (เช็กกฎ canForge และราคา Credits จริง) และแสดง Top-5 อันดับ Implant ในกระเป๋าบนแดชบอร์ดสด
 • เพิ่มระบบ Auto-Claim ของขวัญต้นคริสต์มาสประจำวัน (Christmas Tree Daily Gift: +50 Slay Bells & +5,000 Credits ฟรีทุกวันใน HQ) + ปุ่มวาร์ปไปต้นคริสต์มาส + Auto-Claim รางวัล Favorite (+1 Mutagen Vault & +2,500 Credits) + ตารางติดตาม Event Quests รายข้อแบบสด (รวมตรวจจับเควสยิม Curls ของอีเวนต์ในโหมด Auto-Quest)
 • เพิ่มตัวติดตาม Double Weekend (2x Strength / 2x XP) บนแดชบอร์ด Gym + ปุ่ม "จัดชุดปืนแรงสุดอัตโนมัติ (Equip Best Primary & Pistol)" จากคลัง Arsenal จริง + ปุ่ม System Self-Diagnostics ตรวจสอบ Remote/Module/Bridge/Executor แบบละเอียดในคลิกเดียว
@@ -1324,7 +1397,7 @@ local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 
 local Webhook = {}
-Webhook.Version = "3.8.0"
+Webhook.Version = "3.9.0"
 
 local lastSentAt = 0
 local MIN_INTERVAL = 1.2
@@ -1385,7 +1458,7 @@ function Webhook.SendEmbed(url: string, embed: {
 				footer = {
 					text = string.format(
 						"Team Newsoyes  •  Newsoyes Hub v%s  •  %s",
-						tostring(Webhook.Version or "3.8.0"),
+						tostring(Webhook.Version or "3.9.0"),
 						if lp then lp.DisplayName else "Player"
 					),
 				},
@@ -1430,7 +1503,7 @@ end
 function Webhook.SendTest(url: string): (boolean, string)
 	local lp = Players.LocalPlayer
 	return Webhook.SendEmbed(url, {
-		title = "👑 Newsoyes Hub v" .. tostring(Webhook.Version or "3.8.0") .. " — Webhook Connected!",
+		title = "👑 Newsoyes Hub v" .. tostring(Webhook.Version or "3.9.0") .. " — Webhook Connected!",
 		description = "เชื่อมต่อ Discord Webhook สำเร็จแล้ว ระบบพร้อมส่งรายงานการฟาร์มและแจ้งเตือนแบบเรียลไทม์ครับ",
 		color = 0x00E5FF,
 		fields = {
@@ -1546,7 +1619,7 @@ function Companion.Attach(maid: any, opts: {
 	local socketConns: { RBXScriptConnection } = {}
 	local connected = false
 	local startClock = os.clock()
-	local hubVersion = opts.version or "3.8.0"
+	local hubVersion = opts.version or "3.9.0"
 
 	local fpsAccum = 0
 	local fpsFrames = 0
@@ -3470,6 +3543,4840 @@ function Launcher.Open(ctx: any)
 end
 
 return Launcher
+
+end
+
+-- >>> MODULE: games/dropzone_br
+__NEWSOYES_MODULES['games/dropzone_br'] = function()
+-- ============================================================
+--  Newsoyes Hub | Dropzone Battle Royale (KOBALT / Deathmatch / Lobby)
+--  Team: Newsoyes
+--  Universe: 10769850944
+--  Places: 97410220632721 (Lobby), 116409709288055 (KOBALT), 120106997279538 (Deathmatch)
+--  Anti-Cheat Safe Full Suite — Strictly avoids Shared.AdminTools honeypots
+-- ============================================================
+
+local Lighting = game:GetService("Lighting")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local Workspace = game:GetService("Workspace")
+
+local LocalPlayer = Players.LocalPlayer
+
+local DropzoneBR = {}
+
+local METERS_PER_STUD = 0.36
+local STUDS_PER_METER = 1 / 0.36
+local DEFAULT_GRAVITY = 27.25
+local MAX_ESP_SLOTS = 48
+local MAX_WORLD_SLOTS = 48
+local MAX_CHAM_HIGHLIGHTS = 18
+
+local function ensureIdentity()
+	if type(setthreadidentity) == "function" then
+		pcall(setthreadidentity, 8)
+	end
+end
+
+local function getDefaultState(universalDefaults: { [string]: any }): { [string]: any }
+	local s: { [string]: any } = {
+		-- Combat / Aim Lock
+		aimLock = true,
+		aimTriggerMode = "Hold RMB",
+		aimToggleKey = "Q",
+		aimPart = "Head",
+		aimSmooth = 0.30,
+		aimSticky = true,
+		aimFov = 180,
+		aimMaxDist = 450,
+		aimVisCheck = true,
+		aimBallistics = true,
+		aimLeadScale = 1.0,
+		aimTargetPlayers = true,
+		aimTargetBots = true,
+		aimIgnoreKnocked = true,
+		aimIgnoreParachute = false,
+		showFovCircle = true,
+
+		-- Gun Control & Triggerbot
+		recoilControl = true,
+		recoilReduction = 85,
+		spreadControl = true,
+		spreadReduction = 75,
+		autoHoldBreath = true,
+		triggerbot = false,
+		triggerMaxDist = 180,
+		triggerDelayMs = 35,
+		autoFireOnLock = false,
+		autoReload = true,
+
+		-- Player & Bot ESP / Radar
+		espEnabled = true,
+		espMaxDist = 500,
+		espShowPlayers = true,
+		espShowBots = true,
+		espShowTeammates = false,
+		espBoxes = true,
+		espSkeleton = false,
+		espNames = true,
+		espWeaponGear = true,
+		espHealth = true,
+		espTracers = false,
+		espChams = false,
+		radarEnabled = true,
+		radarSize = 150,
+		radarRange = 250,
+
+		-- World & Loot ESP
+		espCrates = true,
+		espVehicles = true,
+		espLoot = true,
+		espLootMaxDist = 110,
+		espLootTier = "High-Tier",
+		espSocks = true,
+		espRecall = true,
+		espZoneInfo = true,
+		espGrenades = true,
+
+		-- Automation & QoL (Anti-Cheat Safe)
+		autoLoot = true,
+		autoLootUpgradesOnly = true,
+		autoHeal = true,
+		autoHealThreshold = 65,
+		autoBoost = false,
+		autoBoostThreshold = 35,
+		autoOpenDoors = true,
+		clearScope = false,
+		noFog = false,
+		noZoneBlur = true,
+		lobbyAutoQueue = false,
+	}
+	for k, v in pairs(universalDefaults) do
+		s[k] = v
+	end
+	return s
+end
+
+-- Safe lazy module resolver under ReplicatedStorage.RELOCATED_MODULES
+local function findPath(root: Instance?, segments: { string }): Instance?
+	local cur: Instance? = root
+	for _, seg in ipairs(segments) do
+		if not cur then
+			return nil
+		end
+		cur = cur:FindFirstChild(seg)
+	end
+	return cur
+end
+
+local function safeRequire(root: Instance?, segments: { string }): any
+	local inst = findPath(root, segments)
+	if not inst or not inst:IsA("ModuleScript") then
+		return nil
+	end
+	local ok, mod = pcall(require, inst)
+	ensureIdentity()
+	if ok and type(mod) == "table" then
+		return mod
+	end
+	return nil
+end
+
+local HIGH_TIER_IDS: { [string]: boolean } = {
+	Helmet2 = true,
+	Helmet3 = true,
+	Vest2 = true,
+	Vest3 = true,
+	Backpack2 = true,
+	Backpack3 = true,
+	MedKit = true,
+	FirstAid = true,
+	Adrenaline = true,
+	Painkiller = true,
+	Frag = true,
+	AWM = true,
+	M24 = true,
+	Kar98k = true,
+	Mk14 = true,
+	Groza = true,
+	AUG = true,
+	M249 = true,
+	HK416 = true,
+	M416 = true,
+	AKM = true,
+	BerylM762 = true,
+	SCARL = true,
+	Vector = true,
+	SKS = true,
+	Mini14 = true,
+	SLR = true,
+	VSS = true,
+	FlareGun = true,
+}
+
+local function isHighTierItem(itemId: string, cat: string, isWeapon: boolean): boolean
+	if HIGH_TIER_IDS[itemId] then
+		return true
+	end
+	if string.find(itemId, "3", 1, true) and (cat == "Helmet" or cat == "Vest" or cat == "Backpack") then
+		return true
+	end
+	if string.find(itemId, "2", 1, true) and (cat == "Helmet" or cat == "Vest" or cat == "Backpack") then
+		return true
+	end
+	if cat == "Attachment" then
+		if string.find(itemId, "Scope", 1, true)
+			or string.find(itemId, "4x", 1, true)
+			or string.find(itemId, "6x", 1, true)
+			or string.find(itemId, "8x", 1, true)
+			or string.find(itemId, "15x", 1, true)
+			or string.find(itemId, "Suppressor", 1, true)
+			or string.find(itemId, "Compensator", 1, true)
+			or string.find(itemId, "ExtQuick", 1, true) then
+			return true
+		end
+	end
+	return isWeapon and (string.find(itemId, "Sniper", 1, true) ~= nil)
+end
+
+local function dirToYawPitch(dir: Vector3): (number, number)
+	local u = dir.Unit
+	local yaw = math.deg(math.atan2(-u.X, -u.Z))
+	if yaw < 0 then
+		yaw += 360
+	end
+	local pitch = math.deg(math.asin(math.clamp(u.Y, -1, 1)))
+	return yaw, pitch
+end
+
+local function angleDeltaDeg(targetDeg: number, currentDeg: number): number
+	return ((targetDeg - currentDeg + 540) % 360) - 180
+end
+
+local function ballisticsTimeFor(v0: number, drag: number, dist: number): number
+	if dist <= 0 or v0 <= 1 then
+		return 0
+	end
+	if drag < 0.0001 then
+		return dist / v0
+	end
+	local ratio = 1 - (drag * dist) / v0
+	if ratio <= 1e-5 then
+		return dist / v0
+	end
+	return -math.log(ratio) / drag
+end
+
+local function ballisticsZeroRad(v0: number, drag: number, zeroStuds: number, gravity: number): number
+	if zeroStuds <= 1 or v0 <= 1 then
+		return 0
+	end
+	local t = ballisticsTimeFor(v0, drag, zeroStuds)
+	return math.atan2(0.5 * gravity * t * t, zeroStuds)
+end
+
+function DropzoneBR.Init(ctx: any)
+	ensureIdentity()
+	local WindUI = ctx.WindUI
+	local Config = ctx.Config
+	local UF = ctx.UniversalFeatures
+	local entry = ctx.GameEntry
+	local g = Config.LoadGlobal()
+
+	local maid = ctx.Maid.new(ctx.LiveState)
+	ctx.SetActiveMaid(maid)
+
+	local defaults = getDefaultState(UF.DEFAULTS)
+	local activeProfile = ctx.RequestedProfile or Config.GetActiveProfileName(entry.id)
+	local state = Config.LoadProfile(entry.id, activeProfile, defaults)
+
+	local autoSave = Config.CreateAutoSaver(entry.id, function()
+		return activeProfile
+	end, function()
+		return state
+	end)
+
+	-- ============================================================
+	--  Game Services & Module Bindings (Safe for Lobby/KOBALT/DM)
+	-- ============================================================
+	local Reloc = ReplicatedStorage:FindFirstChild("RELOCATED_MODULES")
+	local CameraService = safeRequire(Reloc, { "Systems", "Presentation", "CameraSystem", "SystemPackage", "CameraClientService" })
+	local WeaponService = safeRequire(Reloc, { "Systems", "Gameplay", "WeaponSystem", "SystemPackage", "WeaponClientService" })
+	local WeaponStatsMod = safeRequire(Reloc, { "Systems", "Gameplay", "WeaponSystem", "SystemPackage", "WeaponStats" })
+	local VehicleService = safeRequire(Reloc, { "Systems", "Gameplay", "VehicleSystem", "SystemPackage", "VehicleClientService" })
+	local LootService = safeRequire(Reloc, { "Systems", "Gameplay", "LootSystem", "SystemPackage", "LootClientService" })
+	local ItemConfigMod = safeRequire(Reloc, { "Systems", "Gameplay", "InventorySystem", "SystemPackage", "ItemConfig" })
+	local HealService = safeRequire(Reloc, { "Systems", "Gameplay", "HealSystem", "SystemPackage", "HealClientService" })
+	local DoorService = safeRequire(Reloc, { "Systems", "Gameplay", "DoorSystem", "SystemPackage", "DoorClientService" })
+	local ZoneService = safeRequire(Reloc, { "Systems", "Gameplay", "ZoneSystem", "SystemPackage", "ZoneClientService" })
+	local LobbyService = safeRequire(Reloc, { "Systems", "Gameplay", "LobbySystem", "SystemPackage", "LobbyClientService" })
+	local InputService = safeRequire(Reloc, { "Systems", "Core", "InputSystem", "SystemPackage", "InputClientService" })
+	local SupplyMarkersMod = safeRequire(Reloc, { "Systems", "Gameplay", "SupplyDropSystem", "SystemPackage", "SupplyMarkers" })
+	local UnitsMod = safeRequire(Reloc, { "Utilities", "Units" })
+
+	if type(UnitsMod) == "table" then
+		if type(UnitsMod.MetersPerStud) == "number" and UnitsMod.MetersPerStud > 0 then
+			METERS_PER_STUD = UnitsMod.MetersPerStud
+			STUDS_PER_METER = 1 / METERS_PER_STUD
+		end
+		if type(UnitsMod.Gravity) == "number" and UnitsMod.Gravity > 0 then
+			DEFAULT_GRAVITY = UnitsMod.Gravity
+		end
+	end
+
+	-- ============================================================
+	--  WindUI Window & Mini-HUD Setup
+	-- ============================================================
+	local toggleKeyCode = (Enum.KeyCode :: any)[g.toggleKey or "RightControl"] or Enum.KeyCode.RightControl
+
+	local Window = WindUI:CreateWindow({
+		Title = "Newsoyes Hub  •  Dropzone BR",
+		Author = "Team Newsoyes",
+		Icon = "crown",
+		Folder = "NewsoyesHub",
+		Size = UDim2.fromOffset(665, 485),
+		MinSize = Vector2.new(540, 380),
+		MaxSize = Vector2.new(940, 660),
+		Transparent = true,
+		Theme = g.theme or "Newsoyes Cyber",
+		Resizable = true,
+		SideBarWidth = 174,
+		HideSearchBar = true,
+		ScrollBarEnabled = false,
+		ToggleKey = toggleKeyCode,
+		Topbar = { Height = 48, ButtonsType = "Mac" },
+		User = { Enabled = true, Anonymous = false },
+		OpenButton = {
+			Title = "Newsoyes",
+			Icon = "crown",
+			CornerRadius = UDim.new(0, 14),
+			StrokeThickness = 2,
+			Color = ColorSequence.new(Color3.fromHex("#00E5FF"), Color3.fromHex("#7C4DFF")),
+			OnlyMobile = false,
+			Enabled = true,
+			Draggable = true,
+		},
+	})
+
+	ctx.SetActiveWindow(Window)
+	Window:OnDestroy(function()
+		maid:Destroy()
+	end)
+
+	Window:Tag({ Title = "v" .. entry.version, Icon = "sparkles", Color = Color3.fromHex("#7C4DFF") })
+	Window:Tag({ Title = "AC-SAFE SUITE", Icon = "shield-check", Color = Color3.fromHex("#22C55E") })
+
+	local overlay = ctx.HudOverlay.Attach(maid, {
+		watermarkEnabled = g.watermarkEnabled ~= false,
+		watermarkPosition = g.watermarkPosition or "TopRight",
+		crosshairEnabled = g.crosshairEnabled == true,
+		accentColor = ctx.Themes.GetAccent(g.theme),
+		version = entry.version,
+	})
+	overlay.SetSubtitle("Dropzone BR  •  Team Newsoyes")
+
+	local engine = UF.AttachEngine(maid, state)
+	if state.fullbright then
+		engine.ApplyFullbright(true)
+	end
+	if state.fpsBoost then
+		engine.ApplyFpsBoost(true)
+	end
+
+	-- ============================================================
+	--  Safe Recoil & Spread Overrides (Auto-Restored by Maid!)
+	-- ============================================================
+	if type(CameraService) == "table" then
+		if type(CameraService.addRecoil) == "function" then
+			local origAddRecoil = CameraService.addRecoil
+			maid:Override(CameraService, "addRecoil", function(v: number?, h: number?)
+				if state.recoilControl then
+					local scale = math.clamp(1 - (tonumber(state.recoilReduction) or 0) / 100, 0, 1)
+					if scale <= 0.001 then
+						return
+					end
+					return origAddRecoil((v or 0) * scale, (h or 0) * scale)
+				end
+				return origAddRecoil(v, h)
+			end)
+		end
+		if type(CameraService.kick) == "function" then
+			local origKick = CameraService.kick
+			maid:Override(CameraService, "kick", function(a1: number?, a2: number?, a3: number?, a4: number?, a5: number?)
+				if state.recoilControl then
+					local scale = math.clamp(1 - (tonumber(state.recoilReduction) or 0) / 100, 0, 1)
+					if scale <= 0.001 then
+						return
+					end
+					return origKick((a1 or 0) * scale, (a2 or 0) * scale, (a3 or 0) * scale, a4, a5)
+				end
+				return origKick(a1, a2, a3, a4, a5)
+			end)
+		end
+		if type(CameraService.shake) == "function" then
+			local origShake = CameraService.shake
+			maid:Override(CameraService, "shake", function(amount: number?)
+				if state.recoilControl then
+					local scale = math.clamp(1 - (tonumber(state.recoilReduction) or 0) / 100, 0, 1)
+					if scale <= 0.001 then
+						return
+					end
+					return origShake((amount or 0) * scale)
+				end
+				return origShake(amount)
+			end)
+		end
+	end
+
+	if type(VehicleService) == "table" and type(VehicleService.addRecoil) == "function" then
+		local origVehRecoil = VehicleService.addRecoil
+		maid:Override(VehicleService, "addRecoil", function(v: number?, h: number?)
+			if state.recoilControl then
+				local scale = math.clamp(1 - (tonumber(state.recoilReduction) or 0) / 100, 0, 1)
+				if scale <= 0.001 then
+					return
+				end
+				return origVehRecoil((v or 0) * scale, (h or 0) * scale)
+			end
+			return origVehRecoil(v, h)
+		end)
+	end
+
+	if type(WeaponStatsMod) == "table" and type(WeaponStatsMod.spreadOf) == "function" then
+		local origSpreadOf = WeaponStatsMod.spreadOf
+		maid:Override(WeaponStatsMod, "spreadOf", function(...)
+			local val = origSpreadOf(...)
+			if state.spreadControl and type(val) == "number" then
+				local scale = math.clamp(1 - (tonumber(state.spreadReduction) or 0) / 100, 0, 1)
+				return val * scale
+			end
+			return val
+		end)
+	end
+
+	-- ============================================================
+	--  No-Fog & Lighting Restoration Helpers
+	-- ============================================================
+	local origFogEnd = Lighting.FogEnd
+	local origFogStart = Lighting.FogStart
+	local savedAtmos: { { inst: Atmosphere, density: number, haze: number } } = {}
+	for _, child in ipairs(Lighting:GetChildren()) do
+		if child:IsA("Atmosphere") then
+			table.insert(savedAtmos, { inst = child, density = child.Density, haze = child.Haze })
+		end
+	end
+
+	local function applyNoFog(enabled: boolean)
+		pcall(function()
+			if enabled then
+				Lighting.FogStart = 99999
+				Lighting.FogEnd = 100000
+				for _, entryAtm in ipairs(savedAtmos) do
+					if entryAtm.inst and entryAtm.inst.Parent then
+						entryAtm.inst.Density = 0
+						entryAtm.inst.Haze = 0
+					end
+				end
+			else
+				Lighting.FogStart = origFogStart
+				Lighting.FogEnd = origFogEnd
+				for _, entryAtm in ipairs(savedAtmos) do
+					if entryAtm.inst and entryAtm.inst.Parent then
+						entryAtm.inst.Density = entryAtm.density
+						entryAtm.inst.Haze = entryAtm.haze
+					end
+				end
+			end
+		end)
+	end
+
+	maid:Add(function()
+		applyNoFog(false)
+		pcall(function()
+			local pgui = LocalPlayer:FindFirstChildOfClass("PlayerGui")
+			local scopeGui = pgui and pgui:FindFirstChild("CombatScope")
+			if scopeGui then
+				for _, d in ipairs(scopeGui:GetDescendants()) do
+					if d:IsA("Frame") and d:GetAttribute("_nyOrigBgT") ~= nil then
+						d.BackgroundTransparency = tonumber(d:GetAttribute("_nyOrigBgT")) or 0
+					end
+				end
+			end
+		end)
+	end)
+	if state.noFog then
+		applyNoFog(true)
+	end
+
+	-- ============================================================
+	--  Entity, Team & Visibility Helpers (Direct Attributes -> No Capability Loss)
+	-- ============================================================
+	local function getMyChar(): Model?
+		local c = LocalPlayer.Character
+		if c and c.Parent then
+			return c
+		end
+		return nil
+	end
+
+	local function getMyTeamId(): number?
+		local c = getMyChar()
+		if c then
+			local t = c:GetAttribute("TeamId")
+			if type(t) == "number" then
+				return t
+			end
+		end
+		return nil
+	end
+
+	local function isSameTeam(char: Model, myTeamId: number?): boolean
+		if myTeamId == nil then
+			return false
+		end
+		local t = char:GetAttribute("TeamId")
+		return type(t) == "number" and t == myTeamId
+	end
+
+	local function isAliveChar(char: Model): (boolean, Humanoid?, BasePart?)
+		if not char or not char.Parent then
+			return false, nil, nil
+		end
+		if char:GetAttribute("Eliminated") == true then
+			return false, nil, nil
+		end
+		local hum = char:FindFirstChildOfClass("Humanoid")
+		if not hum or hum.Health <= 0 then
+			return false, nil, nil
+		end
+		local root = char:FindFirstChild("HumanoidRootPart") :: BasePart?
+		if not root then
+			return false, hum, nil
+		end
+		return true, hum, root
+	end
+
+	local function getAimPartOf(char: Model, cam: Camera, pref: string): BasePart?
+		local head = char:FindFirstChild("Head") :: BasePart?
+		local torso = (char:FindFirstChild("Torso") or char:FindFirstChild("UpperTorso") or char:FindFirstChild("HumanoidRootPart")) :: BasePart?
+		if pref == "Head" then
+			return head or torso
+		elseif pref == "Torso" then
+			return torso or head
+		else
+			-- Nearest to crosshair center
+			local vp = cam.ViewportSize
+			local center = Vector2.new(vp.X * 0.5, vp.Y * 0.5)
+			local bestPart: BasePart? = nil
+			local bestDist = math.huge
+			for _, candidate in ipairs({ head, torso }) do
+				if candidate then
+					local sp, onScr = cam:WorldToViewportPoint(candidate.Position)
+					if onScr and sp.Z > 0 then
+						local d = (Vector2.new(sp.X, sp.Y) - center).Magnitude
+						if d < bestDist then
+							bestDist = d
+							bestPart = candidate
+						end
+					end
+				end
+			end
+			return bestPart or head or torso
+		end
+	end
+
+	-- Cached visibility raycast filter (refreshed periodically to save CPU)
+	local visParams = RaycastParams.new()
+	visParams.FilterType = Enum.RaycastFilterType.Exclude
+	visParams.IgnoreWater = true
+	pcall(function()
+		visParams.RespectCanCollide = true
+	end)
+	local lastFilterRefresh = 0
+	local function refreshVisFilter(force: boolean?)
+		local now = os.clock()
+		if not force and (now - lastFilterRefresh) < 1.0 then
+			return
+		end
+		lastFilterRefresh = now
+		local list: { Instance } = {}
+		local myChar = getMyChar()
+		if myChar then
+			table.insert(list, myChar)
+		end
+		for _, fname in ipairs({ "Live", "Loot", "FX", "Projectiles", "DeployFX", "GlassShards", "ZoneFX", "ChristmasSocks", "FootstepFX" }) do
+			local f = Workspace:FindFirstChild(fname)
+			if f then
+				table.insert(list, f)
+			end
+		end
+		visParams.FilterDescendantsInstances = list
+	end
+
+	local function hasLineOfSight(origin: Vector3, targetPos: Vector3): boolean
+		refreshVisFilter(false)
+		local diff = targetPos - origin
+		local dist = diff.Magnitude
+		if dist < 1 then
+			return true
+		end
+		local res = Workspace:Raycast(origin, diff, visParams)
+		if not res then
+			return true
+		end
+		return res.Distance >= (dist - 1.5)
+	end
+
+	-- ============================================================
+	--  Combat Runtime State (Aim Lock, Triggerbot, Auto-Fire, Breath)
+	-- ============================================================
+	local aimToggleActive = false
+	local lockedTargetChar: Model? = nil
+	local triggerFiring = false
+	local triggerAcquireAt = 0
+	local breathHeldByScript = false
+
+	local function stopScriptFire()
+		if triggerFiring then
+			triggerFiring = false
+			if type(InputService) == "table" and type(InputService.trigger) == "function" then
+				pcall(InputService.trigger, "Fire", "End")
+				ensureIdentity()
+			end
+		end
+	end
+
+	local function stopScriptBreath()
+		if breathHeldByScript then
+			breathHeldByScript = false
+			if type(InputService) == "table" and type(InputService.trigger) == "function" then
+				pcall(InputService.trigger, "HoldBreath", "End")
+				ensureIdentity()
+			end
+		end
+	end
+
+	maid:Add(stopScriptFire)
+	maid:Add(stopScriptBreath)
+
+	maid:Connect(UserInputService.InputBegan, function(input: InputObject, gpe: boolean)
+		if gpe then
+			return
+		end
+		local keyEnum = (Enum.KeyCode :: any)[state.aimToggleKey or "Q"]
+		if keyEnum and input.KeyCode == keyEnum then
+			aimToggleActive = not aimToggleActive
+		end
+	end)
+
+	local function isAimTriggerHeld(): boolean
+		if not state.aimLock then
+			return false
+		end
+		local mode = state.aimTriggerMode or "Hold RMB"
+		if mode == "Always" then
+			return true
+		elseif mode == "Toggle Key" then
+			return aimToggleActive
+		elseif mode == "ADS / Aim" then
+			if type(CameraService) == "table" then
+				local okA, ads = pcall(CameraService.isADS)
+				local okH, aimH = pcall(CameraService.isAimHeld)
+				ensureIdentity()
+				return (okA and ads == true) or (okH and aimH == true)
+			end
+			return UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton2)
+		else
+			return UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton2)
+		end
+	end
+
+	local function computeBallisticsPoint(origin: Vector3, part: BasePart, root: BasePart): Vector3
+		local pos = part.Position
+		if not state.aimBallistics then
+			return pos
+		end
+		local stats: any = nil
+		local wState: any = nil
+		if type(WeaponService) == "table" then
+			local ok1, s = pcall(WeaponService.getStats)
+			local ok2, ws = pcall(WeaponService.getState)
+			ensureIdentity()
+			if ok1 and type(s) == "table" then
+				stats = s
+			end
+			if ok2 and type(ws) == "table" then
+				wState = ws
+			end
+		end
+		if not stats or stats.isGun ~= true or type(stats.v0) ~= "number" or stats.v0 < 50 then
+			return pos
+		end
+
+		local v0 = stats.v0
+		local drag = tonumber(stats.drag) or 0
+		local vel = root.AssemblyLinearVelocity
+		local leadScale = tonumber(state.aimLeadScale) or 1.0
+
+		local predicted = pos
+		local dist = (predicted - origin).Magnitude
+		local flightT = 0
+		for _ = 1, 2 do
+			flightT = math.clamp(ballisticsTimeFor(v0, drag, dist), 0, 2.5)
+			predicted = pos + vel * (flightT * leadScale)
+			dist = (predicted - origin).Magnitude
+		end
+		flightT = math.clamp(ballisticsTimeFor(v0, drag, dist), 0, 2.5)
+
+		-- Compensate for gravity drop minus the game's built-in zeroing elevation
+		local dropY = 0.5 * DEFAULT_GRAVITY * flightT * flightT
+		local zeroMeters = (type(wState) == "table" and tonumber(wState.zeroing)) or 100
+		local zeroStuds = zeroMeters * STUDS_PER_METER
+		local zeroRad = ballisticsZeroRad(v0, drag, zeroStuds, DEFAULT_GRAVITY)
+		local targetDropRad = math.atan2(dropY, math.max(dist, 1))
+		local netRad = targetDropRad - zeroRad
+		local netOffsetY = math.tan(netRad) * dist
+		-- Clamp extreme close-range or huge-distance anomalies
+		netOffsetY = math.clamp(netOffsetY, -4, 180)
+		return predicted + Vector3.new(0, netOffsetY, 0)
+	end
+
+	-- ============================================================
+	--  Drawing Pools (FOV Circle, Enemy ESP, Skeleton, 2D Radar, World ESP)
+	-- ============================================================
+	local fovCircle = maid:AddDrawing("Circle", {
+		Thickness = 1.5,
+		Color = Color3.fromRGB(0, 229, 255),
+		Filled = false,
+		Transparency = 0.85,
+		Visible = false,
+	})
+
+	local zoneBanner = maid:AddDrawing("Text", {
+		Size = 15,
+		Center = true,
+		Outline = true,
+		Color = Color3.fromRGB(255, 196, 0),
+		Visible = false,
+	})
+
+	local zoneArrowText = maid:AddDrawing("Text", {
+		Size = 14,
+		Center = true,
+		Outline = true,
+		Color = Color3.fromRGB(0, 229, 255),
+		Visible = false,
+	})
+
+	local espSlots: { any } = {}
+	local function getEspSlot(idx: number): any
+		local slot = espSlots[idx]
+		if slot then
+			return slot
+		end
+		slot = {
+			corners = {
+				maid:AddDrawing("Line", { Thickness = 1.6, Visible = false }),
+				maid:AddDrawing("Line", { Thickness = 1.6, Visible = false }),
+				maid:AddDrawing("Line", { Thickness = 1.6, Visible = false }),
+				maid:AddDrawing("Line", { Thickness = 1.6, Visible = false }),
+				maid:AddDrawing("Line", { Thickness = 1.6, Visible = false }),
+				maid:AddDrawing("Line", { Thickness = 1.6, Visible = false }),
+				maid:AddDrawing("Line", { Thickness = 1.6, Visible = false }),
+				maid:AddDrawing("Line", { Thickness = 1.6, Visible = false }),
+			},
+			hpBg = maid:AddDrawing("Line", { Thickness = 3.5, Color = Color3.fromRGB(15, 15, 18), Visible = false }),
+			hpFill = maid:AddDrawing("Line", { Thickness = 2.0, Color = Color3.fromRGB(46, 204, 113), Visible = false }),
+			tracer = maid:AddDrawing("Line", { Thickness = 1.2, Transparency = 0.75, Visible = false }),
+			nameText = maid:AddDrawing("Text", { Size = 13, Center = true, Outline = true, Visible = false }),
+			subText = maid:AddDrawing("Text", { Size = 12, Center = true, Outline = true, Color = Color3.fromRGB(220, 232, 248), Visible = false }),
+			bones = {
+				maid:AddDrawing("Line", { Thickness = 1.3, Visible = false }),
+				maid:AddDrawing("Line", { Thickness = 1.3, Visible = false }),
+				maid:AddDrawing("Line", { Thickness = 1.3, Visible = false }),
+				maid:AddDrawing("Line", { Thickness = 1.3, Visible = false }),
+				maid:AddDrawing("Line", { Thickness = 1.3, Visible = false }),
+			},
+		}
+		espSlots[idx] = slot
+		return slot
+	end
+
+	local function hideEspSlot(slot: any)
+		for _, ln in ipairs(slot.corners) do
+			if ln then ln.Visible = false end
+		end
+		if slot.hpBg then slot.hpBg.Visible = false end
+		if slot.hpFill then slot.hpFill.Visible = false end
+		if slot.tracer then slot.tracer.Visible = false end
+		if slot.nameText then slot.nameText.Visible = false end
+		if slot.subText then slot.subText.Visible = false end
+		for _, b in ipairs(slot.bones) do
+			if b then b.Visible = false end
+		end
+	end
+
+	local worldSlots: { any } = {}
+	local function getWorldSlot(idx: number): any
+		local slot = worldSlots[idx]
+		if slot then
+			return slot
+		end
+		slot = {
+			dot = maid:AddDrawing("Circle", { Radius = 3.5, Filled = true, Transparency = 0.9, Visible = false }),
+			label = maid:AddDrawing("Text", { Size = 12, Center = true, Outline = true, Visible = false }),
+		}
+		worldSlots[idx] = slot
+		return slot
+	end
+
+	local function hideWorldSlot(slot: any)
+		if slot.dot then slot.dot.Visible = false end
+		if slot.label then slot.label.Visible = false end
+	end
+
+	-- 2D Minimap Radar drawings
+	local radarBg = maid:AddDrawing("Square", {
+		Filled = true,
+		Color = Color3.fromRGB(10, 14, 24),
+		Transparency = 0.78,
+		Visible = false,
+	})
+	local radarBorder = maid:AddDrawing("Square", {
+		Filled = false,
+		Thickness = 1.5,
+		Color = Color3.fromRGB(0, 229, 255),
+		Transparency = 0.85,
+		Visible = false,
+	})
+	local radarCrossH = maid:AddDrawing("Line", { Thickness = 1, Color = Color3.fromRGB(55, 75, 105), Transparency = 0.65, Visible = false })
+	local radarCrossV = maid:AddDrawing("Line", { Thickness = 1, Color = Color3.fromRGB(55, 75, 105), Transparency = 0.65, Visible = false })
+	local radarSelf = maid:AddDrawing("Circle", { Radius = 3.5, Filled = true, Color = Color3.fromRGB(0, 229, 255), Visible = false })
+	local radarBlips: { any } = {}
+	local function getRadarBlip(idx: number): any
+		local b = radarBlips[idx]
+		if b then return b end
+		b = maid:AddDrawing("Circle", { Radius = 2.8, Filled = true, Visible = false })
+		radarBlips[idx] = b
+		return b
+	end
+
+	-- Highlight Chams manager (strictly capped to MAX_CHAM_HIGHLIGHTS)
+	local chamFolder = Instance.new("Folder")
+	chamFolder.Name = "NewsoyesDropzoneChams"
+	pcall(function()
+		local hui = type(gethui) == "function" and gethui() or nil
+		chamFolder.Parent = hui or game:GetService("CoreGui")
+	end)
+	local activeChams: { [Model]: Highlight } = {}
+	local function clearAllChams()
+		for m, hl in pairs(activeChams) do
+			pcall(function() hl:Destroy() end)
+			activeChams[m] = nil
+		end
+	end
+	maid:Add(function()
+		clearAllChams()
+		pcall(function() chamFolder:Destroy() end)
+	end)
+
+	-- ============================================================
+	--  World Targets Cache (Refreshed every 0.45s for 100+ FPS!)
+	-- ============================================================
+	type WorldMarker = {
+		pos: Vector3,
+		text: string,
+		color: Color3,
+		distM: number,
+		priority: number,
+	}
+	local cachedWorldMarkers: { WorldMarker } = {}
+
+	local function refreshWorldMarkers()
+		local markers: { WorldMarker } = {}
+		local cam = Workspace.CurrentCamera
+		if not cam then
+			cachedWorldMarkers = markers
+			return
+		end
+		local myChar = getMyChar()
+		local myRoot = myChar and (myChar:FindFirstChild("HumanoidRootPart") :: BasePart?) or nil
+		local refPos = myRoot and myRoot.Position or cam.CFrame.Position
+
+		-- 1) Active Supply Drop Planes / Markers
+		if state.espCrates then
+			if type(SupplyMarkersMod) == "table" and type(SupplyMarkersMod.list) == "function" then
+				local ok, list = pcall(SupplyMarkersMod.list)
+				ensureIdentity()
+				if ok and type(list) == "table" then
+					for _, m in ipairs(list) do
+						local p = typeof(m.pos) == "Vector3" and m.pos or (typeof(m.position) == "Vector3" and m.position or nil)
+						if p then
+							local dm = (p - refPos).Magnitude * METERS_PER_STUD
+							table.insert(markers, {
+								pos = p,
+								text = string.format("[AIRDROP] %.0fm", dm),
+								color = Color3.fromRGB(255, 80, 110),
+								distM = dm,
+								priority = 1,
+							})
+						end
+					end
+				end
+			end
+
+			local cratesFolder = Workspace:FindFirstChild("Crates")
+			if cratesFolder then
+				for _, cr in ipairs(cratesFolder:GetChildren()) do
+					if cr:IsA("Model") or cr:IsA("BasePart") then
+						local okP, cf = pcall(function()
+							return cr:IsA("Model") and cr:GetPivot() or (cr :: BasePart).CFrame
+						end)
+						if okP and cf then
+							local p = cf.Position
+							local dm = (p - refPos).Magnitude * METERS_PER_STUD
+							if dm <= 450 then
+								local kind = tostring(cr:GetAttribute("ContainerKind") or cr.Name)
+								local owner = tostring(cr:GetAttribute("OwnerName") or "")
+								local isSupply = string.find(string.lower(kind), "supply") ~= nil or string.find(string.lower(kind), "drop") ~= nil
+								local label = isSupply
+									and string.format("[SUPPLY] %.0fm", dm)
+									or (owner ~= "" and string.format("[CRATE: %s] %.0fm", owner, dm) or string.format("[%s] %.0fm", kind, dm))
+								table.insert(markers, {
+									pos = p + Vector3.new(0, 2, 0),
+									text = label,
+									color = isSupply and Color3.fromRGB(255, 70, 95) or Color3.fromRGB(255, 200, 65),
+									distM = dm,
+									priority = isSupply and 1 or 3,
+								})
+							end
+						end
+					end
+				end
+			end
+		end
+
+		-- 2) Grenades / Projectiles Warning
+		if state.espGrenades then
+			local projFolder = Workspace:FindFirstChild("Projectiles")
+			if projFolder then
+				for _, pr in ipairs(projFolder:GetChildren()) do
+					local okP, p = pcall(function()
+						if pr:IsA("Model") then return pr:GetPivot().Position end
+						if pr:IsA("BasePart") then return pr.Position end
+						return nil
+					end)
+					if okP and typeof(p) == "Vector3" then
+						local dm = (p - refPos).Magnitude * METERS_PER_STUD
+						if dm <= 60 then
+							table.insert(markers, {
+								pos = p + Vector3.new(0, 1, 0),
+								text = string.format("[! %s !] %.0fm", pr.Name, dm),
+								color = Color3.fromRGB(255, 50, 50),
+								distM = dm,
+								priority = 0,
+							})
+						end
+					end
+				end
+			end
+		end
+
+		-- 3) Vehicles
+		if state.espVehicles then
+			local vehFolder = Workspace:FindFirstChild("Vehicles")
+			if vehFolder then
+				for _, vh in ipairs(vehFolder:GetChildren()) do
+					if vh:IsA("Model") and vh:GetAttribute("Destroyed") ~= true then
+						local okP, cf = pcall(vh.GetPivot, vh)
+						if okP and cf then
+							local p = cf.Position
+							local dm = (p - refPos).Magnitude * METERS_PER_STUD
+							if dm <= 600 then
+								local dname = tostring(vh:GetAttribute("DisplayName") or vh.Name)
+								local fuel = tonumber(vh:GetAttribute("Fuel")) or 0
+								local hp = tonumber(vh:GetAttribute("Health")) or 0
+								local maxHp = tonumber(vh:GetAttribute("MaxHealth")) or 1
+								local hpPct = math.floor(math.clamp(hp / math.max(maxHp, 1), 0, 1) * 100)
+								table.insert(markers, {
+									pos = p + Vector3.new(0, 4, 0),
+									text = string.format("[%s] %d%%HP %d%%F %.0fm", dname, hpPct, math.floor(fuel), dm),
+									color = Color3.fromRGB(56, 189, 248),
+									distM = dm,
+									priority = 4,
+								})
+							end
+						end
+					end
+				end
+			end
+		end
+
+		-- 4) Christmas Socks
+		if state.espSocks then
+			local socksFolder = Workspace:FindFirstChild("ChristmasSocks")
+			if socksFolder then
+				for _, sk in ipairs(socksFolder:GetChildren()) do
+					local okP, p = pcall(function()
+						if sk:IsA("BasePart") then return sk.Position end
+						if sk:IsA("Model") then return sk:GetPivot().Position end
+						return nil
+					end)
+					if okP and typeof(p) == "Vector3" then
+						local dm = (p - refPos).Magnitude * METERS_PER_STUD
+						if dm <= 350 then
+							table.insert(markers, {
+								pos = p + Vector3.new(0, 1.5, 0),
+								text = string.format("[SOCK] %.0fm", dm),
+								color = Color3.fromRGB(244, 114, 182),
+								distM = dm,
+								priority = 2,
+							})
+						end
+					end
+				end
+			end
+		end
+
+		-- 5) Recall Towers
+		if state.espRecall then
+			local recFolder = Workspace:FindFirstChild("Recall")
+			if recFolder then
+				for _, tw in ipairs(recFolder:GetChildren()) do
+					if tw:IsA("Model") then
+						local okP, cf = pcall(tw.GetPivot, tw)
+						if okP and cf then
+							local p = cf.Position
+							local dm = (p - refPos).Magnitude * METERS_PER_STUD
+							local st = tostring(tw:GetAttribute("State") or "Tower")
+							table.insert(markers, {
+								pos = p + Vector3.new(0, 12, 0),
+								text = string.format("[RECALL:%s] %.0fm", st, dm),
+								color = Color3.fromRGB(168, 85, 247),
+								distM = dm,
+								priority = 5,
+							})
+						end
+					end
+				end
+			end
+		end
+
+		-- 6) Ground Loot (Filtered by tier & distance)
+		if state.espLoot then
+			local lootFolder = Workspace:FindFirstChild("Loot")
+			if lootFolder then
+				local maxLootDist = tonumber(state.espLootMaxDist) or 110
+				local tierMode = state.espLootTier or "High-Tier"
+				for _, child in ipairs(lootFolder:GetChildren()) do
+					local uid = child:GetAttribute("LootUid")
+					if type(uid) == "number" then
+						local okE, entryL = pcall(function()
+							return type(LootService) == "table" and LootService.getEntry(uid) or nil
+						end)
+						ensureIdentity()
+						if okE and type(entryL) == "table" and typeof(entryL.pos) == "Vector3" then
+							local dm = (entryL.pos - refPos).Magnitude * METERS_PER_STUD
+							if dm <= maxLootDist then
+								local itemId = tostring(entryL.itemId or child.Name)
+								local isWep = entryL.weapon ~= nil
+								local cat = "Item"
+								local dName = itemId
+								if type(ItemConfigMod) == "table" then
+									local okC, cVal = pcall(ItemConfigMod.categoryOf, itemId)
+									local okD, dVal = pcall(ItemConfigMod.displayName, itemId)
+									ensureIdentity()
+									if okC and type(cVal) == "string" then cat = cVal end
+									if okD and type(dVal) == "string" then dName = dVal end
+								end
+								if isWep then
+									cat = "Weapon"
+								end
+
+								local include = false
+								if tierMode == "All" then
+									include = true
+								elseif tierMode == "Weapons + Gear" then
+									include = isWep or cat == "Helmet" or cat == "Vest" or cat == "Backpack"
+								elseif tierMode == "Meds + Armor" then
+									include = cat == "Heal" or cat == "Boost" or cat == "Helmet" or cat == "Vest" or cat == "Backpack"
+								else
+									include = isHighTierItem(itemId, cat, isWep)
+								end
+
+								if include then
+									local col = Color3.fromRGB(250, 204, 21)
+									if isWep then
+										col = Color3.fromRGB(251, 146, 60)
+									elseif cat == "Heal" or cat == "Boost" then
+										col = Color3.fromRGB(74, 222, 128)
+									elseif cat == "Helmet" or cat == "Vest" or cat == "Backpack" then
+										col = Color3.fromRGB(96, 165, 250)
+									elseif cat == "Attachment" then
+										col = Color3.fromRGB(192, 132, 252)
+									end
+									table.insert(markers, {
+										pos = entryL.pos + Vector3.new(0, 1.0, 0),
+										text = string.format("%s (%.0fm)", dName, dm),
+										color = col,
+										distM = dm,
+										priority = isWep and 3 or 6,
+									})
+								end
+							end
+						end
+					end
+				end
+			end
+		end
+
+		table.sort(markers, function(a, b)
+			if a.priority ~= b.priority then
+				return a.priority < b.priority
+			end
+			return a.distM < b.distM
+		end)
+		cachedWorldMarkers = markers
+	end
+
+	-- ============================================================
+	--  Main Render Loop (Aim Lock + Triggerbot + ESP + Radar + Zone)
+	-- ============================================================
+	local function renderStep(dt: number)
+		local cam = Workspace.CurrentCamera
+		if not cam then
+			return
+		end
+
+		local vp = cam.ViewportSize
+		local center = Vector2.new(vp.X * 0.5, vp.Y * 0.5)
+		local myChar = getMyChar()
+		local myRoot = myChar and (myChar:FindFirstChild("HumanoidRootPart") :: BasePart?) or nil
+		local myPos = myRoot and myRoot.Position or cam.CFrame.Position
+		local myTeamId = getMyTeamId()
+
+		-- Camera mode guard (skip aiming in Lobby/Spectate/Deploy or when cursor unlocked)
+		local camMode = "TPP"
+		local isAds = false
+		if type(CameraService) == "table" then
+			local okM, m = pcall(CameraService.getMode)
+			local okA, a = pcall(CameraService.isADS)
+			ensureIdentity()
+			if okM and type(m) == "string" then camMode = m end
+			if okA then isAds = a == true end
+		end
+		local inCombatView = (camMode ~= "Lobby" and camMode ~= "Spectate" and camMode ~= "Deploy")
+			and (myChar == nil or myChar:GetAttribute("Deploy") == nil)
+
+		-- Auto Hold Breath while ADS
+		if state.autoHoldBreath and inCombatView and isAds then
+			if not breathHeldByScript and type(InputService) == "table" and type(InputService.trigger) == "function" then
+				breathHeldByScript = true
+				pcall(InputService.trigger, "HoldBreath", "Begin")
+				ensureIdentity()
+			end
+		elseif breathHeldByScript then
+			stopScriptBreath()
+		end
+
+		-- No Zone Blur
+		if state.noZoneBlur then
+			local zb = Lighting:FindFirstChild("ZoneBlur")
+			if zb and zb:IsA("BlurEffect") and zb.Enabled then
+				zb.Enabled = false
+			end
+		end
+
+		-- FOV Circle
+		if fovCircle then
+			fovCircle.Visible = state.aimLock and state.showFovCircle and inCombatView
+			if fovCircle.Visible then
+				fovCircle.Position = center
+				fovCircle.Radius = tonumber(state.aimFov) or 180
+				fovCircle.Color = lockedTargetChar and Color3.fromRGB(255, 75, 95) or Color3.fromRGB(0, 229, 255)
+			end
+		end
+
+		-- Gather live entities from Workspace.Live
+		local liveFolder = Workspace:FindFirstChild("Live")
+		local espUsed = 0
+		local radarUsed = 0
+		local chamCandidates: { { char: Model, distM: number, isTeammate: boolean, isBot: boolean, isKnocked: boolean } } = {}
+
+		local aimActive = isAimTriggerHeld() and inCombatView
+			and (UserInputService.MouseBehavior == Enum.MouseBehavior.LockCenter or UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton2))
+		local aimOrigin = cam.CFrame.Position
+		if type(CameraService) == "table" and type(CameraService.getAimFrom) == "function" then
+			local okO, af = pcall(CameraService.getAimFrom)
+			ensureIdentity()
+			if okO and typeof(af) == "Vector3" then
+				aimOrigin = af
+			end
+		end
+
+		local fovRadius = tonumber(state.aimFov) or 180
+		local aimMaxDistM = tonumber(state.aimMaxDist) or 450
+		local espMaxDistM = tonumber(state.espMaxDist) or 500
+
+		local bestTargetChar: Model? = nil
+		local bestTargetPart: BasePart? = nil
+		local bestTargetRoot: BasePart? = nil
+		local bestTargetScore = math.huge
+		local stickyStillValid = false
+		local stickyPart: BasePart? = nil
+		local stickyRoot: BasePart? = nil
+
+		-- Setup Radar Frame
+		local showRadar = state.radarEnabled and inCombatView and liveFolder ~= nil
+		local rSize = tonumber(state.radarSize) or 150
+		local rRangeM = tonumber(state.radarRange) or 250
+		local rPosX = 18
+		local rPosY = vp.Y - rSize - 22
+		local rCenterX = rPosX + rSize * 0.5
+		local rCenterY = rPosY + rSize * 0.5
+		local camLookFlat = Vector3.new(cam.CFrame.LookVector.X, 0, cam.CFrame.LookVector.Z)
+		if camLookFlat.Magnitude < 0.001 then
+			camLookFlat = Vector3.new(0, 0, -1)
+		else
+			camLookFlat = camLookFlat.Unit
+		end
+		local camRightFlat = Vector3.new(-camLookFlat.Z, 0, camLookFlat.X)
+
+		if radarBg and radarBorder and radarCrossH and radarCrossV and radarSelf then
+			radarBg.Visible = showRadar
+			radarBorder.Visible = showRadar
+			radarCrossH.Visible = showRadar
+			radarCrossV.Visible = showRadar
+			radarSelf.Visible = showRadar
+			if showRadar then
+				radarBg.Position = Vector2.new(rPosX, rPosY)
+				radarBg.Size = Vector2.new(rSize, rSize)
+				radarBorder.Position = Vector2.new(rPosX, rPosY)
+				radarBorder.Size = Vector2.new(rSize, rSize)
+				radarCrossH.From = Vector2.new(rPosX, rCenterY)
+				radarCrossH.To = Vector2.new(rPosX + rSize, rCenterY)
+				radarCrossV.From = Vector2.new(rCenterX, rPosY)
+				radarCrossV.To = Vector2.new(rCenterX, rPosY + rSize)
+				radarSelf.Position = Vector2.new(rCenterX, rCenterY)
+			end
+		end
+
+		local triggerCandidate = false
+
+		if liveFolder then
+			for _, char in ipairs(liveFolder:GetChildren()) do
+				if char:IsA("Model") and char ~= myChar then
+					local alive, hum, root = isAliveChar(char)
+					if alive and hum and root then
+						local teammate = isSameTeam(char, myTeamId)
+						local isBot = char:GetAttribute("IsBot") == true
+						local isKnocked = char:GetAttribute("Knocked") == true
+						local deployState = char:GetAttribute("Deploy")
+						local isPara = (deployState == "Parachute" or deployState == "FreeFall")
+						local distStuds = (root.Position - myPos).Magnitude
+						local distM = distStuds * METERS_PER_STUD
+
+						-- 2D Radar Blip
+						if showRadar and radarUsed < MAX_ESP_SLOTS and distM <= rRangeM then
+							if (teammate and state.espShowTeammates) or (not teammate and ((isBot and state.espShowBots) or (not isBot and state.espShowPlayers))) then
+								local delta = root.Position - myPos
+								local fwd = delta:Dot(camLookFlat) * METERS_PER_STUD
+								local rgt = delta:Dot(camRightFlat) * METERS_PER_STUD
+								local halfR = (rSize * 0.5) - 5
+								local bx = rCenterX + math.clamp(rgt / rRangeM, -1, 1) * halfR
+								local by = rCenterY - math.clamp(fwd / rRangeM, -1, 1) * halfR
+								radarUsed += 1
+								local blip = getRadarBlip(radarUsed)
+								if blip then
+									blip.Position = Vector2.new(bx, by)
+									blip.Color = teammate and Color3.fromRGB(52, 211, 153)
+										or (isKnocked and Color3.fromRGB(250, 204, 21)
+										or (isBot and Color3.fromRGB(251, 146, 60) or Color3.fromRGB(255, 59, 92)))
+									blip.Visible = true
+								end
+							end
+						end
+
+						-- Aim Lock Target Selection
+						if aimActive and not teammate and distM <= aimMaxDistM then
+							local allowAim = ((isBot and state.aimTargetBots) or (not isBot and state.aimTargetPlayers))
+								and (not (state.aimIgnoreKnocked and isKnocked))
+								and (not (state.aimIgnoreParachute and isPara))
+							if allowAim then
+								local part = getAimPartOf(char, cam, state.aimPart or "Head")
+								if part then
+									local sp, onScr = cam:WorldToViewportPoint(part.Position)
+									if onScr and sp.Z > 0 then
+										local screenDist = (Vector2.new(sp.X, sp.Y) - center).Magnitude
+										local effectiveFov = (state.aimSticky and char == lockedTargetChar) and (fovRadius * 1.35) or fovRadius
+										if screenDist <= effectiveFov then
+											local visibleOk = (not state.aimVisCheck) or hasLineOfSight(aimOrigin, part.Position)
+											if visibleOk then
+												if state.aimSticky and char == lockedTargetChar then
+													stickyStillValid = true
+													stickyPart = part
+													stickyRoot = root
+												end
+												if screenDist < bestTargetScore then
+													bestTargetScore = screenDist
+													bestTargetChar = char
+													bestTargetPart = part
+													bestTargetRoot = root
+												end
+											end
+										end
+									end
+								end
+							end
+						end
+
+						-- Triggerbot Crosshair Check (tight cone on enemy)
+						if (state.triggerbot and not state.autoFireOnLock) and inCombatView and not teammate and distM <= (tonumber(state.triggerMaxDist) or 180) then
+							local allowTrig = ((isBot and state.aimTargetBots) or (not isBot and state.aimTargetPlayers))
+								and (not (state.aimIgnoreKnocked and isKnocked))
+							if allowTrig then
+								local head = char:FindFirstChild("Head") :: BasePart?
+								local torso = (char:FindFirstChild("Torso") or root) :: BasePart?
+								for _, checkPart in ipairs({ head, torso }) do
+									if checkPart then
+										local sp, onScr = cam:WorldToViewportPoint(checkPart.Position)
+										if onScr and sp.Z > 0 then
+											local pxTol = math.clamp(950 / math.max(sp.Z, 8), 7, 36)
+											if (Vector2.new(sp.X, sp.Y) - center).Magnitude <= pxTol then
+												if hasLineOfSight(aimOrigin, checkPart.Position) then
+													triggerCandidate = true
+													break
+												end
+											end
+										end
+									end
+								end
+							end
+						end
+
+						-- Player / Bot ESP
+						if state.espEnabled and distM <= espMaxDistM then
+							local showEnt = (teammate and state.espShowTeammates)
+								or (not teammate and ((isBot and state.espShowBots) or (not isBot and state.espShowPlayers)))
+							if showEnt then
+								if state.espChams then
+									table.insert(chamCandidates, {
+										char = char,
+										distM = distM,
+										isTeammate = teammate,
+										isBot = isBot,
+										isKnocked = isKnocked,
+									})
+								end
+
+								if espUsed < MAX_ESP_SLOTS then
+									local head = char:FindFirstChild("Head") :: BasePart?
+									local topWorld = (head and head.Position or (root.Position + Vector3.new(0, 1.5, 0))) + Vector3.new(0, 0.9, 0)
+									local botWorld = root.Position - Vector3.new(0, 3.0, 0)
+									local topSp, topOn = cam:WorldToViewportPoint(topWorld)
+									local botSp, botOn = cam:WorldToViewportPoint(botWorld)
+									if (topOn or botOn) and topSp.Z > 0 and botSp.Z > 0 then
+										espUsed += 1
+										local slot = getEspSlot(espUsed)
+										local boxH = math.max(math.abs(botSp.Y - topSp.Y), 10)
+										local boxW = boxH * 0.56
+										local cx = (topSp.X + botSp.X) * 0.5
+										local x1 = cx - boxW * 0.5
+										local x2 = cx + boxW * 0.5
+										local y1 = math.min(topSp.Y, botSp.Y)
+										local y2 = y1 + boxH
+
+										local mainColor = teammate and Color3.fromRGB(52, 211, 153)
+											or (char == lockedTargetChar and Color3.fromRGB(0, 229, 255)
+											or (isKnocked and Color3.fromRGB(250, 204, 21)
+											or (isBot and Color3.fromRGB(251, 146, 60) or Color3.fromRGB(255, 59, 92))))
+
+										-- 8-Corner Brackets
+										if state.espBoxes then
+											local cLen = math.clamp(boxW * 0.28, 4, 16)
+											local cs = slot.corners
+											-- Top-Left
+											cs[1].From = Vector2.new(x1, y1); cs[1].To = Vector2.new(x1 + cLen, y1)
+											cs[2].From = Vector2.new(x1, y1); cs[2].To = Vector2.new(x1, y1 + cLen)
+											-- Top-Right
+											cs[3].From = Vector2.new(x2, y1); cs[3].To = Vector2.new(x2 - cLen, y1)
+											cs[4].From = Vector2.new(x2, y1); cs[4].To = Vector2.new(x2, y1 + cLen)
+											-- Bottom-Left
+											cs[5].From = Vector2.new(x1, y2); cs[5].To = Vector2.new(x1 + cLen, y2)
+											cs[6].From = Vector2.new(x1, y2); cs[6].To = Vector2.new(x1, y2 - cLen)
+											-- Bottom-Right
+											cs[7].From = Vector2.new(x2, y2); cs[7].To = Vector2.new(x2 - cLen, y2)
+											cs[8].From = Vector2.new(x2, y2); cs[8].To = Vector2.new(x2, y2 - cLen)
+											for _, ln in ipairs(cs) do
+												ln.Color = mainColor
+												ln.Visible = true
+											end
+										else
+											for _, ln in ipairs(slot.corners) do
+												ln.Visible = false
+											end
+										end
+
+										-- Health Bar
+										if state.espHealth then
+											local hpFrac = math.clamp(hum.Health / math.max(hum.MaxHealth, 1), 0, 1)
+											local barX = x1 - 5
+											slot.hpBg.From = Vector2.new(barX, y1)
+											slot.hpBg.To = Vector2.new(barX, y2)
+											slot.hpBg.Visible = true
+											slot.hpFill.From = Vector2.new(barX, y2)
+											slot.hpFill.To = Vector2.new(barX, y2 - boxH * hpFrac)
+											slot.hpFill.Color = Color3.fromRGB(math.floor(255 * (1 - hpFrac)), math.floor(235 * hpFrac), 70)
+											slot.hpFill.Visible = true
+										else
+											slot.hpBg.Visible = false
+											slot.hpFill.Visible = false
+										end
+
+										-- Tracer
+										if state.espTracers and not teammate then
+											slot.tracer.From = Vector2.new(center.X, vp.Y)
+											slot.tracer.To = Vector2.new(cx, y2)
+											slot.tracer.Color = mainColor
+											slot.tracer.Visible = true
+										else
+											slot.tracer.Visible = false
+										end
+
+										-- Name + Distance + Status Tags
+										if state.espNames then
+											local dName = tostring(char:GetAttribute("DisplayName") or char.Name)
+											local tag = ""
+											if teammate then
+												tag = "[TEAM] "
+											elseif isBot then
+												tag = "[BOT] "
+											end
+											if isKnocked then
+												tag = tag .. "[DOWN] "
+											elseif isPara then
+												tag = tag .. "[AIR] "
+											end
+											slot.nameText.Text = string.format("%s%s  %.0fm", tag, dName, distM)
+											slot.nameText.Position = Vector2.new(cx, y1 - 15)
+											slot.nameText.Color = mainColor
+											slot.nameText.Visible = true
+										else
+											slot.nameText.Visible = false
+										end
+
+										-- Equipped Gun + Helmet / Vest Tier Badge
+										if state.espWeaponGear then
+											local gun = tostring(char:GetAttribute("Equipped") or "")
+											local hLv = tonumber(char:GetAttribute("HelmetLevel")) or 0
+											local vLv = tonumber(char:GetAttribute("VestLevel")) or 0
+											local infoParts: { string } = {}
+											if gun ~= "" then
+												table.insert(infoParts, gun)
+											end
+											if hLv > 0 or vLv > 0 then
+												table.insert(infoParts, string.format("H%d/V%d", hLv, vLv))
+											end
+											if #infoParts > 0 then
+												slot.subText.Text = table.concat(infoParts, " | ")
+												slot.subText.Position = Vector2.new(cx, y2 + 2)
+												slot.subText.Visible = true
+											else
+												slot.subText.Visible = false
+											end
+										else
+											slot.subText.Visible = false
+										end
+
+										-- Skeleton (R6 & R15 fallback)
+										if state.espSkeleton then
+											local torso = (char:FindFirstChild("Torso") or char:FindFirstChild("UpperTorso")) :: BasePart?
+											local lArm = (char:FindFirstChild("Left Arm") or char:FindFirstChild("LeftUpperArm")) :: BasePart?
+											local rArm = (char:FindFirstChild("Right Arm") or char:FindFirstChild("RightUpperArm")) :: BasePart?
+											local lLeg = (char:FindFirstChild("Left Leg") or char:FindFirstChild("LeftUpperLeg")) :: BasePart?
+											local rLeg = (char:FindFirstChild("Right Leg") or char:FindFirstChild("RightUpperLeg")) :: BasePart?
+											local pairsList = {
+												{ head, torso },
+												{ torso, lArm },
+												{ torso, rArm },
+												{ torso, lLeg },
+												{ torso, rLeg },
+											}
+											for bi, bp in ipairs(pairsList) do
+												local ln = slot.bones[bi]
+												if ln and bp[1] and bp[2] then
+													local p1, on1 = cam:WorldToViewportPoint(bp[1].Position)
+													local p2, on2 = cam:WorldToViewportPoint(bp[2].Position)
+													if (on1 or on2) and p1.Z > 0 and p2.Z > 0 then
+														ln.From = Vector2.new(p1.X, p1.Y)
+														ln.To = Vector2.new(p2.X, p2.Y)
+														ln.Color = mainColor
+														ln.Visible = true
+													else
+														ln.Visible = false
+													end
+												elseif ln then
+													ln.Visible = false
+												end
+											end
+										else
+											for _, ln in ipairs(slot.bones) do
+												ln.Visible = false
+											end
+										end
+									end
+								end
+							end
+						end
+					end
+				end
+			end
+		end
+
+		-- Hide unused ESP & Radar slots
+		for i = espUsed + 1, #espSlots do
+			hideEspSlot(espSlots[i])
+		end
+		for i = radarUsed + 1, #radarBlips do
+			if radarBlips[i] then
+				radarBlips[i].Visible = false
+			end
+		end
+
+		-- Update Highlight Chams (capped to MAX_CHAM_HIGHLIGHTS closest)
+		if state.espEnabled and state.espChams then
+			table.sort(chamCandidates, function(a, b) return a.distM < b.distM end)
+			local keepMap: { [Model]: boolean } = {}
+			local limit = math.min(#chamCandidates, MAX_CHAM_HIGHLIGHTS)
+			for i = 1, limit do
+				local c = chamCandidates[i]
+				keepMap[c.char] = true
+				local hl = activeChams[c.char]
+				if not hl or not hl.Parent then
+					hl = Instance.new("Highlight")
+					hl.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+					hl.FillTransparency = 0.65
+					hl.OutlineTransparency = 0.1
+					hl.Adornee = c.char
+					hl.Parent = chamFolder
+					activeChams[c.char] = hl
+				end
+				local col = c.isTeammate and Color3.fromRGB(52, 211, 153)
+					or (c.isKnocked and Color3.fromRGB(250, 204, 21)
+					or (c.isBot and Color3.fromRGB(251, 146, 60) or Color3.fromRGB(255, 59, 92)))
+				hl.FillColor = col
+				hl.OutlineColor = col
+			end
+			for m, hl in pairs(activeChams) do
+				if not keepMap[m] then
+					pcall(function() hl:Destroy() end)
+					activeChams[m] = nil
+				end
+			end
+		elseif next(activeChams) ~= nil then
+			clearAllChams()
+		end
+
+		-- Apply Camera Aim Lock via Native CameraClientService.setViewAngles
+		if aimActive then
+			if stickyStillValid and stickyPart and stickyRoot then
+				bestTargetChar = lockedTargetChar
+				bestTargetPart = stickyPart
+				bestTargetRoot = stickyRoot
+			else
+				lockedTargetChar = bestTargetChar
+			end
+		else
+			lockedTargetChar = nil
+		end
+
+		if aimActive and bestTargetChar and bestTargetPart and bestTargetRoot and type(CameraService) == "table" and type(CameraService.setViewAngles) == "function" then
+			local aimPt = computeBallisticsPoint(aimOrigin, bestTargetPart, bestTargetRoot)
+			local dir = aimPt - aimOrigin
+			if dir.Magnitude > 0.1 then
+				local targetYaw, targetPitch = dirToYawPitch(dir)
+				local okY, curYaw = pcall(CameraService.getYaw)
+				local okP, curPitch = pcall(CameraService.getPitch)
+				ensureIdentity()
+				if okY and okP and type(curYaw) == "number" and type(curPitch) == "number" then
+					local smooth = math.clamp(tonumber(state.aimSmooth) or 0.30, 0.05, 1.0)
+					local alpha = smooth >= 0.98 and 1.0 or math.clamp(1 - math.exp(-smooth * 32 * math.max(dt, 0.001)), 0.02, 1.0)
+					local newYaw = (curYaw + angleDeltaDeg(targetYaw, curYaw) * alpha) % 360
+					local newPitch = math.clamp(curPitch + (targetPitch - curPitch) * alpha, -85, 85)
+					pcall(CameraService.setViewAngles, newYaw, newPitch)
+					ensureIdentity()
+				end
+			end
+		end
+
+		-- Auto-Fire on Lock / Triggerbot
+		local shouldFireNow = false
+		if state.autoFireOnLock and aimActive and bestTargetChar ~= nil then
+			shouldFireNow = true
+		elseif state.triggerbot and triggerCandidate then
+			shouldFireNow = true
+		end
+
+		if shouldFireNow and inCombatView then
+			local now = os.clock()
+			if triggerAcquireAt == 0 then
+				triggerAcquireAt = now
+			end
+			local delaySec = math.clamp(tonumber(state.triggerDelayMs) or 35, 0, 300) / 1000
+			if (now - triggerAcquireAt) >= delaySec then
+				if not triggerFiring and type(InputService) == "table" and type(InputService.trigger) == "function" then
+					triggerFiring = true
+					pcall(InputService.trigger, "Fire", "Begin")
+					ensureIdentity()
+				end
+			end
+		else
+			triggerAcquireAt = 0
+			stopScriptFire()
+		end
+
+		-- World Markers Rendering
+		local wUsed = 0
+		if inCombatView then
+			for _, mk in ipairs(cachedWorldMarkers) do
+				if wUsed >= MAX_WORLD_SLOTS then
+					break
+				end
+				local sp, onScr = cam:WorldToViewportPoint(mk.pos)
+				if onScr and sp.Z > 0 then
+					wUsed += 1
+					local ws = getWorldSlot(wUsed)
+					ws.dot.Position = Vector2.new(sp.X, sp.Y)
+					ws.dot.Color = mk.color
+					ws.dot.Visible = true
+					ws.label.Text = mk.text
+					ws.label.Position = Vector2.new(sp.X, sp.Y - 14)
+					ws.label.Color = mk.color
+					ws.label.Visible = true
+				end
+			end
+		end
+		for i = wUsed + 1, #worldSlots do
+			hideWorldSlot(worldSlots[i])
+		end
+
+		-- Safe Zone & Red Barrage HUD Indicators
+		if state.espZoneInfo and inCombatView then
+			local matchInfo = ReplicatedStorage:FindFirstChild("MatchInfo")
+			if matchInfo then
+				local outside = false
+				local distOutM = 0
+				if type(ZoneService) == "table" then
+					local okO, o = pcall(ZoneService.isOutside)
+					local okD, d = pcall(ZoneService.getDistanceOutside)
+					ensureIdentity()
+					if okO then outside = o == true end
+					if okD and type(d) == "number" then distOutM = d * METERS_PER_STUD end
+				end
+
+				local bR = tonumber(matchInfo:GetAttribute("BarrageR")) or -1
+				local inBarrage = false
+				if bR > 0 then
+					local bCX = tonumber(matchInfo:GetAttribute("BarrageCX")) or 0
+					local bCZ = tonumber(matchInfo:GetAttribute("BarrageCZ")) or 0
+					local dB = Vector2.new(myPos.X - bCX, myPos.Z - bCZ).Magnitude
+					inBarrage = dB <= (bR + 40)
+				end
+
+				if inBarrage then
+					zoneBanner.Text = "!! RED BARRAGE ARTILLERY ZONE - TAKE COVER !!"
+					zoneBanner.Color = Color3.fromRGB(255, 65, 65)
+					zoneBanner.Position = Vector2.new(center.X, 74)
+					zoneBanner.Visible = true
+				elseif outside then
+					zoneBanner.Text = string.format("OUTSIDE SAFE ZONE (%.0fm) - HEAD TO SAFE CENTER", distOutM)
+					zoneBanner.Color = Color3.fromRGB(255, 196, 0)
+					zoneBanner.Position = Vector2.new(center.X, 74)
+					zoneBanner.Visible = true
+				else
+					zoneBanner.Visible = false
+				end
+
+				-- Show on-screen beacon for Next Safe Zone center when outside
+				local nextR = tonumber(matchInfo:GetAttribute("ZoneNextR")) or -1
+				local zCX = nextR > 0 and (tonumber(matchInfo:GetAttribute("ZoneNextCX")) or 0) or (tonumber(matchInfo:GetAttribute("ZoneCX")) or 0)
+				local zCZ = nextR > 0 and (tonumber(matchInfo:GetAttribute("ZoneNextCZ")) or 0) or (tonumber(matchInfo:GetAttribute("ZoneCZ")) or 0)
+				if outside and (zCX ~= 0 or zCZ ~= 0) then
+					local zWorld = Vector3.new(zCX, myPos.Y + 25, zCZ)
+					local zDistM = Vector2.new(zCX - myPos.X, zCZ - myPos.Z).Magnitude * METERS_PER_STUD
+					local zSp, zOn = cam:WorldToViewportPoint(zWorld)
+					if zOn and zSp.Z > 0 then
+						zoneArrowText.Text = string.format("[SAFE ZONE CENTER] %.0fm", zDistM)
+						zoneArrowText.Position = Vector2.new(math.clamp(zSp.X, 80, vp.X - 80), math.clamp(zSp.Y, 95, vp.Y - 60))
+						zoneArrowText.Visible = true
+					else
+						zoneArrowText.Visible = false
+					end
+				else
+					zoneArrowText.Visible = false
+				end
+			else
+				zoneBanner.Visible = false
+				zoneArrowText.Visible = false
+			end
+		else
+			if zoneBanner then zoneBanner.Visible = false end
+			if zoneArrowText then zoneArrowText.Visible = false end
+		end
+	end
+
+	maid:BindRenderStep("NewsoyesDropzoneBRRender", Enum.RenderPriority.Camera.Value + 5, renderStep)
+
+	-- ============================================================
+	--  Background Loops: World Cache, Smart Auto-Loot, Auto-Heal, Doors, Reload, Scope, Lobby
+	-- ============================================================
+	maid:Spawn(function()
+		while maid:IsAlive() do
+			pcall(refreshWorldMarkers)
+			task.wait(0.45)
+		end
+	end)
+
+	-- Smart Auto-Loot (100% legitimate LootClientService.getNearby() reach!)
+	local recentPickups: { [number]: number } = {}
+	maid:Spawn(function()
+		while maid:IsAlive() do
+			if state.autoLoot and type(LootService) == "table" and type(LootService.getNearby) == "function" and type(LootService.pickUp) == "function" then
+				pcall(function()
+					local char = getMyChar()
+					if not char or char:GetAttribute("Knocked") == true or char:GetAttribute("Deploy") ~= nil or char:GetAttribute("InVehicle") == true then
+						return
+					end
+					if triggerFiring then
+						return
+					end
+					local nearby = LootService.getNearby()
+					ensureIdentity()
+					if type(nearby) ~= "table" then
+						return
+					end
+					local now = os.clock()
+					for _, item in ipairs(nearby) do
+						local uid = item.uid
+						if type(uid) == "number" and (not recentPickups[uid] or (now - recentPickups[uid]) > 0.85) then
+							local canTake = tonumber(item.canTake) or 0
+							local isWeapon = item.weapon ~= nil
+							local cat = tostring(item.category or "")
+							local shouldPick = false
+							if state.autoLootUpgradesOnly then
+								if item.upgrade == true then
+									shouldPick = true
+								elseif not isWeapon and item.need == true and canTake > 0 then
+									shouldPick = true
+								elseif (cat == "Heal" or cat == "Boost") and canTake > 0 then
+									shouldPick = true
+								end
+							else
+								if not isWeapon and canTake > 0 then
+									shouldPick = true
+								elseif item.upgrade == true then
+									shouldPick = true
+								end
+							end
+							if shouldPick then
+								recentPickups[uid] = now
+								pcall(LootService.pickUp, uid)
+								ensureIdentity()
+								break
+							end
+						end
+					end
+				end)
+			end
+			task.wait(0.20)
+		end
+	end)
+
+	-- Auto-Heal, Auto-Boost, Auto-Open Doors, Auto-Reload, Clear Scope, Lobby Auto-Queue
+	local lastDoorToggleAt = 0
+	local lastHealTryAt = 0
+	local lastReloadTryAt = 0
+	local lastQueueTryAt = 0
+
+	maid:Spawn(function()
+		while maid:IsAlive() do
+			pcall(function()
+				local now = os.clock()
+				local char = getMyChar()
+				local alive, hum = false, nil
+				if char then
+					alive, hum = isAliveChar(char)
+				end
+
+				-- Clear Scope Overlay (keeps crosshair reticle, hides black mask frames)
+				local pgui = LocalPlayer:FindFirstChildOfClass("PlayerGui")
+				if pgui then
+					local scopeGui = pgui:FindFirstChild("CombatScope")
+					if scopeGui and scopeGui:IsA("ScreenGui") then
+						for _, d in ipairs(scopeGui:GetDescendants()) do
+							if d:IsA("Frame") and d.BackgroundColor3 == Color3.new(0, 0, 0) and d.Size.X.Scale >= 0.4 then
+								if state.clearScope then
+									if d:GetAttribute("_nyOrigBgT") == nil then
+										d:SetAttribute("_nyOrigBgT", d.BackgroundTransparency)
+									end
+									d.BackgroundTransparency = 1
+								elseif d:GetAttribute("_nyOrigBgT") ~= nil then
+									d.BackgroundTransparency = tonumber(d:GetAttribute("_nyOrigBgT")) or 0
+								end
+							end
+						end
+					end
+				end
+
+				-- Auto-Heal & Auto-Boost
+				if alive and hum and char and char:GetAttribute("Knocked") ~= true and char:GetAttribute("Deploy") == nil and char:GetAttribute("UsingItem") == nil then
+					if type(HealService) == "table" and type(HealService.useBest) == "function" and (now - lastHealTryAt) > 1.2 then
+						local hState = type(HealService.getState) == "function" and HealService.getState() or nil
+						ensureIdentity()
+						if hState == nil and not triggerFiring then
+							local hpPct = (hum.Health / math.max(hum.MaxHealth, 1)) * 100
+							if state.autoHeal and hpPct <= (tonumber(state.autoHealThreshold) or 65) then
+								lastHealTryAt = now
+								pcall(HealService.useBest, "Heal")
+								ensureIdentity()
+							elseif state.autoBoost then
+								local boost = tonumber(char:GetAttribute("Boost")) or 0
+								if boost <= (tonumber(state.autoBoostThreshold) or 35) then
+									lastHealTryAt = now
+									pcall(HealService.useBest, "Boost")
+									ensureIdentity()
+								end
+							end
+						end
+					end
+
+					-- Auto-Open Doors
+					if state.autoOpenDoors and type(DoorService) == "table" and type(DoorService.getTarget) == "function" and type(DoorService.toggle) == "function" then
+						if (now - lastDoorToggleAt) > 0.65 then
+							local doorTarget = DoorService.getTarget()
+							ensureIdentity()
+							if typeof(doorTarget) == "Instance" and doorTarget:GetAttribute("Open") ~= true then
+								lastDoorToggleAt = now
+								pcall(DoorService.toggle)
+								ensureIdentity()
+							end
+						end
+					end
+
+					-- Auto-Reload
+					if state.autoReload and type(WeaponService) == "table" and type(WeaponService.getState) == "function" and type(WeaponService.reload) == "function" then
+						if (now - lastReloadTryAt) > 0.7 then
+							local ws = WeaponService.getState()
+							ensureIdentity()
+							if type(ws) == "table" and ws.isGun == true and ws.reloading ~= true and (tonumber(ws.ammo) or 0) <= 0 and (tonumber(ws.reserve) or 0) > 0 then
+								lastReloadTryAt = now
+								pcall(WeaponService.reload)
+								ensureIdentity()
+							end
+						end
+					end
+				end
+
+				-- Lobby Auto-Queue
+				if state.lobbyAutoQueue and type(LobbyService) == "table" and type(LobbyService.isInLobby) == "function" and (now - lastQueueTryAt) > 3.0 then
+					local okIn, inLobby = pcall(LobbyService.isInLobby)
+					ensureIdentity()
+					if okIn and inLobby == true and LocalPlayer:GetAttribute("Ready") ~= true then
+						lastQueueTryAt = now
+						if type(LobbyService.ready) == "function" then
+							pcall(LobbyService.ready)
+							ensureIdentity()
+						end
+					end
+				end
+			end)
+			task.wait(0.25)
+		end
+	end)
+
+	-- ============================================================
+	--  WindUI Tabs & Controls
+	-- ============================================================
+	local CombatTab = Window:Tab({ Title = "Combat", Icon = "crosshair" })
+	CombatTab:Section({ Title = "Ballistics Camera Aim Lock (Anti-Cheat Safe)" })
+	CombatTab:Toggle({
+		Title = "Enable Aim Lock",
+		Desc = "ใช้ CameraClientService ของเกมโดยตรง (เนียนไม่กระตุก)",
+		Icon = "crosshair",
+		Value = state.aimLock,
+		Callback = function(v: boolean) state.aimLock = v autoSave() end,
+	})
+	CombatTab:Dropdown({
+		Title = "Aim Activation Mode",
+		Values = { "Hold RMB", "ADS / Aim", "Toggle Key", "Always" },
+		Value = state.aimTriggerMode,
+		Callback = function(v: string) state.aimTriggerMode = v autoSave() end,
+	})
+	CombatTab:Dropdown({
+		Title = "Target Hitbox Part",
+		Values = { "Head", "Torso", "Nearest" },
+		Value = state.aimPart,
+		Callback = function(v: string) state.aimPart = v autoSave() end,
+	})
+	CombatTab:Slider({
+		Title = "Aim Smoothness (0.1 = Legit, 1.0 = Snap)",
+		Step = 0.05,
+		Value = { Min = 0.05, Max = 1.0, Default = state.aimSmooth },
+		Callback = function(v: number) state.aimSmooth = v autoSave() end,
+	})
+	CombatTab:Slider({
+		Title = "Aim FOV Radius (px)",
+		Step = 10,
+		Value = { Min = 40, Max = 450, Default = state.aimFov },
+		Callback = function(v: number) state.aimFov = v autoSave() end,
+	})
+	CombatTab:Slider({
+		Title = "Aim Max Distance (m)",
+		Step = 25,
+		Value = { Min = 50, Max = 900, Default = state.aimMaxDist },
+		Callback = function(v: number) state.aimMaxDist = v autoSave() end,
+	})
+	CombatTab:Toggle({
+		Title = "Ballistics Drop & Velocity Lead",
+		Desc = "คำนวณแรงโน้มถ่วง แรงต้านอากาศ ระยะ Zeroing และดักหน้าเป้าจริง",
+		Icon = "target",
+		Value = state.aimBallistics,
+		Callback = function(v: boolean) state.aimBallistics = v autoSave() end,
+	})
+	CombatTab:Slider({
+		Title = "Velocity Lead Multiplier",
+		Step = 0.05,
+		Value = { Min = 0.0, Max = 1.5, Default = state.aimLeadScale },
+		Callback = function(v: number) state.aimLeadScale = v autoSave() end,
+	})
+	CombatTab:Toggle({ Title = "Sticky Target Lock", Icon = "lock", Value = state.aimSticky, Callback = function(v: boolean) state.aimSticky = v autoSave() end })
+	CombatTab:Toggle({ Title = "Visibility / Wall Check", Icon = "eye", Value = state.aimVisCheck, Callback = function(v: boolean) state.aimVisCheck = v autoSave() end })
+	CombatTab:Toggle({ Title = "Show FOV Circle", Icon = "circle", Value = state.showFovCircle, Callback = function(v: boolean) state.showFovCircle = v autoSave() end })
+	CombatTab:Toggle({ Title = "Target Real Players", Icon = "user", Value = state.aimTargetPlayers, Callback = function(v: boolean) state.aimTargetPlayers = v autoSave() end })
+	CombatTab:Toggle({ Title = "Target AI Bots", Icon = "bot", Value = state.aimTargetBots, Callback = function(v: boolean) state.aimTargetBots = v autoSave() end })
+	CombatTab:Toggle({ Title = "Ignore Knocked / Downed", Icon = "shield", Value = state.aimIgnoreKnocked, Callback = function(v: boolean) state.aimIgnoreKnocked = v autoSave() end })
+	CombatTab:Toggle({ Title = "Ignore Parachuting Players", Icon = "plane", Value = state.aimIgnoreParachute, Callback = function(v: boolean) state.aimIgnoreParachute = v autoSave() end })
+
+	CombatTab:Section({ Title = "Recoil, Spread & Auto-Fire" })
+	CombatTab:Toggle({
+		Title = "Recoil & Camera Kick Control",
+		Icon = "sliders-horizontal",
+		Value = state.recoilControl,
+		Callback = function(v: boolean) state.recoilControl = v autoSave() end,
+	})
+	CombatTab:Slider({
+		Title = "Recoil Reduction (%)",
+		Step = 5,
+		Value = { Min = 0, Max = 100, Default = state.recoilReduction },
+		Callback = function(v: number) state.recoilReduction = v autoSave() end,
+	})
+	CombatTab:Toggle({
+		Title = "Bullet Spread Control",
+		Icon = "wind",
+		Value = state.spreadControl,
+		Callback = function(v: boolean) state.spreadControl = v autoSave() end,
+	})
+	CombatTab:Slider({
+		Title = "Spread Reduction (%)",
+		Step = 5,
+		Value = { Min = 0, Max = 100, Default = state.spreadReduction },
+		Callback = function(v: number) state.spreadReduction = v autoSave() end,
+	})
+	CombatTab:Toggle({ Title = "Auto Hold Breath (ADS Stability)", Icon = "activity", Value = state.autoHoldBreath, Callback = function(v: boolean) state.autoHoldBreath = v autoSave() end })
+	CombatTab:Toggle({ Title = "Auto Reload When Mag Empty", Icon = "rotate-cw", Value = state.autoReload, Callback = function(v: boolean) state.autoReload = v autoSave() end })
+	CombatTab:Toggle({ Title = "Triggerbot (Auto-Shoot On Crosshair)", Icon = "zap", Value = state.triggerbot, Callback = function(v: boolean) state.triggerbot = v autoSave() end })
+	CombatTab:Toggle({ Title = "Auto-Fire While Aim Locked", Icon = "flame", Value = state.autoFireOnLock, Callback = function(v: boolean) state.autoFireOnLock = v autoSave() end })
+	CombatTab:Slider({
+		Title = "Triggerbot Reaction Delay (ms)",
+		Step = 5,
+		Value = { Min = 0, Max = 250, Default = state.triggerDelayMs },
+		Callback = function(v: number) state.triggerDelayMs = v autoSave() end,
+	})
+	CombatTab:Slider({
+		Title = "Triggerbot Max Distance (m)",
+		Step = 20,
+		Value = { Min = 30, Max = 400, Default = state.triggerMaxDist },
+		Callback = function(v: number) state.triggerMaxDist = v autoSave() end,
+	})
+
+	local EspTab = Window:Tab({ Title = "ESP & Radar", Icon = "eye" })
+	EspTab:Section({ Title = "Players & Bots ESP" })
+	EspTab:Toggle({ Title = "Enable Player / Bot ESP", Icon = "eye", Value = state.espEnabled, Callback = function(v: boolean) state.espEnabled = v autoSave() end })
+	EspTab:Slider({
+		Title = "ESP Max Distance (m)",
+		Step = 25,
+		Value = { Min = 100, Max = 1000, Default = state.espMaxDist },
+		Callback = function(v: number) state.espMaxDist = v autoSave() end,
+	})
+	EspTab:Toggle({ Title = "Show Real Players (Red)", Icon = "user", Value = state.espShowPlayers, Callback = function(v: boolean) state.espShowPlayers = v autoSave() end })
+	EspTab:Toggle({ Title = "Show AI Bots (Orange)", Icon = "bot", Value = state.espShowBots, Callback = function(v: boolean) state.espShowBots = v autoSave() end })
+	EspTab:Toggle({ Title = "Show Teammates (Green)", Icon = "users", Value = state.espShowTeammates, Callback = function(v: boolean) state.espShowTeammates = v autoSave() end })
+	EspTab:Toggle({ Title = "8-Corner Tactical Boxes", Icon = "square", Value = state.espBoxes, Callback = function(v: boolean) state.espBoxes = v autoSave() end })
+	EspTab:Toggle({ Title = "Names, Distance & Status Tags", Icon = "tag", Value = state.espNames, Callback = function(v: boolean) state.espNames = v autoSave() end })
+	EspTab:Toggle({ Title = "Equipped Gun & Armor (H/V Level)", Icon = "shield", Value = state.espWeaponGear, Callback = function(v: boolean) state.espWeaponGear = v autoSave() end })
+	EspTab:Toggle({ Title = "Health Bars", Icon = "heart", Value = state.espHealth, Callback = function(v: boolean) state.espHealth = v autoSave() end })
+	EspTab:Toggle({ Title = "Bone Skeleton Lines", Icon = "activity", Value = state.espSkeleton, Callback = function(v: boolean) state.espSkeleton = v autoSave() end })
+	EspTab:Toggle({ Title = "Snapline Tracers", Icon = "navigation", Value = state.espTracers, Callback = function(v: boolean) state.espTracers = v autoSave() end })
+	EspTab:Toggle({
+		Title = "Highlight Chams (Nearest 18)",
+		Desc = "จำกัด 18 ตัวใกล้สุดเพื่อกันเกินโควตา Highlight ของ Roblox",
+		Icon = "sparkles",
+		Value = state.espChams,
+		Callback = function(v: boolean) state.espChams = v autoSave() end,
+	})
+
+	EspTab:Section({ Title = "2D Tactical Radar" })
+	EspTab:Toggle({ Title = "Enable 2D Minimap Radar", Icon = "radar", Value = state.radarEnabled, Callback = function(v: boolean) state.radarEnabled = v autoSave() end })
+	EspTab:Slider({
+		Title = "Radar Box Size (px)",
+		Step = 10,
+		Value = { Min = 100, Max = 260, Default = state.radarSize },
+		Callback = function(v: number) state.radarSize = v autoSave() end,
+	})
+	EspTab:Slider({
+		Title = "Radar Scan Range (m)",
+		Step = 25,
+		Value = { Min = 75, Max = 500, Default = state.radarRange },
+		Callback = function(v: number) state.radarRange = v autoSave() end,
+	})
+
+	local WorldTab = Window:Tab({ Title = "World & Loot", Icon = "package" })
+	WorldTab:Section({ Title = "World, Vehicles & Event ESP" })
+	WorldTab:Toggle({ Title = "Supply Airdrops & Death Crates", Icon = "box", Value = state.espCrates, Callback = function(v: boolean) state.espCrates = v autoSave() end })
+	WorldTab:Toggle({ Title = "Vehicles ESP (Dacia/UAZ/Buggy/Moto)", Icon = "compass", Value = state.espVehicles, Callback = function(v: boolean) state.espVehicles = v autoSave() end })
+	WorldTab:Toggle({ Title = "Christmas Socks ESP", Icon = "gift", Value = state.espSocks, Callback = function(v: boolean) state.espSocks = v autoSave() end })
+	WorldTab:Toggle({ Title = "Recall Uplink Towers ESP", Icon = "flag", Value = state.espRecall, Callback = function(v: boolean) state.espRecall = v autoSave() end })
+	WorldTab:Toggle({ Title = "Grenade / Explosive Danger ESP", Icon = "triangle-alert", Value = state.espGrenades, Callback = function(v: boolean) state.espGrenades = v autoSave() end })
+	WorldTab:Toggle({ Title = "Safe Zone & Red Barrage HUD Alert", Icon = "map-pin", Value = state.espZoneInfo, Callback = function(v: boolean) state.espZoneInfo = v autoSave() end })
+
+	WorldTab:Section({ Title = "Ground Loot Filter" })
+	WorldTab:Toggle({ Title = "Enable Ground Loot ESP", Icon = "package", Value = state.espLoot, Callback = function(v: boolean) state.espLoot = v autoSave() end })
+	WorldTab:Dropdown({
+		Title = "Loot Filter Tier",
+		Values = { "High-Tier", "Weapons + Gear", "Meds + Armor", "All" },
+		Value = state.espLootTier,
+		Callback = function(v: string) state.espLootTier = v autoSave() end,
+	})
+	WorldTab:Slider({
+		Title = "Loot ESP Max Distance (m)",
+		Step = 10,
+		Value = { Min = 30, Max = 250, Default = state.espLootMaxDist },
+		Callback = function(v: number) state.espLootMaxDist = v autoSave() end,
+	})
+
+	local AutoTab = Window:Tab({ Title = "Auto & QoL", Icon = "zap" })
+	local statusPara = AutoTab:Paragraph({ Title = "Live Match Telemetry", Desc = "Loading match data..." })
+	AutoTab:Section({ Title = "Anti-Cheat Safe Automation" })
+	AutoTab:Toggle({
+		Title = "Smart Auto-Loot (Legit Reach)",
+		Desc = "เก็บอัตโนมัติเฉพาะของที่อยู่ในระยะเอื้อมจริงผ่าน LootClientService",
+		Icon = "package",
+		Value = state.autoLoot,
+		Callback = function(v: boolean) state.autoLoot = v autoSave() end,
+	})
+	AutoTab:Toggle({
+		Title = "Only Auto-Loot Upgrades / Needs / Meds",
+		Icon = "square-check",
+		Value = state.autoLootUpgradesOnly,
+		Callback = function(v: boolean) state.autoLootUpgradesOnly = v autoSave() end,
+	})
+	AutoTab:Toggle({
+		Title = "Auto-Heal (Best MedKit/FirstAid/Bandage)",
+		Icon = "heart-pulse",
+		Value = state.autoHeal,
+		Callback = function(v: boolean) state.autoHeal = v autoSave() end,
+	})
+	AutoTab:Slider({
+		Title = "Auto-Heal HP Threshold (%)",
+		Step = 5,
+		Value = { Min = 20, Max = 90, Default = state.autoHealThreshold },
+		Callback = function(v: number) state.autoHealThreshold = v autoSave() end,
+	})
+	AutoTab:Toggle({
+		Title = "Auto-Boost (Energy Drink / Painkiller)",
+		Icon = "sparkles",
+		Value = state.autoBoost,
+		Callback = function(v: boolean) state.autoBoost = v autoSave() end,
+	})
+	AutoTab:Slider({
+		Title = "Auto-Boost Threshold",
+		Step = 5,
+		Value = { Min = 10, Max = 80, Default = state.autoBoostThreshold },
+		Callback = function(v: number) state.autoBoostThreshold = v autoSave() end,
+	})
+	AutoTab:Toggle({ Title = "Auto-Open Doors On Approach", Icon = "folder-open", Value = state.autoOpenDoors, Callback = function(v: boolean) state.autoOpenDoors = v autoSave() end })
+	AutoTab:Toggle({ Title = "Lobby Auto-Queue (Auto Ready)", Icon = "play", Value = state.lobbyAutoQueue, Callback = function(v: boolean) state.lobbyAutoQueue = v autoSave() end })
+
+	AutoTab:Section({ Title = "Visual Clarity" })
+	AutoTab:Toggle({ Title = "Clear Scope Black Vignette", Icon = "maximize-2", Value = state.clearScope, Callback = function(v: boolean) state.clearScope = v autoSave() end })
+	AutoTab:Toggle({
+		Title = "Remove Fog & Haze",
+		Icon = "cloud-off",
+		Value = state.noFog,
+		Callback = function(v: boolean)
+			state.noFog = v
+			applyNoFog(v)
+			autoSave()
+		end,
+	})
+	AutoTab:Toggle({ Title = "Disable Zone Screen Blur", Icon = "sun", Value = state.noZoneBlur, Callback = function(v: boolean) state.noZoneBlur = v autoSave() end })
+
+	-- Live Telemetry & Mini-HUD Subtitle (English-only for HUD font!)
+	maid:Spawn(function()
+		while maid:IsAlive() do
+			pcall(function()
+				local mapId = tostring(Workspace:GetAttribute("MapId") or "Lobby")
+				local role = tostring(Workspace:GetAttribute("PlaceRole") or "Match")
+				local matchInfo = ReplicatedStorage:FindFirstChild("MatchInfo")
+				local aliveCnt = matchInfo and tonumber(matchInfo:GetAttribute("Alive")) or 0
+				local teamsCnt = matchInfo and tonumber(matchInfo:GetAttribute("AliveTeams")) or 0
+				local zPhase = matchInfo and tonumber(matchInfo:GetAttribute("ZonePhase")) or 0
+				local zState = matchInfo and tostring(matchInfo:GetAttribute("ZoneState") or "-") or "-"
+				local kills = tonumber(LocalPlayer:GetAttribute("Kills")) or 0
+				local dmg = math.floor(tonumber(LocalPlayer:GetAttribute("Damage")) or 0)
+				local socks = tonumber(LocalPlayer:GetAttribute("ChristmasSocks")) or 0
+
+				local gunText = "None"
+				if type(WeaponService) == "table" and type(WeaponService.getState) == "function" then
+					local okW, ws = pcall(WeaponService.getState)
+					ensureIdentity()
+					if okW and type(ws) == "table" and ws.weaponId then
+						gunText = string.format("%s (%d/%d | %dm)", tostring(ws.weaponId), tonumber(ws.ammo) or 0, tonumber(ws.reserve) or 0, tonumber(ws.zeroing) or 100)
+					end
+				end
+
+				local liveFolderNow = Workspace:FindFirstChild("Live")
+				local humans, bots = 0, 0
+				if liveFolderNow then
+					for _, c in ipairs(liveFolderNow:GetChildren()) do
+						if c:IsA("Model") and c:GetAttribute("Eliminated") ~= true then
+							if c:GetAttribute("IsBot") == true then bots += 1 else humans += 1 end
+						end
+					end
+				end
+
+				ensureIdentity()
+				statusPara:SetDesc(string.format(
+					"Map: %s (%s) | Alive: %d (%d Teams)\nEntities: %d Players / %d Bots | Zone P%d (%s)\nWeapon: %s\nKills: %d | Damage: %d | Socks: %d",
+					mapId, role, aliveCnt, teamsCnt, humans, bots, zPhase, zState, gunText, kills, dmg, socks
+				))
+				overlay.SetSubtitle(string.format("Dropzone %s | Alive:%d (%dP/%dB) | K:%d", mapId, aliveCnt, humans, bots, kills))
+			end)
+			task.wait(1.0)
+		end
+	end)
+
+	-- Shared Universal Movement/Visuals + Profiles/Themes/Switch Game/Unload Tabs
+	UF.BuildPlayerAndUtilityTabs(ctx, Window, state, engine, autoSave, true)
+	UF.BuildSharedFooterTabs(
+		ctx, Window, entry.id, activeProfile,
+		function(n) activeProfile = n end,
+		function() return state end,
+		function(p) ctx.LaunchGame(entry.id, p) end,
+		{ overlay = overlay, defaults = defaults }
+	)
+
+	pcall(function() Window:SelectTab(1) end)
+	Config.ArmTeleportQueue(entry.id)
+
+	ensureIdentity()
+	WindUI:Notify({
+		Title = "Newsoyes Hub  •  Dropzone BR",
+		Content = "โหลด Dropzone Battle Royale (AC-Safe Suite) สำเร็จโดย Team Newsoyes!",
+		Icon = "crown",
+		Duration = 3,
+	})
+end
+
+return DropzoneBR
+
+end
+
+-- >>> MODULE: games/fbi_raid_defense
+__NEWSOYES_MODULES['games/fbi_raid_defense'] = function()
+-- Newsoyes Hub | FBI Raid Defense
+-- Verified on PlaceId 99574895096922 / UniverseId 10777898685 via Real MCP.
+-- Uses PlayerObject (FireGun / ReloadGun / SetAiming / States), Enum.Guns configs,
+-- ItemPickupRemote, PlateRemote, IdleOff attribute, and RaidSide entity detection.
+
+local CollectionService = game:GetService("CollectionService")
+local PathfindingService = game:GetService("PathfindingService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local LocalPlayer = Players.LocalPlayer
+
+local FBIRaid = {}
+
+local R15_BONES: { { string } } = {
+	{ "Head", "UpperTorso" }, { "UpperTorso", "LowerTorso" },
+	{ "UpperTorso", "LeftUpperArm" }, { "LeftUpperArm", "LeftLowerArm" }, { "LeftLowerArm", "LeftHand" },
+	{ "UpperTorso", "RightUpperArm" }, { "RightUpperArm", "RightLowerArm" }, { "RightLowerArm", "RightHand" },
+	{ "LowerTorso", "LeftUpperLeg" }, { "LeftUpperLeg", "LeftLowerLeg" }, { "LeftLowerLeg", "LeftFoot" },
+	{ "LowerTorso", "RightUpperLeg" }, { "RightUpperLeg", "RightLowerLeg" }, { "RightLowerLeg", "RightFoot" },
+}
+local R6_BONES: { { string } } = {
+	{ "Head", "Torso" }, { "Torso", "Left Arm" }, { "Torso", "Right Arm" },
+	{ "Torso", "Left Leg" }, { "Torso", "Right Leg" },
+}
+
+local AIM_PARTS = { "Head", "UpperTorso", "Torso", "HumanoidRootPart", "Auto (nearest)" }
+local AUTO_PARTS = { "Head", "UpperTorso", "Torso", "LowerTorso" }
+local AIM_MODES = { "Hold Right Mouse", "Hold Key", "Always On" }
+local TARGET_FILTERS = { "All Enemies (NPC + Zombie + Boss + Player)", "NPCs / Zombies / Boss Only", "Boss / Special Only", "Players Only" }
+local PRIORITIES = { "Smart Threat (Boss/Grabber/Bloater)", "Nearest Crosshair", "Nearest Distance", "Lowest HP" }
+local HITBOX_PARTS = { "Head", "UpperTorso", "HumanoidRootPart" }
+local HEAL_SUPPLIES = { "TacticalIFAK", "Medkit", "Bandages", "Painkillers", "Adrenaline", "EnergyDrink" }
+
+local function safeIdentity()
+	if type(setthreadidentity) == "function" then
+		pcall(setthreadidentity, 8)
+	end
+end
+
+local function isFiniteVector(v: Vector3): boolean
+	return v.X == v.X and v.Y == v.Y and v.Z == v.Z
+		and math.abs(v.X) < 1e6 and math.abs(v.Y) < 1e6 and math.abs(v.Z) < 1e6
+end
+
+local function flatDist(a: Vector3, b: Vector3): number
+	local dx, dz = a.X - b.X, a.Z - b.Z
+	return math.sqrt(dx * dx + dz * dz)
+end
+
+local function smoothAlpha(smoothing: number, dt: number): number
+	return math.clamp((dt * 60) / math.max(smoothing, 1), 0, 1)
+end
+
+local function keyCodeFromName(name: any, fallback: Enum.KeyCode): Enum.KeyCode
+	local kc = if type(name) == "string" then (Enum.KeyCode :: any)[name] else nil
+	if typeof(kc) == "EnumItem" then
+		return kc
+	end
+	return fallback
+end
+
+local function isGunTool(tool: Instance?): boolean
+	return tool ~= nil and tool:IsA("Tool") and tool:GetAttribute("Gun") ~= nil
+end
+
+type TargetInfo = {
+	key: any,
+	model: Model,
+	humanoid: Humanoid?,
+	root: BasePart,
+	head: BasePart?,
+	name: string,
+	side: string?,
+	isNpc: boolean,
+	isDrone: boolean,
+	isZombie: boolean,
+	isBoss: boolean,
+	zombieKind: string?,
+	threatBonus: number,
+	hp: number,
+	maxHp: number,
+}
+
+function FBIRaid.Init(ctx: any)
+	safeIdentity()
+	local WindUI = ctx.WindUI
+	local Config = ctx.Config
+	local entry = ctx.GameEntry
+
+	local g = Config.LoadGlobal()
+	local maid = ctx.Maid.new(ctx.LiveState)
+	ctx.SetActiveMaid(maid)
+
+	local activeProfile = ctx.RequestedProfile or Config.GetActiveProfileName(entry.id)
+	local defaults: { [string]: any } = {
+		-- Combat
+		aimEnabled = false,
+		aimMode = "Hold Right Mouse",
+		aimKey = "E",
+		aimPart = "Head",
+		targetFilter = "All Enemies (NPC + Zombie + Boss + Player)",
+		targetPriority = "Smart Threat (Boss/Grabber/Bloater)",
+		aimFov = 220,
+		aimSmoothing = 4,
+		aimMaxDistance = 900,
+		aimSticky = true,
+		aimWallCheck = true,
+		aimLead = 0.04,
+		showFov = true,
+		showSnapline = true,
+
+		-- Background-Safe Auto-Fire / ADS / Reload
+		autoFire = false,
+		autoAds = false,
+		autoReload = true,
+		autoFireRadius = 26,
+		autoFireMaxDist = 550,
+		autoFireWallCheck = true,
+
+		-- Weapon Config Mods (Enum.Guns)
+		noRecoil = false,
+		noSpread = false,
+		fastReload = false,
+		fastReloadMul = 0.2,
+		fullAutoAll = false,
+		rpmBoost = false,
+		rpmMultiplier = 1.4,
+		zeroSpinUp = false,
+		maxRange = false,
+		noWeightSlow = false,
+
+		-- Hitbox Expander (OFF by default)
+		hitboxEnabled = false,
+		hitboxPart = "Head",
+		hitboxSize = 4.5,
+		hitboxTransparency = 0.7,
+
+		-- Priority Player Target Lock
+		priorityPlayerName = "(None)",
+		priorityIgnoreFov = true,
+		markTargetKey = "T",
+
+		-- Survival & Economy Auto
+		autoHeal = true,
+		autoHealHpPct = 65,
+		autoRevive = true,
+		autoUnstuckRagdoll = true,
+		autoClaimRewards = true,
+		autoQueueFbi = false,
+
+		-- Auto-Bot & Farm
+		autoBot = false,
+		botEngageRange = 280,
+		botCombatRange = 55,
+		botStrafe = true,
+		botBhop = true,
+		botAimSmooth = 2,
+		botFireAnglePx = 42,
+		botWallCheck = true,
+		botAutoEquip = true,
+		botGodMods = true,
+		autoAdaptSpecial = true,
+		zombieSafeDist = 26,
+		bossKiteDist = 52,
+		bossPriority = true,
+		autoPickup = false,
+		autoPlate = false,
+		antiAfkIdle = true,
+
+		-- Visuals
+		espEnabled = true,
+		espEnemies = true,
+		espZombies = true,
+		espBoss = true,
+		espAllies = false,
+		espPickups = true,
+		espPlates = true,
+		espDrones = true,
+		espBox = true,
+		espName = true,
+		espDistance = true,
+		espHealth = true,
+		espSkeleton = false,
+		espTracer = false,
+		espChams = false,
+		espMaxDistance = 1200,
+		radarEnabled = false,
+		radarRange = 250,
+		radarSize = 85,
+
+		-- QOL
+		noSuppression = true,
+		noFlash = true,
+		alwaysSprint = false,
+		customSpeed = false,
+		speedValue = 26,
+
+		-- Hotkeys
+		aimToggleKey = "Z",
+		fireToggleKey = "X",
+		botToggleKey = "B",
+		panicKey = "End",
+	}
+
+	local state = Config.LoadProfile(entry.id, activeProfile, defaults)
+	for k, v in pairs(defaults) do
+		if state[k] == nil then
+			state[k] = v
+		end
+	end
+	local autoSave = Config.CreateAutoSaver(entry.id, function()
+		return activeProfile
+	end, function()
+		return state
+	end)
+
+	local toggleKeyCode = keyCodeFromName(g.toggleKey, Enum.KeyCode.RightControl)
+	local Window = WindUI:CreateWindow({
+		Title = "Newsoyes Hub  •  FBI Raid Defense",
+		Author = "Team Newsoyes",
+		Icon = "shield",
+		Folder = "NewsoyesHub",
+		Size = UDim2.fromOffset(665, 495),
+		MinSize = Vector2.new(540, 390),
+		MaxSize = Vector2.new(900, 660),
+		Transparent = true,
+		Theme = g.theme or "Newsoyes Cyber",
+		Resizable = true,
+		SideBarWidth = 170,
+		HideSearchBar = true,
+		ScrollBarEnabled = false,
+		ToggleKey = toggleKeyCode,
+		Topbar = { Height = 48, ButtonsType = "Mac" },
+		User = { Enabled = true, Anonymous = false },
+		OpenButton = {
+			Title = "Newsoyes",
+			Icon = "crown",
+			CornerRadius = UDim.new(0, 14),
+			StrokeThickness = 2,
+			Color = ColorSequence.new(Color3.fromHex("#00E5FF"), Color3.fromHex("#7C4DFF")),
+			OnlyMobile = false,
+			Enabled = true,
+			Draggable = true,
+		},
+	})
+	ctx.SetActiveWindow(Window)
+	Window:OnDestroy(function()
+		maid:Destroy()
+	end)
+	Window:Tag({ Title = "v" .. entry.version, Icon = "sparkles", Color = Color3.fromHex("#7C4DFF") })
+	Window:Tag({ Title = "FBI RAID", Icon = "shield", Color = Color3.fromHex("#FF5252") })
+
+	local overlay = ctx.HudOverlay.Attach(maid, {
+		watermarkEnabled = g.watermarkEnabled ~= false,
+		watermarkPosition = g.watermarkPosition or "TopRight",
+		crosshairEnabled = g.crosshairEnabled == true,
+		accentColor = ctx.Themes.GetAccent(g.theme),
+		version = entry.version,
+	})
+	overlay.SetSubtitle("FBI Raid Defense  •  Pro Suite")
+
+	local function set(key: string, value: any)
+		state[key] = value
+		autoSave()
+	end
+
+	-- ============================================================
+	--  Game Module & Remote Accessors
+	-- ============================================================
+	local cachedPO: any = nil
+	local function getPO(): any
+		if cachedPO ~= nil then
+			return cachedPO
+		end
+		local rt = ReplicatedStorage:FindFirstChild("Runtime")
+		local poMod = rt and rt:FindFirstChild("PlayerObject")
+		if poMod and poMod:IsA("ModuleScript") then
+			local ok, res = pcall(require, poMod)
+			safeIdentity()
+			if ok and type(res) == "table" then
+				cachedPO = res
+				return res
+			end
+		end
+		return nil
+	end
+
+	local cachedRemotes: { [string]: any } = {}
+	local function getNetRemote(name: string): any
+		if cachedRemotes[name] ~= nil then
+			return cachedRemotes[name]
+		end
+		local net = ReplicatedStorage:FindFirstChild("Network")
+		local mod = net and net:FindFirstChild(name)
+		if mod and mod:IsA("ModuleScript") then
+			local ok, res = pcall(require, mod)
+			safeIdentity()
+			if ok and res then
+				cachedRemotes[name] = res
+				return res
+			end
+		end
+		return nil
+	end
+
+	local function readState(st: any): any
+		if type(st) == "function" then
+			local ok, v = pcall(st)
+			safeIdentity()
+			return if ok then v else nil
+		elseif type(st) == "table" and type(st.Get) == "function" then
+			local ok, v = pcall(function()
+				return st:Get()
+			end)
+			safeIdentity()
+			return if ok then v else nil
+		end
+		return st
+	end
+
+	local function writeState(st: any, val: any)
+		if type(st) == "function" then
+			pcall(st, val)
+			safeIdentity()
+		elseif type(st) == "table" and type(st.Set) == "function" then
+			pcall(function()
+				st:Set(val)
+			end)
+			safeIdentity()
+		end
+	end
+
+	local function isInLobby(): boolean
+		if LocalPlayer:GetAttribute("InLobby") == true then
+			return true
+		end
+		return LocalPlayer.Team ~= nil and LocalPlayer.Team.Name == "Lobby"
+	end
+
+	-- ============================================================
+	--  Gun Config Modifier (Enum.Guns) with clean restore
+	-- ============================================================
+	type GunBackup = {
+		Spread: any,
+		AimSpread: any,
+		ReloadTime: any,
+		RPM: any,
+		Range: any,
+		SpinUp: any,
+		JuggernautSpinUp: any,
+		WalkSpeedMultiplier: any,
+		FireModes: { string }?,
+		Recoil: { [string]: any }?,
+	}
+	local gunBackups: { [table]: GunBackup } = {}
+
+	local function restoreAllGuns()
+		for cfg, b in pairs(gunBackups) do
+			pcall(function()
+				cfg.Spread = b.Spread
+				cfg.AimSpread = b.AimSpread
+				cfg.ReloadTime = b.ReloadTime
+				cfg.RPM = b.RPM
+				cfg.Range = b.Range
+				cfg.SpinUp = b.SpinUp
+				cfg.JuggernautSpinUp = b.JuggernautSpinUp
+				cfg.WalkSpeedMultiplier = b.WalkSpeedMultiplier
+				if b.FireModes then
+					cfg.FireModes = table.clone(b.FireModes)
+				end
+				if b.Recoil and type(cfg.Recoil) == "table" then
+					for rk, rv in pairs(b.Recoil) do
+						cfg.Recoil[rk] = rv
+					end
+				end
+			end)
+		end
+		table.clear(gunBackups)
+	end
+
+	local function applyGunMods()
+		local enumF = ReplicatedStorage:FindFirstChild("Enum")
+		local gunsF = enumF and enumF:FindFirstChild("Guns")
+		if not gunsF then
+			return
+		end
+		local godOn = state.autoBot and state.botGodMods and not isInLobby()
+		local useNoRec = state.noRecoil or godOn
+		local useNoSpr = state.noSpread or godOn
+		local useFastRld = state.fastReload or godOn
+		local useFullAuto = state.fullAutoAll or godOn
+		local useRpm = state.rpmBoost or godOn
+		local useZeroSpin = state.zeroSpinUp or godOn
+		local useMaxRange = state.maxRange or godOn
+		local useNoWeight = state.noWeightSlow or godOn
+		local anyOn = useNoRec or useNoSpr or useFastRld or useFullAuto or useRpm or useZeroSpin or useMaxRange or useNoWeight
+		if not anyOn then
+			if next(gunBackups) ~= nil then
+				restoreAllGuns()
+			end
+			return
+		end
+		for _, mod in ipairs(gunsF:GetChildren()) do
+			if mod:IsA("ModuleScript") and not mod.Name:match("^%-") then
+				local ok, cfg = pcall(require, mod)
+				safeIdentity()
+				if ok and type(cfg) == "table" then
+					if not gunBackups[cfg] then
+						local recCopy: { [string]: any }? = nil
+						if type(cfg.Recoil) == "table" then
+							recCopy = {}
+							for rk, rv in pairs(cfg.Recoil) do
+								recCopy[rk] = rv
+							end
+						end
+						gunBackups[cfg] = {
+							Spread = cfg.Spread,
+							AimSpread = cfg.AimSpread,
+							ReloadTime = cfg.ReloadTime,
+							RPM = cfg.RPM,
+							Range = cfg.Range,
+							SpinUp = cfg.SpinUp,
+							JuggernautSpinUp = cfg.JuggernautSpinUp,
+							WalkSpeedMultiplier = cfg.WalkSpeedMultiplier,
+							FireModes = if type(cfg.FireModes) == "table" then table.clone(cfg.FireModes) else nil,
+							Recoil = recCopy,
+						}
+					end
+					local orig = gunBackups[cfg]
+					cfg.Spread = if useNoSpr then 0 else orig.Spread
+					cfg.AimSpread = if useNoSpr then 0 else orig.AimSpread
+					if type(orig.ReloadTime) == "number" then
+						cfg.ReloadTime = if useFastRld then math.max(0.1, orig.ReloadTime * (tonumber(state.fastReloadMul) or 0.2)) else orig.ReloadTime
+					end
+					if type(orig.RPM) == "number" then
+						cfg.RPM = if useRpm then orig.RPM * math.clamp(tonumber(state.rpmMultiplier) or 1.4, 1, 2.5) else orig.RPM
+					end
+					if type(orig.Range) == "number" then
+						cfg.Range = if useMaxRange then math.max(orig.Range, 2500) else orig.Range
+					end
+					if type(orig.SpinUp) == "number" then
+						cfg.SpinUp = if useZeroSpin then 0.01 else orig.SpinUp
+					end
+					if type(orig.JuggernautSpinUp) == "number" then
+						cfg.JuggernautSpinUp = if useZeroSpin then 0.01 else orig.JuggernautSpinUp
+					end
+					if type(orig.WalkSpeedMultiplier) == "number" then
+						cfg.WalkSpeedMultiplier = if useNoWeight then 1 else orig.WalkSpeedMultiplier
+					end
+					if orig.FireModes then
+						if useFullAuto then
+							cfg.FireModes = { "Auto", "Semi" }
+						else
+							cfg.FireModes = table.clone(orig.FireModes)
+						end
+					end
+					if orig.Recoil and type(cfg.Recoil) == "table" then
+						for rk, rv in pairs(orig.Recoil) do
+							if useNoRec and type(rv) == "number" and rk ~= "Recovery" then
+								cfg.Recoil[rk] = 0
+							else
+								cfg.Recoil[rk] = rv
+							end
+						end
+					end
+				end
+			end
+		end
+	end
+
+	-- Hitbox Expander backup/restore
+	local hitboxBackups: { [BasePart]: { size: Vector3, trans: number, collide: boolean, massless: boolean } } = {}
+	local function restoreHitboxPart(part: BasePart)
+		local orig = hitboxBackups[part]
+		if not orig then
+			return
+		end
+		hitboxBackups[part] = nil
+		if part.Parent ~= nil then
+			pcall(function()
+				part.Size = orig.size
+				part.Transparency = orig.trans
+				part.CanCollide = orig.collide
+				part.Massless = orig.massless
+			end)
+		end
+	end
+	local function restoreAllHitboxes()
+		for part in pairs(hitboxBackups) do
+			restoreHitboxPart(part)
+		end
+	end
+
+	local function unstuckRagdollNow()
+		local po = getPO()
+		if po and type(po.States) == "table" then
+			writeState(po.States.Ragdolled, false)
+			writeState(po.States.CharacterState, "Idle")
+			if type(po.SetCState) == "function" then
+				pcall(function() po:SetCState("Idle") end)
+				safeIdentity()
+			end
+		end
+		pcall(function() LocalPlayer:SetAttribute("VanguardRooted", nil) end)
+		local char = LocalPlayer.Character
+		local hum = char and char:FindFirstChildOfClass("Humanoid")
+		if hum then
+			pcall(function()
+				hum.PlatformStand = false
+				if hum.WalkSpeed < 10 then hum.WalkSpeed = 16 end
+				if hum.JumpPower < 20 then hum.JumpPower = 30 end
+			end)
+		end
+	end
+
+	-- ============================================================
+	--  Runtime State
+	-- ============================================================
+	local camera: Camera? = workspace.CurrentCamera
+	local lockedTarget: TargetInfo? = nil
+	local lockedPart: BasePart? = nil
+	local botTarget: TargetInfo? = nil
+	local botTargetPart: BasePart? = nil
+	local botWantsFire = false
+	local botWantsAds = false
+	local botStatusText = "Idle"
+	local botStatusTh = "ปิดอยู่"
+	local holdingRMB = false
+	local holdingKey = false
+	local isAdsSet = false
+	local lastFireAt = 0
+	local lastReloadAt = 0
+	local lastStatusAt = 0
+	local toggleRefs: { [string]: any } = {}
+	local combatStatusP: any = nil
+	local botStatusP: any = nil
+	local espStatusP: any = nil
+	local matchStatusP: any = nil
+
+	local fovCircle = maid:AddDrawing("Circle", {
+		Thickness = 1.3,
+		Filled = false,
+		Transparency = 1,
+		Visible = false,
+		Color = Color3.fromRGB(0, 229, 255),
+		Radius = 100,
+	})
+	local lockDot = maid:AddDrawing("Circle", {
+		Thickness = 2,
+		Filled = false,
+		Transparency = 1,
+		Visible = false,
+		Color = Color3.fromRGB(255, 70, 90),
+		Radius = 6,
+	})
+	local lockLine = maid:AddDrawing("Line", {
+		Thickness = 1.2,
+		Transparency = 0.85,
+		Visible = false,
+		Color = Color3.fromRGB(255, 70, 90),
+	})
+
+	local radarBg = maid:AddDrawing("Circle", { Thickness = 1.5, Filled = true, Transparency = 0.55, Visible = false, Color = Color3.fromRGB(14, 18, 28), Radius = 85 })
+	local radarBorder = maid:AddDrawing("Circle", { Thickness = 1.5, Filled = false, Transparency = 0.9, Visible = false, Color = Color3.fromRGB(0, 229, 255), Radius = 85 })
+	local radarSelf = maid:AddDrawing("Circle", { Thickness = 1, Filled = true, Transparency = 1, Visible = false, Color = Color3.fromRGB(255, 255, 255), Radius = 3.5 })
+	local MAX_RADAR = 40
+	local radarDots: { any } = {}
+	for i = 1, MAX_RADAR do
+		radarDots[i] = maid:AddDrawing("Circle", { Thickness = 1, Filled = true, Transparency = 1, Visible = false, Radius = 3 })
+	end
+
+	local function stopMove()
+		local char = LocalPlayer.Character
+		local hum = char and char:FindFirstChildOfClass("Humanoid")
+		local hrp = char and char:FindFirstChild("HumanoidRootPart")
+		if hum and hrp and hrp:IsA("BasePart") then
+			pcall(function()
+				hum:MoveTo(hrp.Position)
+			end)
+		end
+	end
+
+	local function setAdsState(want: boolean)
+		if want == isAdsSet then
+			return
+		end
+		isAdsSet = want
+		local po = getPO()
+		if po and type(po.SetAiming) == "function" then
+			pcall(function()
+				po:SetAiming(want)
+			end)
+			safeIdentity()
+		end
+	end
+
+	maid:Add(function()
+		setAdsState(false)
+		restoreAllGuns()
+		restoreAllHitboxes()
+		stopMove()
+		pcall(function()
+			LocalPlayer:SetAttribute("IdleOff", nil)
+		end)
+	end)
+
+	-- ============================================================
+	--  Side & Entity Helpers
+	-- ============================================================
+	local function getMySide(): string?
+		local char = LocalPlayer.Character
+		local s = char and char:GetAttribute("RaidSide")
+		if type(s) == "string" and s ~= "" then
+			return s
+		end
+		if LocalPlayer.Team and LocalPlayer.Team.Name ~= "Lobby" then
+			return LocalPlayer.Team.Name
+		end
+		return nil
+	end
+
+	local function isEnemySide(side: string?): boolean
+		local mySide = getMySide()
+		if not mySide or not side then
+			return false
+		end
+		return side ~= mySide
+	end
+
+	local function detectZombieKind(model: Model, maxHp: number): (string, number)
+		local attr = model:GetAttribute("ZombieKind") or model:GetAttribute("Kind")
+		local low = string.lower(tostring(attr or model.Name))
+		if low:find("grab") then
+			return "Grabber", 95
+		elseif low:find("bloat") or maxHp >= 130 then
+			return "Bloater", 90
+		elseif low:find("spit") or (maxHp >= 72 and maxHp < 90) then
+			return "Spitter", 65
+		end
+		return "Regular", 25
+	end
+
+	local function detectBoss(model: Model, maxHp: number): boolean
+		local low = string.lower(model.Name)
+		if low:find("juggernaut") or low:find("krampus") or low:find("boss") then
+			return true
+		end
+		if model:GetAttribute("Juggernaut") == true or model:GetAttribute("Boss") == true then
+			return true
+		end
+		return maxHp >= 450
+	end
+
+	local function collectTargets(): { TargetInfo }
+		local list: { TargetInfo } = {}
+		local seenModels: { [Model]: boolean } = {}
+
+		-- 1) Players
+		for _, player in ipairs(Players:GetPlayers()) do
+			if player == LocalPlayer then
+				continue
+			end
+			local char = player.Character
+			if not char then
+				continue
+			end
+			local hum = char:FindFirstChildOfClass("Humanoid")
+			local root = char:FindFirstChild("HumanoidRootPart")
+			if not hum or not root or not root:IsA("BasePart") or hum.Health <= 0 then
+				continue
+			end
+			if not isFiniteVector(root.Position) then
+				continue
+			end
+			seenModels[char] = true
+			local head = char:FindFirstChild("Head")
+			local side = char:GetAttribute("RaidSide")
+			if type(side) ~= "string" and player.Team and player.Team.Name ~= "Lobby" then
+				side = player.Team.Name
+			end
+			table.insert(list, {
+				key = player,
+				model = char,
+				humanoid = hum,
+				root = root,
+				head = if head and head:IsA("BasePart") then head else nil,
+				name = player.DisplayName,
+				side = if type(side) == "string" then side else nil,
+				isNpc = false,
+				isDrone = false,
+				isZombie = false,
+				isBoss = false,
+				zombieKind = nil,
+				threatBonus = 30,
+				hp = hum.Health,
+				maxHp = math.max(hum.MaxHealth, 1),
+			})
+		end
+
+		-- 2) Workspace.Zombies (ZombieInvasion mode — R6 rigs, Side = "Zombies")
+		local zombiesFolder = workspace:FindFirstChild("Zombies")
+		if zombiesFolder then
+			for _, z in ipairs(zombiesFolder:GetChildren()) do
+				if not z:IsA("Model") or seenModels[z] then
+					continue
+				end
+				if z:GetAttribute("ZombieCutAt") ~= nil then
+					continue
+				end
+				local hum = z:FindFirstChildOfClass("Humanoid")
+				local root = z:FindFirstChild("HumanoidRootPart") or z:FindFirstChild("Torso") or z.PrimaryPart or z:FindFirstChildWhichIsA("BasePart")
+				if not hum or not root or not root:IsA("BasePart") or hum.Health <= 0 then
+					continue
+				end
+				if not isFiniteVector(root.Position) then
+					continue
+				end
+				seenModels[z] = true
+				local head = z:FindFirstChild("Head")
+				local maxHp = math.max(hum.MaxHealth, 1)
+				local zKind, zThreat = detectZombieKind(z, maxHp)
+				local side = z:GetAttribute("RaidSide")
+				table.insert(list, {
+					key = z,
+					model = z,
+					humanoid = hum,
+					root = root,
+					head = if head and head:IsA("BasePart") then head else nil,
+					name = "[" .. string.upper(zKind) .. "] " .. z.Name,
+					side = if type(side) == "string" then side else "Zombies",
+					isNpc = true,
+					isDrone = false,
+					isZombie = true,
+					isBoss = false,
+					zombieKind = zKind,
+					threatBonus = zThreat,
+					hp = hum.Health,
+					maxHp = maxHp,
+				})
+			end
+		end
+
+		-- 3) Workspace NPCs & Bosses (FBI, National Guard, Juggernaut, Krampus)
+		for _, child in ipairs(workspace:GetChildren()) do
+			if not child:IsA("Model") or seenModels[child] then
+				continue
+			end
+			local hum = child:FindFirstChildOfClass("Humanoid")
+			if not hum or hum.Health <= 0 then
+				continue
+			end
+			local side = child:GetAttribute("RaidSide")
+			local maxHp = math.max(hum.MaxHealth, 1)
+			local isBoss = detectBoss(child, maxHp)
+			if type(side) ~= "string" and not isBoss then
+				continue
+			end
+			local root = child:FindFirstChild("HumanoidRootPart") or child:FindFirstChild("Torso") or child.PrimaryPart or child:FindFirstChildWhichIsA("BasePart")
+			if not root or not root:IsA("BasePart") or not isFiniteVector(root.Position) then
+				continue
+			end
+			seenModels[child] = true
+			local head = child:FindFirstChild("Head")
+			local isZ = side == "Zombies" or string.lower(child.Name):find("zombie") ~= nil
+			local zKind, zThreat = nil, 0
+			if isZ then
+				zKind, zThreat = detectZombieKind(child, maxHp)
+			end
+			table.insert(list, {
+				key = child,
+				model = child,
+				humanoid = hum,
+				root = root,
+				head = if head and head:IsA("BasePart") then head else nil,
+				name = if isBoss then ("[BOSS] " .. child.Name) else child.Name,
+				side = if type(side) == "string" then side else "FBI",
+				isNpc = true,
+				isDrone = false,
+				isZombie = isZ,
+				isBoss = isBoss,
+				zombieKind = zKind,
+				threatBonus = if isBoss then 120 elseif isZ then zThreat else 20,
+				hp = hum.Health,
+				maxHp = maxHp,
+			})
+		end
+
+		-- 4) Drones (Light / Heavy / Boss Drone)
+		for _, drone in ipairs(CollectionService:GetTagged("Drone")) do
+			if drone:IsA("Model") and drone.Parent and not seenModels[drone] then
+				local root = drone.PrimaryPart or drone:FindFirstChildWhichIsA("BasePart")
+				if root and isFiniteVector(root.Position) then
+					local hpAttr = drone:GetAttribute("Health")
+					local maxAttr = drone:GetAttribute("MaxHealth")
+					local hp = if type(hpAttr) == "number" then hpAttr else 100
+					local maxHp = if type(maxAttr) == "number" and maxAttr > 0 then maxAttr else 100
+					if hp > 0 then
+						local side = drone:GetAttribute("RaidSide")
+						local isBossDrone = string.lower(drone.Name):find("boss") ~= nil or maxHp >= 1000
+						table.insert(list, {
+							key = drone,
+							model = drone,
+							humanoid = nil,
+							root = root,
+							head = root,
+							name = (if isBossDrone then "[BOSS DRONE] " else "[DRONE] ") .. drone.Name,
+							side = if type(side) == "string" then side else "FBI",
+							isNpc = true,
+							isDrone = true,
+							isZombie = false,
+							isBoss = isBossDrone,
+							zombieKind = nil,
+							threatBonus = if isBossDrone then 110 else 45,
+							hp = hp,
+							maxHp = maxHp,
+						})
+					end
+				end
+			end
+		end
+
+		return list
+	end
+
+	local function buildRayExclude(targetModel: Model?): { Instance }
+		local ignore: { Instance } = {}
+		if LocalPlayer.Character then
+			table.insert(ignore, LocalPlayer.Character)
+		end
+		if camera then
+			table.insert(ignore, camera)
+		end
+		if targetModel then
+			table.insert(ignore, targetModel)
+		end
+		for _, fn in ipairs({ "Effects", "KrampusBeamFX", "PocketDecals", "CordonLocal" }) do
+			local f = workspace:FindFirstChild(fn)
+			if f then
+				table.insert(ignore, f)
+			end
+		end
+		return ignore
+	end
+
+	local function isVisible(origin: Vector3, targetPos: Vector3, targetModel: Model): boolean
+		local delta = targetPos - origin
+		local dist = delta.Magnitude
+		if dist < 0.5 then
+			return true
+		end
+		local dir = delta.Unit
+		local params = RaycastParams.new()
+		params.FilterType = Enum.RaycastFilterType.Exclude
+		params.IgnoreWater = true
+		local ignore = buildRayExclude(targetModel)
+		params.FilterDescendantsInstances = ignore
+
+		local curOrigin = origin
+		local remaining = dist
+		for _ = 1, 3 do
+			local hit = workspace:Raycast(curOrigin, dir * remaining, params)
+			if not hit then
+				return true
+			end
+			local inst = hit.Instance
+			if inst:IsDescendantOf(targetModel) then
+				return true
+			end
+			if inst:IsA("BasePart") and (inst.Transparency >= 0.85 or not inst.CanCollide) then
+				table.insert(ignore, inst)
+				params.FilterDescendantsInstances = ignore
+				curOrigin = hit.Position + dir * 0.2
+				remaining = (targetPos - curOrigin).Magnitude
+				if remaining <= 0.5 then
+					return true
+				end
+			else
+				return false
+			end
+		end
+		return false
+	end
+
+	local function isPriorityTarget(info: TargetInfo): boolean
+		if info.isNpc then
+			return false
+		end
+		local sel = state.priorityPlayerName
+		if type(sel) ~= "string" or sel == "" or sel == "(None)" then
+			return false
+		end
+		local pl = info.key
+		return typeof(pl) == "Instance" and pl:IsA("Player") and (pl.Name == sel or pl.DisplayName == sel)
+	end
+
+	local function getPlayerChoices(): { string }
+		local names = { "(None)" }
+		for _, p in ipairs(Players:GetPlayers()) do
+			if p ~= LocalPlayer then
+				table.insert(names, p.Name)
+			end
+		end
+		return names
+	end
+
+	local function filterAllows(info: TargetInfo): boolean
+		if not isEnemySide(info.side) then
+			return false
+		end
+		local f = state.targetFilter
+		if f == "NPCs / Zombies / Boss Only" then
+			return info.isNpc
+		elseif f == "Boss / Special Only" then
+			return info.isBoss or info.zombieKind == "Grabber" or info.zombieKind == "Bloater" or info.zombieKind == "Spitter"
+		elseif f == "Players Only" then
+			return not info.isNpc
+		end
+		return true
+	end
+
+	local function pickPart(info: TargetInfo, cursor: Vector2, cam: Camera): BasePart?
+		if info.isDrone then
+			return info.root
+		end
+		local mode = state.aimPart
+		if mode == "Auto (nearest)" then
+			local best: BasePart? = nil
+			local bestD = math.huge
+			for _, name in ipairs(AUTO_PARTS) do
+				local p = info.model:FindFirstChild(name)
+				if p and p:IsA("BasePart") then
+					local sp, on = cam:WorldToViewportPoint(p.Position)
+					if on and sp.Z > 0 then
+						local d = (Vector2.new(sp.X, sp.Y) - cursor).Magnitude
+						if d < bestD then
+							bestD = d
+							best = p
+						end
+					end
+				end
+			end
+			return best or info.head or info.root
+		end
+		local p = info.model:FindFirstChild(mode)
+		if p and p:IsA("BasePart") then
+			return p
+		end
+		return info.head or info.root
+	end
+
+	local function aimPointOf(part: BasePart): Vector3
+		local lead = tonumber(state.aimLead) or 0
+		if lead > 0 then
+			local vel = part.AssemblyLinearVelocity
+			if isFiniteVector(vel) then
+				return part.Position + vel * lead
+			end
+		end
+		return part.Position
+	end
+
+	local function evaluateTarget(
+		info: TargetInfo,
+		cursor: Vector2,
+		fov: number,
+		origin: Vector3,
+		cam: Camera,
+		maxDist: number,
+		wallCheck: boolean
+	): (BasePart?, number, number)
+		if not filterAllows(info) then
+			return nil, math.huge, math.huge
+		end
+		local dist = (info.root.Position - origin).Magnitude
+		if dist > maxDist then
+			return nil, math.huge, math.huge
+		end
+		local part = pickPart(info, cursor, cam)
+		if not part then
+			return nil, math.huge, math.huge
+		end
+		local pt = aimPointOf(part)
+		local sp, on = cam:WorldToViewportPoint(pt)
+		if not on or sp.Z <= 0 then
+			return nil, math.huge, math.huge
+		end
+		local px = (Vector2.new(sp.X, sp.Y) - cursor).Magnitude
+		local isPrio = isPriorityTarget(info)
+		if px > fov and not (isPrio and state.priorityIgnoreFov) then
+			return nil, math.huge, math.huge
+		end
+		if wallCheck and not isVisible(origin, part.Position, info.model) then
+			return nil, math.huge, math.huge
+		end
+		local score = px
+		if isPrio then
+			score = -1e6 + px
+		elseif state.targetPriority == "Smart Threat (Boss/Grabber/Bloater)" then
+			score = px - info.threatBonus * 1.6
+		elseif state.targetPriority == "Nearest Distance" then
+			score = dist
+		elseif state.targetPriority == "Lowest HP" then
+			score = info.hp
+		end
+		return part, px, score
+	end
+
+	local function panic()
+		state.aimEnabled = false
+		state.autoFire = false
+		state.autoAds = false
+		state.autoBot = false
+		state.noRecoil = false
+		state.noSpread = false
+		state.fastReload = false
+		state.fullAutoAll = false
+		state.rpmBoost = false
+		state.zeroSpinUp = false
+		state.maxRange = false
+		state.noWeightSlow = false
+		state.hitboxEnabled = false
+		state.customSpeed = false
+		lockedTarget, lockedPart = nil, nil
+		botTarget, botTargetPart = nil, nil
+		botWantsFire, botWantsAds = false, false
+		setAdsState(false)
+		restoreAllGuns()
+		restoreAllHitboxes()
+		stopMove()
+		for _, k in ipairs({ "aimEnabled", "autoFire", "autoAds", "autoBot", "noRecoil", "noSpread", "fastReload", "fullAutoAll", "rpmBoost", "zeroSpinUp", "maxRange", "noWeightSlow", "hitboxEnabled", "customSpeed" }) do
+			if toggleRefs[k] then
+				pcall(function()
+					toggleRefs[k]:Set(false)
+				end)
+			end
+		end
+		pcall(function()
+			WindUI:Notify({
+				Title = "FBI Raid Defense  •  PANIC",
+				Content = "ปิด Aim / Auto-Fire / Bot / Gun Mods ทั้งหมดและคืนค่าปืนเดิมแล้ว",
+				Icon = "triangle-alert",
+				Duration = 4,
+			})
+		end)
+	end
+
+	-- ============================================================
+	--  TAB 1: Combat
+	-- ============================================================
+	local combatTab = Window:Tab({ Title = "Combat", Icon = "crosshair" })
+	combatStatusP = combatTab:Paragraph({ Title = "สถานะ Combat", Desc = "กำลังเตรียม..." })
+
+	combatTab:Section({ Title = "ล็อคผู้เล่นรายบุคคล (Priority Target สูงสุด + Fallback)" })
+	local priorityDropdown: any = nil
+	priorityDropdown = combatTab:Dropdown({
+		Title = "เลือกผู้เล่นเป้าหมายหลัก (Priority)",
+		Values = getPlayerChoices(),
+		Value = state.priorityPlayerName,
+		Callback = function(v: string)
+			set("priorityPlayerName", v)
+		end,
+	})
+	combatTab:Toggle({
+		Title = "ล็อคทะลุวง FOV สำหรับผู้เล่นเป้าหมายหลัก",
+		Desc = "ถ้าคนนั้นโผล่ในหน้าจอและยิงได้ ให้ล็อคก่อนแม้จะอยู่นอกวง FOV",
+		Icon = "crosshair",
+		Value = state.priorityIgnoreFov,
+		Callback = function(v: boolean)
+			set("priorityIgnoreFov", v)
+		end,
+	})
+	combatTab:Button({
+		Title = "รีเฟรชรายชื่อผู้เล่น",
+		Icon = "refresh-cw",
+		Callback = function()
+			if priorityDropdown and type(priorityDropdown.Refresh) == "function" then
+				pcall(function() priorityDropdown:Refresh(getPlayerChoices()) end)
+			end
+		end,
+	})
+	combatTab:Button({
+		Title = "ล้างเป้าหมายหลัก (Clear Target)",
+		Icon = "rotate-ccw",
+		Callback = function()
+			set("priorityPlayerName", "(None)")
+			if priorityDropdown and type(priorityDropdown.Select) == "function" then
+				pcall(function() priorityDropdown:Select("(None)") end)
+			end
+		end,
+	})
+	combatTab:Keybind({
+		Title = "ปุ่มมาร์กผู้เล่นใกล้เป้าเป็น Priority Target",
+		Value = state.markTargetKey,
+		Callback = function(n: string)
+			if (Enum.KeyCode :: any)[n] then
+				set("markTargetKey", n)
+			end
+		end,
+	})
+
+	combatTab:Section({ Title = "Aim Lock (NPC + FBI Players + Drones)" })
+	toggleRefs.aimEnabled = combatTab:Toggle({
+		Title = "เปิด Aim Lock",
+		Desc = "หมุนกล้องล็อคเป้าศัตรูอัตโนมัติ (แยกฝั่งจาก RaidSide)",
+		Icon = "crosshair",
+		Value = state.aimEnabled,
+		Callback = function(v: boolean)
+			set("aimEnabled", v)
+			if not v then
+				lockedTarget, lockedPart = nil, nil
+			end
+		end,
+	})
+	combatTab:Dropdown({
+		Title = "โหมดเปิดล็อค",
+		Values = AIM_MODES,
+		Value = state.aimMode,
+		Callback = function(v: string)
+			set("aimMode", v)
+		end,
+	})
+	combatTab:Keybind({
+		Title = "ปุ่มล็อค (โหมด Hold Key)",
+		Value = state.aimKey,
+		Callback = function(name: string)
+			if (Enum.KeyCode :: any)[name] then
+				set("aimKey", name)
+			end
+		end,
+	})
+	combatTab:Dropdown({
+		Title = "ส่วนที่เล็ง",
+		Values = AIM_PARTS,
+		Value = state.aimPart,
+		Callback = function(v: string)
+			set("aimPart", v)
+		end,
+	})
+	combatTab:Dropdown({
+		Title = "ตัวกรองเป้าหมาย",
+		Values = TARGET_FILTERS,
+		Value = state.targetFilter,
+		Callback = function(v: string)
+			set("targetFilter", v)
+		end,
+	})
+	combatTab:Dropdown({
+		Title = "ลำดับความสำคัญ",
+		Values = PRIORITIES,
+		Value = state.targetPriority,
+		Callback = function(v: string)
+			set("targetPriority", v)
+		end,
+	})
+	combatTab:Slider({
+		Title = "รัศมี FOV (px)",
+		Value = { Min = 40, Max = 800, Default = state.aimFov },
+		Step = 10,
+		Callback = function(v: number)
+			set("aimFov", v)
+		end,
+	})
+	combatTab:Slider({
+		Title = "ความนุ่ม (Smoothing)",
+		Value = { Min = 1, Max = 30, Default = state.aimSmoothing },
+		Step = 1,
+		Callback = function(v: number)
+			set("aimSmoothing", v)
+		end,
+	})
+	combatTab:Slider({
+		Title = "ระยะล็อคสูงสุด (studs)",
+		Value = { Min = 50, Max = 2000, Default = state.aimMaxDistance },
+		Step = 50,
+		Callback = function(v: number)
+			set("aimMaxDistance", v)
+		end,
+	})
+	combatTab:Slider({
+		Title = "Velocity Lead (วินาที)",
+		Value = { Min = 0, Max = 0.25, Default = state.aimLead },
+		Step = 0.01,
+		Callback = function(v: number)
+			set("aimLead", v)
+		end,
+	})
+	combatTab:Toggle({
+		Title = "Sticky Target",
+		Icon = "lock",
+		Value = state.aimSticky,
+		Callback = function(v: boolean)
+			set("aimSticky", v)
+		end,
+	})
+	combatTab:Toggle({
+		Title = "Wall Check (Raycast)",
+		Icon = "shield",
+		Value = state.aimWallCheck,
+		Callback = function(v: boolean)
+			set("aimWallCheck", v)
+		end,
+	})
+	combatTab:Toggle({
+		Title = "แสดงวง FOV",
+		Icon = "circle",
+		Value = state.showFov,
+		Callback = function(v: boolean)
+			set("showFov", v)
+		end,
+	})
+	combatTab:Toggle({
+		Title = "แสดงเส้น Snapline",
+		Icon = "navigation",
+		Value = state.showSnapline,
+		Callback = function(v: boolean)
+			set("showSnapline", v)
+		end,
+	})
+
+	combatTab:Section({ Title = "Auto-Fire / ADS / Reload (Background Safe)" })
+	toggleRefs.autoFire = combatTab:Toggle({
+		Title = "เปิด Auto-Fire (ผ่าน PlayerObject:FireGun)",
+		Desc = "ยิงอัตโนมัติโดยไม่แย่งเมาส์/ไม่ทำให้จอกระพริบ",
+		Icon = "zap",
+		Value = state.autoFire,
+		Callback = function(v: boolean)
+			set("autoFire", v)
+		end,
+	})
+	toggleRefs.autoAds = combatTab:Toggle({
+		Title = "เปิด Auto-ADS",
+		Icon = "target",
+		Value = state.autoAds,
+		Callback = function(v: boolean)
+			set("autoAds", v)
+			if not v then
+				setAdsState(false)
+			end
+		end,
+	})
+	combatTab:Toggle({
+		Title = "Auto-Reload (รีโหลดอัตโนมัติเมื่อกระสุนหมด)",
+		Icon = "refresh-cw",
+		Value = state.autoReload,
+		Callback = function(v: boolean)
+			set("autoReload", v)
+		end,
+	})
+	combatTab:Slider({
+		Title = "รัศมี Triggerbot (px)",
+		Value = { Min = 6, Max = 120, Default = state.autoFireRadius },
+		Step = 2,
+		Callback = function(v: number)
+			set("autoFireRadius", v)
+		end,
+	})
+	combatTab:Toggle({
+		Title = "Wall Check สำหรับ Auto-Fire",
+		Icon = "shield",
+		Value = state.autoFireWallCheck,
+		Callback = function(v: boolean)
+			set("autoFireWallCheck", v)
+		end,
+	})
+
+	combatTab:Section({ Title = "Gun Config Mods (Enum.Guns — คืนค่าเมื่อปิด)" })
+	toggleRefs.noRecoil = combatTab:Toggle({
+		Title = "No Recoil (ไม่มีแรงดีดทุกปืน)",
+		Icon = "sliders-horizontal",
+		Value = state.noRecoil,
+		Callback = function(v: boolean)
+			set("noRecoil", v)
+			applyGunMods()
+		end,
+	})
+	toggleRefs.noSpread = combatTab:Toggle({
+		Title = "No Spread (กระสุนตรงเป๊ะ 100%)",
+		Icon = "target",
+		Value = state.noSpread,
+		Callback = function(v: boolean)
+			set("noSpread", v)
+			applyGunMods()
+		end,
+	})
+	toggleRefs.fastReload = combatTab:Toggle({
+		Title = "Fast Reload (รีโหลดไวมาก)",
+		Icon = "zap",
+		Value = state.fastReload,
+		Callback = function(v: boolean)
+			set("fastReload", v)
+			applyGunMods()
+		end,
+	})
+	combatTab:Slider({
+		Title = "ตัวคูณเวลารีโหลด",
+		Value = { Min = 0.05, Max = 1, Default = state.fastReloadMul },
+		Step = 0.05,
+		Callback = function(v: number)
+			set("fastReloadMul", v)
+			applyGunMods()
+		end,
+	})
+	toggleRefs.fullAutoAll = combatTab:Toggle({
+		Title = "Full-Auto ทุกปืน (ปลดปืนกึ่งอัตโนมัติเป็น Auto)",
+		Icon = "flame",
+		Value = state.fullAutoAll,
+		Callback = function(v: boolean)
+			set("fullAutoAll", v)
+			applyGunMods()
+		end,
+	})
+	toggleRefs.rpmBoost = combatTab:Toggle({
+		Title = "RPM Boost (ยิงรัวขึ้น)",
+		Icon = "zap",
+		Value = state.rpmBoost,
+		Callback = function(v: boolean)
+			set("rpmBoost", v)
+			applyGunMods()
+		end,
+	})
+	combatTab:Slider({
+		Title = "ตัวคูณความเร็วลั่นกระสุน (RPM x)",
+		Value = { Min = 1, Max = 2.5, Default = state.rpmMultiplier },
+		Step = 0.1,
+		Callback = function(v: number)
+			set("rpmMultiplier", v)
+			applyGunMods()
+		end,
+	})
+	toggleRefs.zeroSpinUp = combatTab:Toggle({
+		Title = "Zero SpinUp (Minigun ยิงทันทีไม่รอรอบ)",
+		Icon = "zap",
+		Value = state.zeroSpinUp,
+		Callback = function(v: boolean)
+			set("zeroSpinUp", v)
+			applyGunMods()
+		end,
+	})
+	toggleRefs.maxRange = combatTab:Toggle({
+		Title = "Max Range (ยิงไกลสุดแมพ 2500 studs)",
+		Icon = "target",
+		Value = state.maxRange,
+		Callback = function(v: boolean)
+			set("maxRange", v)
+			applyGunMods()
+		end,
+	})
+	toggleRefs.noWeightSlow = combatTab:Toggle({
+		Title = "No Weight Slow (ถือปืนหนักวิ่งเร็วเต็มที่)",
+		Icon = "navigation",
+		Value = state.noWeightSlow,
+		Callback = function(v: boolean)
+			set("noWeightSlow", v)
+			applyGunMods()
+		end,
+	})
+
+	combatTab:Section({ Title = "Hitbox Expander (Client-side — ปิดเป็นค่าเริ่มต้น)" })
+	toggleRefs.hitboxEnabled = combatTab:Toggle({
+		Title = "ขยาย Hitbox ศัตรู (คืนขนาดเดิมเมื่อปิด/PANIC)",
+		Icon = "square",
+		Value = state.hitboxEnabled,
+		Callback = function(v: boolean)
+			set("hitboxEnabled", v)
+			if not v then
+				restoreAllHitboxes()
+			end
+		end,
+	})
+	combatTab:Dropdown({
+		Title = "ส่วนที่ขยาย Hitbox",
+		Values = HITBOX_PARTS,
+		Value = state.hitboxPart,
+		Callback = function(v: string)
+			restoreAllHitboxes()
+			set("hitboxPart", v)
+		end,
+	})
+	combatTab:Slider({
+		Title = "ขนาด Hitbox (studs)",
+		Value = { Min = 2, Max = 10, Default = state.hitboxSize },
+		Step = 0.5,
+		Callback = function(v: number)
+			set("hitboxSize", v)
+		end,
+	})
+	combatTab:Slider({
+		Title = "ความโปร่งใส Hitbox",
+		Value = { Min = 0, Max = 1, Default = state.hitboxTransparency },
+		Step = 0.05,
+		Callback = function(v: number)
+			set("hitboxTransparency", v)
+		end,
+	})
+
+	combatTab:Section({ Title = "Hotkeys" })
+	combatTab:Keybind({ Title = "Toggle Aim Lock", Value = state.aimToggleKey, Callback = function(n: string) if (Enum.KeyCode :: any)[n] then set("aimToggleKey", n) end end })
+	combatTab:Keybind({ Title = "Toggle Auto-Fire", Value = state.fireToggleKey, Callback = function(n: string) if (Enum.KeyCode :: any)[n] then set("fireToggleKey", n) end end })
+	combatTab:Keybind({ Title = "Toggle Auto-Bot", Value = state.botToggleKey, Callback = function(n: string) if (Enum.KeyCode :: any)[n] then set("botToggleKey", n) end end })
+	combatTab:Keybind({ Title = "PANIC (ปิดทุกอย่าง)", Value = state.panicKey, Callback = function(n: string) if (Enum.KeyCode :: any)[n] then set("panicKey", n) end end })
+	combatTab:Button({ Title = "PANIC ตอนนี้", Icon = "triangle-alert", Callback = panic })
+
+	-- ============================================================
+	--  TAB 2: Auto Bot & Farm
+	-- ============================================================
+	local botTab = Window:Tab({ Title = "Auto Bot", Icon = "bot" })
+	botStatusP = botTab:Paragraph({ Title = "สถานะ Auto-Bot", Desc = "กำลังเตรียม..." })
+
+	botTab:Section({ Title = "Auto Walk & Raid Defense Bot" })
+	toggleRefs.autoBot = botTab:Toggle({
+		Title = "เปิด Auto Walk & Combat Bot",
+		Desc = "เดินหาศัตรู ล็อคหัว/ตัว สเตรฟ กระโดดหลบ ยิง และรีโหลดอัตโนมัติ",
+		Icon = "bot",
+		Value = state.autoBot,
+		Callback = function(v: boolean)
+			set("autoBot", v)
+			applyGunMods()
+			if not v then
+				botTarget, botTargetPart = nil, nil
+				botWantsFire, botWantsAds = false, false
+				botStatusText, botStatusTh = "Idle", "ปิดอยู่"
+				setAdsState(false)
+				stopMove()
+			end
+		end,
+	})
+	botTab:Slider({ Title = "ระยะเริ่มยิง (studs)", Value = { Min = 50, Max = 500, Default = state.botEngageRange }, Step = 10, Callback = function(v: number) set("botEngageRange", v) end })
+	botTab:Slider({ Title = "ระยะปะทะ (studs)", Value = { Min = 15, Max = 140, Default = state.botCombatRange }, Step = 5, Callback = function(v: number) set("botCombatRange", v) end })
+	botTab:Slider({ Title = "ความนุ่ม Aim บอท", Value = { Min = 1, Max = 15, Default = state.botAimSmooth }, Step = 1, Callback = function(v: number) set("botAimSmooth", v) end })
+	botTab:Toggle({
+		Title = "God-Tier Bot Gun Mods (NoRecoil/NoSpread/FastReload/RPM)",
+		Desc = "เปิดคอมโบปืนโหดสุดให้บอทอัตโนมัติ (คืนค่าเดิมเมื่อปิดบอท)",
+		Icon = "sparkles",
+		Value = state.botGodMods,
+		Callback = function(v: boolean)
+			set("botGodMods", v)
+			applyGunMods()
+		end,
+	})
+	botTab:Toggle({
+		Title = "Auto-Adapt โหมด Juggernaut & Zombie",
+		Desc = "ไคท์บอสระยะปลอดภัย หลบ Bloater/Grabber และยิงตัวอันตรายก่อนอัตโนมัติ",
+		Icon = "flame",
+		Value = state.autoAdaptSpecial,
+		Callback = function(v: boolean)
+			set("autoAdaptSpecial", v)
+		end,
+	})
+	botTab:Slider({
+		Title = "ระยะปลอดภัยโหมด Zombie (หลบ Bloater/Grabber)",
+		Value = { Min = 14, Max = 50, Default = state.zombieSafeDist },
+		Step = 2,
+		Callback = function(v: number)
+			set("zombieSafeDist", v)
+		end,
+	})
+	botTab:Slider({
+		Title = "ระยะไคท์บอส Juggernaut / Krampus (studs)",
+		Value = { Min = 28, Max = 110, Default = state.bossKiteDist },
+		Step = 4,
+		Callback = function(v: number)
+			set("bossKiteDist", v)
+		end,
+	})
+	botTab:Toggle({
+		Title = "เน้นยิง Boss ก่อน (Juggernaut / Krampus / Boss Drone)",
+		Icon = "crown",
+		Value = state.bossPriority,
+		Callback = function(v: boolean)
+			set("bossPriority", v)
+		end,
+	})
+	botTab:Toggle({ Title = "Pro Strafe ซ้าย-ขวาขณะยิง", Icon = "move", Value = state.botStrafe, Callback = function(v: boolean) set("botStrafe", v) end })
+	botTab:Toggle({ Title = "Pro B-Hop กระโดดหลบกระสุน", Icon = "navigation", Value = state.botBhop, Callback = function(v: boolean) set("botBhop", v) end })
+	botTab:Toggle({ Title = "Auto Equip Gun (ถือปืนอัตโนมัติ)", Icon = "crosshair", Value = state.botAutoEquip, Callback = function(v: boolean) set("botAutoEquip", v) end })
+	botTab:Toggle({ Title = "Wall Check ก่อนยิงของบอท", Icon = "shield", Value = state.botWallCheck, Callback = function(v: boolean) set("botWallCheck", v) end })
+
+	botTab:Section({ Title = "Survival, Auto-Heal & Economy Auto" })
+	botTab:Toggle({
+		Title = "Auto-Heal (ใช้ Medkit / Bandages / Painkillers อัตโนมัติ)",
+		Desc = "กดใช้ของฮีลอัตโนมัติเมื่อเลือดต่ำกว่าเกณฑ์",
+		Icon = "heart",
+		Value = state.autoHeal,
+		Callback = function(v: boolean)
+			set("autoHeal", v)
+		end,
+	})
+	botTab:Slider({
+		Title = "เกณฑ์เลือด Auto-Heal (%)",
+		Value = { Min = 20, Max = 90, Default = state.autoHealHpPct },
+		Step = 5,
+		Callback = function(v: number)
+			set("autoHealHpPct", v)
+		end,
+	})
+	botTab:Toggle({
+		Title = "Auto-Revive เพื่อนที่ล้มใกล้ตัว (Defibrillator)",
+		Icon = "users",
+		Value = state.autoRevive,
+		Callback = function(v: boolean)
+			set("autoRevive", v)
+		end,
+	})
+	botTab:Toggle({
+		Title = "Auto-Claim Daily Rewards & Quests",
+		Desc = "รับรางวัลรายวัน + เควสเพชรอัตโนมัติเมื่อพร้อม",
+		Icon = "sparkles",
+		Value = state.autoClaimRewards,
+		Callback = function(v: boolean)
+			set("autoClaimRewards", v)
+		end,
+	})
+	botTab:Toggle({
+		Title = "Auto-Queue FBI (เข้าคิวฝั่ง FBI ในล็อบบี้ — ปิดเป็นค่าเริ่มต้น)",
+		Icon = "shield",
+		Value = state.autoQueueFbi,
+		Callback = function(v: boolean)
+			set("autoQueueFbi", v)
+		end,
+	})
+	botTab:Toggle({
+		Title = "Auto Pickup ของตกใกล้ตัว (ระยะ 7 studs)",
+		Desc = "ยิง ItemPickupRemote เก็บปืน/ยา/ระเบิดอัตโนมัติ",
+		Icon = "package",
+		Value = state.autoPickup,
+		Callback = function(v: boolean)
+			set("autoPickup", v)
+		end,
+	})
+	botTab:Toggle({
+		Title = "Auto Take Armor Plates (ระยะ 7 studs)",
+		Desc = "ยิง PlateRemote หยิบเกราะอัตโนมัติเมื่อยังไม่มีเกราะ",
+		Icon = "shield",
+		Value = state.autoPlate,
+		Callback = function(v: boolean)
+			set("autoPlate", v)
+		end,
+	})
+	botTab:Toggle({
+		Title = "Anti-AFK ในเกม (IdleOff)",
+		Desc = "กันระบบเกมเตะเข้าสถานะ AFK อัตโนมัติ (IdleHandler)",
+		Icon = "clock",
+		Value = state.antiAfkIdle,
+		Callback = function(v: boolean)
+			set("antiAfkIdle", v)
+			pcall(function()
+				LocalPlayer:SetAttribute("IdleOff", if v then true else nil)
+			end)
+		end,
+	})
+
+	-- ============================================================
+	--  TAB 3: Visuals
+	-- ============================================================
+	local visualsTab = Window:Tab({ Title = "Visuals", Icon = "eye" })
+	espStatusP = visualsTab:Paragraph({ Title = "สถานะ ESP", Desc = "กำลังเตรียม..." })
+	local function espTgl(title: string, key: string, icon: string)
+		visualsTab:Toggle({ Title = title, Icon = icon, Value = state[key], Callback = function(v: boolean) set(key, v) end })
+	end
+	visualsTab:Section({ Title = "Entity & World ESP" })
+	espTgl("เปิด ESP หลัก", "espEnabled", "eye")
+	espTgl("แสดงศัตรู (FBI NPC + Enemy Players)", "espEnemies", "crosshair")
+	espTgl("แสดงซอมบี้ (แยกสี Grabber/Bloater/Spitter)", "espZombies", "flame")
+	espTgl("แสดง Boss (Juggernaut / Krampus / Boss Drone)", "espBoss", "crown")
+	espTgl("แสดงเพื่อนร่วมทีม", "espAllies", "users")
+	espTgl("แสดง Drones", "espDrones", "radar")
+	espTgl("แสดงของตก (ItemPickup)", "espPickups", "package")
+	espTgl("แสดงกล่องเกราะ (ArmorPlates)", "espPlates", "shield")
+	espTgl("กรอบ (Box)", "espBox", "square")
+	espTgl("ชื่อ", "espName", "type")
+	espTgl("ระยะ", "espDistance", "ruler")
+	espTgl("แถบเลือด", "espHealth", "heart")
+	espTgl("โครงกระดูก (R15)", "espSkeleton", "sparkles")
+	espTgl("เส้นชี้ (Tracer)", "espTracer", "navigation")
+	espTgl("Chams (Highlight ใต้ gethui)", "espChams", "flame")
+	visualsTab:Slider({ Title = "ระยะสูงสุด ESP", Value = { Min = 100, Max = 3000, Default = state.espMaxDistance }, Step = 100, Callback = function(v: number) set("espMaxDistance", v) end })
+
+	visualsTab:Section({ Title = "2D Tactical Radar" })
+	espTgl("เปิดมินิเรดาร์ 2D", "radarEnabled", "radar")
+	visualsTab:Slider({ Title = "ระยะเรดาร์ (studs)", Value = { Min = 60, Max = 600, Default = state.radarRange }, Step = 20, Callback = function(v: number) set("radarRange", v) end })
+	visualsTab:Slider({ Title = "ขนาดเรดาร์ (px)", Value = { Min = 60, Max = 130, Default = state.radarSize }, Step = 5, Callback = function(v: number) set("radarSize", v) end })
+
+	-- ============================================================
+	--  TAB 4: QOL & Info
+	-- ============================================================
+	local qolTab = Window:Tab({ Title = "QOL & Info", Icon = "wrench" })
+	matchStatusP = qolTab:Paragraph({ Title = "ข้อมูล Raid", Desc = "กำลังโหลด..." })
+	qolTab:Section({ Title = "ตัวช่วย & Movement" })
+	qolTab:Toggle({ Title = "Auto-Unstuck Ragdoll / Anti-Freeze", Desc = "แก้บั๊กตัวละครค้างเดินไม่ได้ (Ragdolled=true) อัตโนมัติ", Icon = "shield", Value = state.autoUnstuckRagdoll, Callback = function(v: boolean) set("autoUnstuckRagdoll", v) end })
+	qolTab:Button({
+		Title = "ปลดล็อกตัวละครค้างทันที (Unstuck Now)",
+		Icon = "rotate-ccw",
+		Callback = function()
+			unstuckRagdollNow()
+			WindUI:Notify({ Title = "FBI Raid Defense", Content = "ปลดล็อก Ragdoll / WalkSpeed เรียบร้อย!", Icon = "check", Duration = 2.5 })
+		end,
+	})
+	qolTab:Button({
+		Title = "รับโค้ดไลค์ล่าสุด (LikeCode)",
+		Desc = "ยิง CodesRemote ด้วย ReplicatedStorage.LikeCode",
+		Icon = "sparkles",
+		Callback = function()
+			local code = ReplicatedStorage:GetAttribute("LikeCode")
+			local cr = getNetRemote("CodesRemote")
+			if type(code) == "string" and code ~= "" and cr and type(cr.FireServer) == "function" then
+				pcall(function() cr:FireServer("Redeem", code) end)
+				pcall(function() cr:FireServer(code) end)
+				safeIdentity()
+				WindUI:Notify({ Title = "CodesRemote", Content = "ส่งโค้ด: " .. code, Icon = "sparkles", Duration = 3 })
+			end
+		end,
+	})
+	qolTab:Toggle({ Title = "No Suppression (ตัดอาการจอเบลอ/สั่นตอนโดนยิงกด)", Icon = "eye", Value = state.noSuppression, Callback = function(v: boolean) set("noSuppression", v) end })
+	qolTab:Toggle({ Title = "No Flash Blind (กันแสงแฟลชบังจอ)", Icon = "sun", Value = state.noFlash, Callback = function(v: boolean) set("noFlash", v) end })
+	qolTab:Toggle({ Title = "Always Sprint", Icon = "zap", Value = state.alwaysSprint, Callback = function(v: boolean) set("alwaysSprint", v) end })
+	toggleRefs.customSpeed = qolTab:Toggle({ Title = "Speed Boost (WalkSpeed)", Icon = "navigation", Value = state.customSpeed, Callback = function(v: boolean) set("customSpeed", v) end })
+	qolTab:Slider({ Title = "ความเร็วเดิน (WalkSpeed)", Value = { Min = 16, Max = 42, Default = state.speedValue }, Step = 1, Callback = function(v: number) set("speedValue", v) end })
+
+	-- Apply initial Anti-AFK & Gun Mods
+	if state.antiAfkIdle then
+		pcall(function()
+			LocalPlayer:SetAttribute("IdleOff", true)
+		end)
+	end
+	applyGunMods()
+
+	-- ============================================================
+	--  ESP Pool
+	-- ============================================================
+	type EspSet = { box: any, name: any, dist: any, hpBack: any, hp: any, tracer: any, bones: { any }, chams: Highlight? }
+	local espMap: { [any]: EspSet } = {}
+	local worldLabels: { [Instance]: any } = {}
+
+	local function chamsParent(): Instance
+		local ok, hui = pcall(function()
+			return if type(gethui) == "function" then gethui() else nil
+		end)
+		if ok and typeof(hui) == "Instance" then
+			return hui
+		end
+		return game:GetService("CoreGui")
+	end
+
+	local function destroyEsp(key: any)
+		local s = espMap[key]
+		if not s then
+			return
+		end
+		espMap[key] = nil
+		for _, o in ipairs({ s.box, s.name, s.dist, s.hpBack, s.hp, s.tracer }) do
+			pcall(function()
+				maid:RemoveDrawing(o)
+			end)
+		end
+		for _, b in ipairs(s.bones) do
+			pcall(function()
+				maid:RemoveDrawing(b)
+			end)
+		end
+		if s.chams then
+			pcall(function()
+				s.chams:Destroy()
+			end)
+		end
+	end
+
+	local function getEsp(key: any): EspSet?
+		if espMap[key] then
+			return espMap[key]
+		end
+		local box = maid:AddDrawing("Square", { Thickness = 1.4, Filled = false, Transparency = 1, Visible = false })
+		local name = maid:AddDrawing("Text", { Size = 13, Center = true, Outline = true, Visible = false })
+		local dist = maid:AddDrawing("Text", { Size = 11, Center = true, Outline = true, Visible = false })
+		local hpBack = maid:AddDrawing("Line", { Thickness = 4, Color = Color3.new(0, 0, 0), Transparency = 1, Visible = false })
+		local hp = maid:AddDrawing("Line", { Thickness = 2, Transparency = 1, Visible = false })
+		local tracer = maid:AddDrawing("Line", { Thickness = 1, Transparency = 0.8, Visible = false })
+		if not (box and name and dist and hpBack and hp and tracer) then
+			return nil
+		end
+		local bones = {}
+		for i = 1, #R15_BONES do
+			bones[i] = maid:AddDrawing("Line", { Thickness = 1, Transparency = 0.9, Visible = false })
+		end
+		local created: EspSet = { box = box, name = name, dist = dist, hpBack = hpBack, hp = hp, tracer = tracer, bones = bones, chams = nil }
+		espMap[key] = created
+		return created
+	end
+
+	local function hideEsp(s: EspSet)
+		s.box.Visible = false; s.name.Visible = false; s.dist.Visible = false
+		s.hpBack.Visible = false; s.hp.Visible = false; s.tracer.Visible = false
+		for _, b in ipairs(s.bones) do b.Visible = false end
+		if s.chams then s.chams.Enabled = false end
+	end
+
+	maid:Add(function()
+		for k in pairs(espMap) do destroyEsp(k) end
+		for inst, lbl in pairs(worldLabels) do
+			pcall(function() maid:RemoveDrawing(lbl) end)
+			worldLabels[inst] = nil
+		end
+	end)
+	maid:Connect(Players.PlayerRemoving, destroyEsp)
+
+	-- ============================================================
+	--  Input Listeners
+	-- ============================================================
+	maid:Connect(UserInputService.InputBegan, function(input: InputObject, processed: boolean)
+		if input.UserInputType == Enum.UserInputType.MouseButton2 then
+			holdingRMB = true
+		end
+		if input.UserInputType ~= Enum.UserInputType.Keyboard then
+			return
+		end
+		if input.KeyCode == keyCodeFromName(state.panicKey, Enum.KeyCode.End) then
+			panic()
+			return
+		end
+		if processed then
+			return
+		end
+		if input.KeyCode == keyCodeFromName(state.aimKey, Enum.KeyCode.E) then
+			holdingKey = true
+		elseif input.KeyCode == keyCodeFromName(state.aimToggleKey, Enum.KeyCode.Z) then
+			state.aimEnabled = not state.aimEnabled
+			pcall(function() toggleRefs.aimEnabled:Set(state.aimEnabled) end)
+		elseif input.KeyCode == keyCodeFromName(state.fireToggleKey, Enum.KeyCode.X) then
+			state.autoFire = not state.autoFire
+			pcall(function() toggleRefs.autoFire:Set(state.autoFire) end)
+		elseif input.KeyCode == keyCodeFromName(state.markTargetKey, Enum.KeyCode.T) then
+			-- Mark nearest enemy player to cursor as Priority Target
+			local cam = workspace.CurrentCamera
+			if cam then
+				local cursor = UserInputService:GetMouseLocation()
+				local bestPl: Player? = nil
+				local bestD = math.huge
+				for _, pl in ipairs(Players:GetPlayers()) do
+					if pl ~= LocalPlayer and pl.Character then
+						local r = pl.Character:FindFirstChild("HumanoidRootPart")
+						if r and r:IsA("BasePart") then
+							local sp, on = cam:WorldToViewportPoint(r.Position)
+							if on and sp.Z > 0 then
+								local d = (Vector2.new(sp.X, sp.Y) - cursor).Magnitude
+								if d < bestD then
+									bestD = d
+									bestPl = pl
+								end
+							end
+						end
+					end
+				end
+				if bestPl then
+					set("priorityPlayerName", bestPl.Name)
+					pcall(function()
+						WindUI:Notify({ Title = "Priority Target", Content = "ล็อคเป้าหมายหลัก: " .. bestPl.DisplayName .. " (" .. bestPl.Name .. ")", Icon = "crosshair", Duration = 3 })
+					end)
+				end
+			end
+		elseif input.KeyCode == keyCodeFromName(state.botToggleKey, Enum.KeyCode.B) then
+			state.autoBot = not state.autoBot
+			applyGunMods()
+			pcall(function() toggleRefs.autoBot:Set(state.autoBot) end)
+			if not state.autoBot then
+				botTarget, botTargetPart = nil, nil
+				botWantsFire, botWantsAds = false, false
+				setAdsState(false)
+				stopMove()
+			end
+		end
+	end)
+	maid:Connect(UserInputService.InputEnded, function(input: InputObject)
+		if input.UserInputType == Enum.UserInputType.MouseButton2 then
+			holdingRMB = false
+		elseif input.UserInputType == Enum.UserInputType.Keyboard and input.KeyCode == keyCodeFromName(state.aimKey, Enum.KeyCode.E) then
+			holdingKey = false
+		end
+	end)
+	maid:Connect(UserInputService.WindowFocusReleased, function()
+		holdingRMB, holdingKey = false, false
+	end)
+
+	-- ============================================================
+	--  Background Loop: Auto-Bot + Auto Pickup + Auto Plate + Anti-AFK
+	-- ============================================================
+	maid:Spawn(function(m)
+		local wpList: { Vector3 } = {}
+		local wpIdx = 1
+		local lastGoal: Vector3? = nil
+		local lastPathAt = 0
+		local lastPos: Vector3? = nil
+		local lastMoveAt = os.clock()
+		local strafeDir = 1
+		local nextStrafeAt = 0
+		local nextJumpAt = 0
+		local lastPickAt = 0
+		local lastPlateAt = 0
+		local lastHealAt = 0
+		local lastClaimAt = 0
+		local lastFbiQueueAt = 0
+		local stuckRagdollSince: number? = nil
+
+		local function followGoal(hrp: BasePart, hum: Humanoid, goal: Vector3)
+			local now = os.clock()
+			if #wpList == 0 or wpIdx > #wpList or not lastGoal or (goal - lastGoal).Magnitude > 14 or now - lastPathAt > 1.6 then
+				local path = PathfindingService:CreatePath({ AgentRadius = 2.2, AgentHeight = 5.5, AgentCanJump = true, WaypointSpacing = 4.5 })
+				local ok = pcall(function() path:ComputeAsync(hrp.Position, goal) end)
+				if ok and path.Status == Enum.PathStatus.Success then
+					wpList = {}
+					local wps = path:GetWaypoints()
+					for i = 2, #wps do table.insert(wpList, wps[i].Position) end
+				else
+					wpList = { goal }
+				end
+				wpIdx = 1
+				lastGoal = goal
+				lastPathAt = now
+			end
+			while wpIdx < #wpList and flatDist(hrp.Position, wpList[wpIdx]) < 4.5 do
+				wpIdx += 1
+			end
+			local nextWp = wpList[wpIdx] or goal
+			if nextWp.Y - hrp.Position.Y > 2.2 then
+				hum.Jump = true
+			end
+			hum:MoveTo(nextWp)
+
+			if not lastPos or flatDist(hrp.Position, lastPos) > 1.8 then
+				lastPos = hrp.Position
+				lastMoveAt = now
+			elseif now - lastMoveAt > 1.2 then
+				lastMoveAt = now
+				hum.Jump = true
+				table.clear(wpList)
+			end
+		end
+
+		while m:IsAlive() do
+			local now = os.clock()
+			if state.antiAfkIdle and LocalPlayer:GetAttribute("IdleOff") ~= true then
+				pcall(function() LocalPlayer:SetAttribute("IdleOff", true) end)
+			end
+
+			-- Auto-Unstuck Ragdoll (fixes getting frozen at WalkSpeed=0 in Lobby or after Ragdoll)
+			if state.autoUnstuckRagdoll then
+				local po = getPO()
+				local isRag = po and po.States and readState(po.States.Ragdolled) == true
+				if isRag then
+					if isInLobby() then
+						unstuckRagdollNow()
+					else
+						stuckRagdollSince = stuckRagdollSince or now
+						if now - (stuckRagdollSince :: number) > 3.5 then
+							unstuckRagdollNow()
+							stuckRagdollSince = nil
+						end
+					end
+				else
+					stuckRagdollSince = nil
+				end
+			end
+
+			-- Auto-Claim Daily Rewards & Quests (throttled every 12s)
+			if state.autoClaimRewards and now - lastClaimAt > 12 then
+				lastClaimAt = now
+				local rr = getNetRemote("RewardsRemote")
+				if rr and type(rr.FireServer) == "function" then
+					pcall(function() rr:FireServer("Claim") end)
+					safeIdentity()
+				end
+				local qr = getNetRemote("QuestRemote")
+				if qr and type(qr.FireServer) == "function" then
+					pcall(function() qr:FireServer("Claim") end)
+					safeIdentity()
+				end
+			end
+
+			-- Auto-Queue FBI in Lobby (OFF by default)
+			if state.autoQueueFbi and isInLobby() and now - lastFbiQueueAt > 4 then
+				local opt = LocalPlayer:GetAttribute("FBIOption")
+				local want = LocalPlayer:GetAttribute("WantFBI") == true or LocalPlayer:GetAttribute("PlayFBI") == true
+				local jr = getNetRemote("JoinFBIRemote")
+				if jr and type(jr.FireServer) == "function" then
+					if opt == "Join" then
+						lastFbiQueueAt = now
+						pcall(function() jr:FireServer("Join") end)
+						safeIdentity()
+					elseif opt == "Queue" and not want then
+						lastFbiQueueAt = now
+						pcall(function() jr:FireServer("Toggle") end)
+						safeIdentity()
+					end
+				end
+			end
+
+			local char = LocalPlayer.Character
+			local hum = char and char:FindFirstChildOfClass("Humanoid")
+			local hrp = char and char:FindFirstChild("HumanoidRootPart")
+			local alive = hum ~= nil and hrp ~= nil and hrp:IsA("BasePart") and hum.Health > 0
+
+			if isInLobby() or not alive then
+				botTarget, botTargetPart = nil, nil
+				botWantsFire, botWantsAds = false, false
+				botStatusText = if isInLobby() then "In Lobby" else "Respawning"
+				botStatusTh = if isInLobby() then "อยู่ใน Lobby รอเริ่มรอบ..." else "รอเกิดใหม่..."
+				task.wait(0.3)
+				continue
+			end
+
+			local myPos = (hrp :: BasePart).Position
+			local myHum = hum :: Humanoid
+			local myChar = char :: Model
+
+			-- Auto-Heal when HP <= threshold (uses PlayerObject:UseSupply or Backpack Medkit/Bandages)
+			if state.autoHeal and now - lastHealAt > 2.2 then
+				local hpPct = (myHum.Health / math.max(myHum.MaxHealth, 1)) * 100
+				if hpPct <= (tonumber(state.autoHealHpPct) or 65) and myChar:GetAttribute("Bandaging") == nil then
+					local po = getPO()
+					if po and type(po.UseSupply) == "function" then
+						for _, kind in ipairs(HEAL_SUPPLIES) do
+							local bpItem = LocalPlayer.Backpack:FindFirstChild(kind) or myChar:FindFirstChild(kind)
+							if bpItem then
+								lastHealAt = now
+								pcall(function() po:UseSupply(kind) end)
+								safeIdentity()
+								break
+							end
+						end
+					end
+				end
+			end
+
+			-- Auto-Revive nearby downed ally if carrying Defibrillator
+			if state.autoRevive and now - lastHealAt > 2.0 then
+				local hasDefib = LocalPlayer.Backpack:FindFirstChild("Defibrillator") or myChar:FindFirstChild("Defibrillator")
+				if hasDefib then
+					local mySide = getMySide()
+					for _, pl in ipairs(Players:GetPlayers()) do
+						if pl ~= LocalPlayer and pl.Character and pl.Character:GetAttribute("RaidSide") == mySide then
+							local pRoot = pl.Character:FindFirstChild("HumanoidRootPart")
+							local pHum = pl.Character:FindFirstChildOfClass("Humanoid")
+							if pRoot and pRoot:IsA("BasePart") and (pl.Character:GetAttribute("Downed") == true or (pHum and pHum.Health > 0 and pHum.Health <= 15)) then
+								if (pRoot.Position - myPos).Magnitude <= 8 then
+									local po = getPO()
+									if po and type(po.UseSupply) == "function" then
+										lastHealAt = now
+										pcall(function() po:UseSupply("Defibrillator") end)
+										safeIdentity()
+										break
+									end
+								end
+							end
+						end
+					end
+				end
+			end
+
+			-- Auto Pickup nearby ItemPickup (<= 7 studs)
+			if state.autoPickup and now - lastPickAt > 0.45 then
+				local pickRemote = getNetRemote("ItemPickupRemote")
+				if pickRemote and type(pickRemote.FireServer) == "function" then
+					for _, item in ipairs(CollectionService:GetTagged("ItemPickup")) do
+						if item:IsA("Model") and item.Parent then
+							local pPos = item:GetPivot().Position
+							if (pPos - myPos).Magnitude <= 6.8 then
+								lastPickAt = now
+								pcall(function() pickRemote:FireServer("Pick", item) end)
+								safeIdentity()
+								break
+							end
+						end
+					end
+				end
+			end
+
+			-- Auto Take Armor Plates (<= 7 studs when not plated)
+			if state.autoPlate and not myChar:GetAttribute("Plated") and now - lastPlateAt > 0.6 then
+				local plateRemote = getNetRemote("PlateRemote")
+				if plateRemote and type(plateRemote.FireServer) == "function" then
+					for _, def in ipairs(CollectionService:GetTagged("RaidDefense")) do
+						if def:IsA("Model") and def.Parent and def:GetAttribute("Defense") == "ArmorPlates" and (tonumber(def:GetAttribute("Plates")) or 0) > 0 then
+							if (def:GetPivot().Position - myPos).Magnitude <= 6.8 then
+								lastPlateAt = now
+								pcall(function() plateRemote:FireServer("Take", def) end)
+								safeIdentity()
+								break
+							end
+						end
+					end
+				end
+			end
+
+			if not state.autoBot then
+				botTarget, botTargetPart = nil, nil
+				botWantsFire, botWantsAds = false, false
+				botStatusText, botStatusTh = "Idle", "ปิดอยู่"
+				task.wait(0.2)
+				continue
+			end
+
+			-- Auto Equip primary gun (also recovers immediately after ZombieHolster ends!)
+			local eq = myChar:FindFirstChildOfClass("Tool")
+			if state.botAutoEquip and not isGunTool(eq) then
+				local holster = myChar:GetAttribute("ZombieHolster")
+				local holstered = type(holster) == "number" and (workspace:GetServerTimeNow() - holster) < 8
+				if not holstered then
+					local bp = LocalPlayer:FindFirstChildOfClass("Backpack")
+					if bp then
+						for _, t in ipairs(bp:GetChildren()) do
+							if isGunTool(t) then
+								pcall(function() myHum:EquipTool(t :: Tool) end)
+								break
+							end
+						end
+					end
+				end
+			end
+
+			-- Find nearest & highest-threat visible enemy (Juggernaut / Krampus / Grabber / Bloater / Spitter)
+			local targets = collectTargets()
+			local nearest: TargetInfo? = nil
+			local nearestD = math.huge
+			local visEnemy: TargetInfo? = nil
+			local visPart: BasePart? = nil
+			local visScore = math.huge
+			local visD = math.huge
+			local closestDangerPos: Vector3? = nil
+			local closestDangerD = math.huge
+			local closestDangerLabel = ""
+			local camPos = if camera then camera.CFrame.Position else myPos + Vector3.new(0, 2, 0)
+			local zSafe = tonumber(state.zombieSafeDist) or 26
+			local bKite = tonumber(state.bossKiteDist) or 52
+
+			-- If currently grabbed by a Zombie Grabber, lock directly onto its Head!
+			local grabberObj = myChar:FindFirstChild("ZombieGrabber")
+			local grabberModel = if grabberObj and grabberObj:IsA("ObjectValue") and typeof(grabberObj.Value) == "Instance" then grabberObj.Value else nil
+
+			for _, info in ipairs(targets) do
+				if not filterAllows(info) then
+					continue
+				end
+				local d = (info.root.Position - myPos).Magnitude
+				local isPrio = isPriorityTarget(info)
+				if isPrio then
+					nearestD = -1
+					nearest = info
+				elseif d < nearestD then
+					nearestD = d
+					nearest = info
+				end
+				if state.autoAdaptSpecial then
+					if info.isBoss and d < bKite * 0.85 and d < closestDangerD then
+						closestDangerD = d
+						closestDangerPos = info.root.Position
+						closestDangerLabel = "Boss"
+					elseif info.isZombie then
+						local dangerR = if info.zombieKind == "Bloater" then math.max(zSafe, 24) elseif info.zombieKind == "Grabber" then math.max(zSafe, 22) else math.max(14, zSafe * 0.65)
+						if d < dangerR and d < closestDangerD then
+							closestDangerD = d
+							closestDangerPos = info.root.Position
+							closestDangerLabel = info.zombieKind or "Zombie"
+						end
+					end
+				end
+				if d <= (tonumber(state.botEngageRange) or 280) then
+					local chosen: BasePart? = nil
+					if not state.botWallCheck or info.isDrone or info.model == grabberModel then
+						chosen = info.head or info.root
+					else
+						for _, cname in ipairs(AUTO_PARTS) do
+							local p = info.model:FindFirstChild(cname)
+							if p and p:IsA("BasePart") and isVisible(camPos, p.Position, info.model) then
+								chosen = p
+								break
+							end
+						end
+					end
+					if chosen then
+						local threat = info.threatBonus
+						if isPrio then
+							threat += 10000
+						end
+						if info.isBoss and state.bossPriority then
+							threat += 120
+						end
+						if info.model == grabberModel then
+							threat += 500
+						end
+						-- Close zombies get huge urgency bonus so you never get swarmed!
+						if info.isZombie and d < 35 then
+							threat += (35 - d) * 4
+						end
+						local sc = d - threat
+						if sc < visScore then
+							visScore = sc
+							visD = d
+							visEnemy = info
+							visPart = chosen
+						end
+					end
+				end
+			end
+
+			if visEnemy and visPart then
+				botTarget = visEnemy
+				botTargetPart = visPart
+				botWantsAds = visD > 20 and not visEnemy.isZombie and isGunTool(eq)
+				local fireOk = false
+				if camera and isGunTool(eq) then
+					local sp, on = camera:WorldToViewportPoint(aimPointOf(visPart))
+					local center = camera.ViewportSize * 0.5
+					if on and sp.Z > 0 and (Vector2.new(sp.X, sp.Y) - center).Magnitude <= (tonumber(state.botFireAnglePx) or 42) then
+						fireOk = true
+					end
+				end
+				botWantsFire = fireOk
+
+				-- Special-Mode Adaptive Movement: Kite Boss / Backpedal Zombies / Standard Strafe
+				if closestDangerPos and state.autoAdaptSpecial then
+					local away = Vector3.new(myPos.X - closestDangerPos.X, 0, myPos.Z - closestDangerPos.Z)
+					if away.Magnitude > 0.4 then
+						away = away.Unit
+						if now >= nextStrafeAt then
+							strafeDir = if math.random() < 0.5 then -1 else 1
+							nextStrafeAt = now + 0.7 + math.random() * 0.6
+						end
+						local perp = Vector3.new(-away.Z, 0, away.X) * strafeDir
+						myHum:MoveTo(myPos + (away * 16 + perp * 8))
+					end
+					if state.botBhop and myHum.FloorMaterial ~= Enum.Material.Air and now >= nextJumpAt then
+						nextJumpAt = now + 0.55 + math.random() * 0.35
+						myHum.Jump = true
+					end
+					botStatusText = string.format("Kite %s -> %s (%.0fm)%s", closestDangerLabel, visEnemy.name, visD, if fireOk then " [FIRE]" else "")
+					botStatusTh = string.format("ไคท์หนี %s + ยิง %s (%.0f studs)%s", closestDangerLabel, visEnemy.name, visD, if fireOk then " [กำลังยิง]" else "")
+				else
+					local combatR = if visEnemy.isBoss and state.autoAdaptSpecial then bKite elseif visEnemy.isZombie and state.autoAdaptSpecial then zSafe else (tonumber(state.botCombatRange) or 55)
+					local flat = Vector3.new(visEnemy.root.Position.X - myPos.X, 0, visEnemy.root.Position.Z - myPos.Z)
+					if flat.Magnitude > 0.5 then
+						flat = flat.Unit
+						if visD > combatR * 1.15 then
+							followGoal(hrp :: BasePart, myHum, visEnemy.root.Position)
+						elseif visD < math.max(12, combatR * 0.65) then
+							myHum:MoveTo(myPos - flat * 15)
+						elseif state.botStrafe then
+							if now >= nextStrafeAt then
+								strafeDir = if math.random() < 0.5 then -1 else 1
+								nextStrafeAt = now + 0.5 + math.random() * 0.6
+							end
+							local right = Vector3.new(-flat.Z, 0, flat.X) * strafeDir
+							myHum:MoveTo(myPos + right * 14)
+						end
+					end
+					if state.botBhop and myHum.FloorMaterial ~= Enum.Material.Air and now >= nextJumpAt then
+						nextJumpAt = now + 0.65 + math.random() * 0.45
+						myHum.Jump = true
+					end
+					botStatusText = string.format("Engage %s (%.0fm)%s", visEnemy.name, visD, if fireOk then " [FIRE]" else "")
+					botStatusTh = string.format("ปะทะ %s (%.0f studs)%s", visEnemy.name, visD, if fireOk then " [กำลังยิง]" else "")
+				end
+			elseif nearest then
+				botTarget, botTargetPart = nil, nil
+				botWantsFire, botWantsAds = false, false
+				followGoal(hrp :: BasePart, myHum, nearest.root.Position)
+				botStatusText = string.format("Hunt %s (%.0fm)", nearest.name, nearestD)
+				botStatusTh = string.format("ไล่ล่า %s (%.0f studs)", nearest.name, nearestD)
+			else
+				botTarget, botTargetPart = nil, nil
+				botWantsFire, botWantsAds = false, false
+				local breach = ReplicatedStorage:GetAttribute("RaidBreach")
+				if typeof(breach) == "Vector3" and flatDist(myPos, breach) > 35 then
+					followGoal(hrp :: BasePart, myHum, breach)
+					botStatusText = "Patrol Breach"
+					botStatusTh = "เดินเฝ้าจุดบุก (RaidBreach)"
+				else
+					botStatusText = "Waiting Enemies"
+					botStatusTh = "รอศัตรูเวฟถัดไป..."
+				end
+			end
+
+			task.wait(0.16)
+		end
+	end)
+
+	-- ============================================================
+	--  RenderStep 1: Aim Lock + Background Auto-Fire/ADS/Reload + QOL
+	-- ============================================================
+	maid:BindRenderStep("NewsoyesFBIAim", Enum.RenderPriority.Camera.Value + 10, function(dt: number)
+		camera = workspace.CurrentCamera
+		local cam = camera
+		local myChar = LocalPlayer.Character
+		local myHum = myChar and myChar:FindFirstChildOfClass("Humanoid")
+		local myRoot = myChar and myChar:FindFirstChild("HumanoidRootPart")
+		local po = getPO()
+
+		-- Clear suppression / flashbang blind
+		if po and type(po.States) == "table" then
+			if state.noSuppression then
+				local sup = readState(po.States.Suppression)
+				if type(sup) == "number" and sup > 0 then
+					writeState(po.States.Suppression, 0)
+				end
+			end
+			if state.noFlash then
+				local fl = readState(po.States.FlashBlind)
+				if type(fl) == "number" and fl > 0 then
+					writeState(po.States.FlashBlind, 0)
+				end
+			end
+		end
+
+		if not cam or not myChar or not myHum or not myRoot or myHum.Health <= 0 or isInLobby() then
+			lockedTarget, lockedPart = nil, nil
+			setAdsState(false)
+			fovCircle.Visible = false
+			lockDot.Visible = false
+			lockLine.Visible = false
+			return
+		end
+
+		local viewport = cam.ViewportSize
+		local cursor = UserInputService:GetMouseLocation()
+		local center = viewport * 0.5
+		local fov = tonumber(state.aimFov) or 220
+		local origin = cam.CFrame.Position
+		local tool = myChar:FindFirstChildOfClass("Tool")
+		local holdingGun = isGunTool(tool)
+
+		fovCircle.Visible = state.showFov and state.aimEnabled
+		if fovCircle.Visible then
+			fovCircle.Position = cursor
+			fovCircle.Radius = fov
+		end
+
+		local targets = collectTargets()
+		local activePart: BasePart? = nil
+		local smoothVal = tonumber(state.aimSmoothing) or 4
+
+		local aimActive = state.aimEnabled and (
+			state.aimMode == "Always On"
+			or (state.aimMode == "Hold Key" and holdingKey)
+			or (state.aimMode == "Hold Right Mouse" and holdingRMB)
+		)
+
+		if state.autoBot and botTarget and botTargetPart and botTargetPart.Parent then
+			lockedTarget = botTarget
+			lockedPart = botTargetPart
+			activePart = botTargetPart
+			smoothVal = tonumber(state.botAimSmooth) or 2
+		elseif aimActive then
+			local maxDist = tonumber(state.aimMaxDistance) or 900
+			local found: BasePart? = nil
+			if state.aimSticky and lockedTarget then
+				for _, info in ipairs(targets) do
+					if info.key == lockedTarget.key then
+						local p = evaluateTarget(info, cursor, fov * 1.45, origin, cam, maxDist, state.aimWallCheck)
+						if p then
+							lockedTarget = info
+							lockedPart = p
+							found = p
+						end
+						break
+					end
+				end
+			end
+			if not found then
+				local bestI: TargetInfo?, bestP: BasePart?, bestS = nil, nil, math.huge
+				for _, info in ipairs(targets) do
+					local p, _, sc = evaluateTarget(info, cursor, fov, origin, cam, maxDist, state.aimWallCheck)
+					if p and sc < bestS then
+						bestS = sc
+						bestI = info
+						bestP = p
+					end
+				end
+				lockedTarget = bestI
+				lockedPart = bestP
+				found = bestP
+			end
+			activePart = found
+		else
+			lockedTarget, lockedPart = nil, nil
+		end
+
+		if activePart and activePart.Parent then
+			local pt = aimPointOf(activePart)
+			local desired = pt - origin
+			if desired.Magnitude > 0.05 and isFiniteVector(desired) then
+				local blended = cam.CFrame.LookVector:Lerp(desired.Unit, smoothAlpha(smoothVal, dt))
+				if blended.Magnitude > 1e-4 then
+					cam.CFrame = CFrame.lookAt(origin, origin + blended.Unit)
+				end
+			end
+			local sp, on = cam:WorldToViewportPoint(pt)
+			local vis = on and sp.Z > 0
+			lockDot.Visible = vis
+			lockLine.Visible = vis and state.showSnapline
+			if vis then
+				local p2 = Vector2.new(sp.X, sp.Y)
+				lockDot.Position = p2
+				lockLine.From = center
+				lockLine.To = p2
+			end
+		else
+			lockDot.Visible = false
+			lockLine.Visible = false
+		end
+
+		-- Background-Safe Auto-Reload & Auto-Fire via PlayerObject
+		if po and holdingGun then
+			local now = os.clock()
+			if state.autoReload and type(po.GetGunAmmo) == "function" and type(po.ReloadGun) == "function" and now - lastReloadAt > 0.6 then
+				local okA, ammo = pcall(function() return po:GetGunAmmo() end)
+				safeIdentity()
+				if okA and type(ammo) == "number" and ammo <= 0 then
+					lastReloadAt = now
+					pcall(function() po:ReloadGun() end)
+					safeIdentity()
+				end
+			end
+
+			local wantFire = state.autoBot and botWantsFire
+			local wantAds = state.autoBot and botWantsAds
+
+			if not wantFire and state.autoFire then
+				local rad = tonumber(state.autoFireRadius) or 26
+				local maxF = tonumber(state.autoFireMaxDist) or 550
+				for _, info in ipairs(targets) do
+					if evaluateTarget(info, center, rad, origin, cam, maxF, state.autoFireWallCheck) then
+						wantFire = true
+						break
+					end
+				end
+			end
+			if not wantAds and state.autoAds and activePart ~= nil then
+				wantAds = true
+			end
+
+			setAdsState(wantAds)
+			if wantFire and type(po.FireGun) == "function" and now - lastFireAt > 0.03 then
+				lastFireAt = now
+				pcall(function() po:FireGun() end)
+				safeIdentity()
+			end
+		else
+			setAdsState(false)
+		end
+
+		-- Always Sprint / Custom Speed
+		if state.alwaysSprint and po and type(po.IsSprinting) == "function" and type(po.ToggleSprint) == "function" and myHum.MoveDirection.Magnitude > 0.1 then
+			local okS, spr = pcall(function() return po:IsSprinting() end)
+			safeIdentity()
+			if okS and not spr then
+				pcall(function() po:ToggleSprint() end)
+				safeIdentity()
+			end
+		end
+		if state.customSpeed and not myHum.Sit then
+			local spd = math.clamp(tonumber(state.speedValue) or 26, 16, 42)
+			if myHum.WalkSpeed < spd then
+				myHum.WalkSpeed = spd
+			end
+		end
+	end)
+
+	-- ============================================================
+	--  RenderStep 2: ESP + World Pickups/Plates + 2D Radar + Status
+	-- ============================================================
+	maid:BindRenderStep("NewsoyesFBIEsp", Enum.RenderPriority.Camera.Value + 11, function()
+		local cam = workspace.CurrentCamera
+		local localChar = LocalPlayer.Character
+		local localRoot = localChar and localChar:FindFirstChild("HumanoidRootPart")
+		local viewport = if cam then cam.ViewportSize else Vector2.zero
+		local maxDist = tonumber(state.espMaxDistance) or 1200
+		local targets = collectTargets()
+		local seen: { [any]: boolean } = {}
+		local activeHitboxes: { [BasePart]: boolean } = {}
+		local visCount = 0
+
+		-- Radar
+		local showRadar = state.radarEnabled and cam ~= nil and localRoot ~= nil and not isInLobby()
+		local rSize = tonumber(state.radarSize) or 85
+		local rRange = tonumber(state.radarRange) or 250
+		local rCenter = Vector2.new(rSize + 22, rSize + 74)
+		radarBg.Visible = showRadar; radarBorder.Visible = showRadar; radarSelf.Visible = showRadar
+		if showRadar then
+			radarBg.Position = rCenter; radarBg.Radius = rSize
+			radarBorder.Position = rCenter; radarBorder.Radius = rSize
+			radarSelf.Position = rCenter
+		end
+		local rIdx = 0
+		local camFwd = if cam then Vector3.new(cam.CFrame.LookVector.X, 0, cam.CFrame.LookVector.Z) else Vector3.new(0, 0, -1)
+		camFwd = if camFwd.Magnitude > 1e-4 then camFwd.Unit else Vector3.new(0, 0, -1)
+		local camRight = Vector3.new(-camFwd.Z, 0, camFwd.X)
+
+		for _, info in ipairs(targets) do
+			seen[info.key] = true
+			local enemy = isEnemySide(info.side)
+			local isPrio = isPriorityTarget(info)
+
+			-- Optional Hitbox Expander (Client-side, OFF by default)
+			if state.hitboxEnabled and (enemy or isPrio) and not info.isDrone then
+				local wantName = if info.isZombie and state.hitboxPart == "UpperTorso" then "Torso" else state.hitboxPart
+				local hpPart = info.model:FindFirstChild(wantName) or info.head or info.root
+				if hpPart and hpPart:IsA("BasePart") then
+					activeHitboxes[hpPart] = true
+					if not hitboxBackups[hpPart] then
+						hitboxBackups[hpPart] = {
+							size = hpPart.Size,
+							trans = hpPart.Transparency,
+							collide = hpPart.CanCollide,
+							massless = hpPart.Massless,
+						}
+					end
+					local sz = math.clamp(tonumber(state.hitboxSize) or 4.5, 2, 10)
+					pcall(function()
+						hpPart.Size = Vector3.new(sz, sz, sz)
+						hpPart.Transparency = math.clamp(tonumber(state.hitboxTransparency) or 0.7, 0, 1)
+						hpPart.CanCollide = false
+						hpPart.Massless = true
+					end)
+				end
+			end
+			if showRadar and localRoot and rIdx < MAX_RADAR then
+				local rel = info.root.Position - (localRoot :: BasePart).Position
+				local rx, ry = rel:Dot(camRight) / rRange, -rel:Dot(camFwd) / rRange
+				local mag = math.sqrt(rx * rx + ry * ry)
+				if mag > 0.94 then rx /= mag / 0.94; ry /= mag / 0.94 end
+				rIdx += 1
+				local dot = radarDots[rIdx]
+				dot.Position = Vector2.new(rCenter.X + rx * rSize, rCenter.Y + ry * rSize)
+				dot.Color = if enemy then (if info.isNpc then Color3.fromRGB(255, 145, 50) else Color3.fromRGB(255, 60, 80)) else Color3.fromRGB(70, 190, 255)
+				dot.Visible = true
+			end
+
+			local allow = state.espEnabled and cam ~= nil and localRoot ~= nil
+			if info.isDrone and not state.espDrones then allow = false end
+			if info.isZombie and not state.espZombies then allow = false end
+			if info.isBoss and not state.espBoss then allow = false end
+			if enemy and not info.isZombie and not info.isBoss and not info.isDrone and not state.espEnemies then allow = false end
+			if not enemy and not state.espAllies then allow = false end
+			local dist = if localRoot then (info.root.Position - (localRoot :: BasePart).Position).Magnitude else math.huge
+			if dist > maxDist then allow = false end
+
+			local s = getEsp(info.key)
+			if not s then continue end
+			if not allow or not cam then hideEsp(s); continue end
+
+			local color = if isPrio
+				then Color3.fromRGB(255, 0, 255)
+				elseif info.isBoss then Color3.fromRGB(255, 210, 40)
+				elseif info.isZombie then (
+					if info.zombieKind == "Grabber" then Color3.fromRGB(255, 50, 220)
+					elseif info.zombieKind == "Bloater" then Color3.fromRGB(255, 110, 30)
+					elseif info.zombieKind == "Spitter" then Color3.fromRGB(160, 255, 50)
+					else Color3.fromRGB(70, 230, 110)
+				)
+				elseif enemy then (if info.isDrone then Color3.fromRGB(255, 220, 60) elseif info.isNpc then Color3.fromRGB(255, 150, 55) else Color3.fromRGB(255, 70, 90))
+				else Color3.fromRGB(80, 195, 255)
+
+			if state.espChams then
+				if not s.chams or s.chams.Parent == nil then
+					local hl = Instance.new("Highlight")
+					hl.FillTransparency = 0.62; hl.OutlineTransparency = 0; hl.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+					pcall(function() hl.Parent = chamsParent() end)
+					s.chams = hl
+				end
+				local hl = s.chams :: Highlight
+				hl.Adornee = info.model; hl.FillColor = color; hl.OutlineColor = color; hl.Enabled = true
+			elseif s.chams then
+				s.chams.Enabled = false
+			end
+
+			local pt, onScreen = cam:WorldToViewportPoint(info.root.Position)
+			if not onScreen or pt.Z <= 0 then
+				local ch = s.chams
+				hideEsp(s)
+				if ch and state.espChams then ch.Enabled = true end
+				continue
+			end
+
+			local topPos = if info.head then info.head.Position + Vector3.new(0, 0.7, 0) else info.root.Position + Vector3.new(0, 2.5, 0)
+			local top = cam:WorldToViewportPoint(topPos)
+			local bottom = cam:WorldToViewportPoint(info.root.Position - Vector3.new(0, 3, 0))
+			local h = math.max(12, math.abs(bottom.Y - top.Y))
+			local w = h * 0.55
+			local left = pt.X - w / 2
+			visCount += 1
+
+			s.box.Visible = state.espBox
+			if state.espBox then s.box.Position = Vector2.new(left, top.Y); s.box.Size = Vector2.new(w, h); s.box.Color = color end
+			s.name.Visible = state.espName
+			if state.espName then s.name.Text = if isPrio then ("[TARGET] " .. info.name) else info.name; s.name.Position = Vector2.new(pt.X, top.Y - 16); s.name.Color = color end
+			s.dist.Visible = state.espDistance
+			if state.espDistance then s.dist.Text = string.format("%dm", math.floor(dist)); s.dist.Position = Vector2.new(pt.X, bottom.Y + 2); s.dist.Color = Color3.fromRGB(235, 235, 235) end
+
+			s.hpBack.Visible = state.espHealth; s.hp.Visible = state.espHealth
+			if state.espHealth then
+				local frac = math.clamp(info.hp / info.maxHp, 0, 1)
+				local x = left - 5
+				s.hpBack.From = Vector2.new(x, top.Y + h); s.hpBack.To = Vector2.new(x, top.Y)
+				s.hp.From = Vector2.new(x, top.Y + h); s.hp.To = Vector2.new(x, top.Y + h * (1 - frac))
+				s.hp.Color = Color3.fromRGB(255, 60, 60):Lerp(Color3.fromRGB(60, 255, 90), frac)
+			end
+			s.tracer.Visible = state.espTracer
+			if state.espTracer then s.tracer.From = Vector2.new(viewport.X / 2, viewport.Y); s.tracer.To = Vector2.new(pt.X, bottom.Y); s.tracer.Color = color end
+
+			local boneList = if info.model:FindFirstChild("Torso") then R6_BONES else R15_BONES
+			for i = 1, #s.bones do
+				local ln = s.bones[i]
+				local bone = boneList[i]
+				if state.espSkeleton and bone then
+					local a, b = info.model:FindFirstChild(bone[1]), info.model:FindFirstChild(bone[2])
+					if a and b and a:IsA("BasePart") and b:IsA("BasePart") then
+						local pa, ona = cam:WorldToViewportPoint(a.Position)
+						local pb, onb = cam:WorldToViewportPoint(b.Position)
+						if ona and onb and pa.Z > 0 and pb.Z > 0 then
+							ln.From = Vector2.new(pa.X, pa.Y); ln.To = Vector2.new(pb.X, pb.Y); ln.Color = color; ln.Visible = true
+						else
+							ln.Visible = false
+						end
+					else
+						ln.Visible = false
+					end
+				else
+					ln.Visible = false
+				end
+			end
+		end
+
+		for i = rIdx + 1, MAX_RADAR do radarDots[i].Visible = false end
+		for k in pairs(espMap) do if not seen[k] then destroyEsp(k) end end
+		for part in pairs(hitboxBackups) do if not activeHitboxes[part] then restoreHitboxPart(part) end end
+
+		-- Pickups & ArmorPlates ESP
+		local activeWorld: { [Instance]: boolean } = {}
+		if state.espEnabled and cam and localRoot and not isInLobby() then
+			if state.espPickups then
+				for _, item in ipairs(CollectionService:GetTagged("ItemPickup")) do
+					if item:IsA("Model") and item.Parent then
+						local pPos = item:GetPivot().Position
+						local d = (pPos - (localRoot :: BasePart).Position).Magnitude
+						if d <= 220 then
+							local sp, on = cam:WorldToViewportPoint(pPos + Vector3.new(0, 1.5, 0))
+							if on and sp.Z > 0 then
+								activeWorld[item] = true
+								local lbl = worldLabels[item] or maid:AddDrawing("Text", { Size = 11, Center = true, Outline = true, Visible = false })
+								worldLabels[item] = lbl
+								if lbl then
+									lbl.Text = string.format("[ITEM] %s %dm", tostring(item:GetAttribute("PickupLabel") or item.Name), math.floor(d))
+									lbl.Position = Vector2.new(sp.X, sp.Y); lbl.Color = Color3.fromRGB(190, 130, 255); lbl.Visible = true
+								end
+							end
+						end
+					end
+				end
+			end
+			if state.espPlates then
+				for _, def in ipairs(CollectionService:GetTagged("RaidDefense")) do
+					if def:IsA("Model") and def.Parent and def:GetAttribute("Defense") == "ArmorPlates" and (tonumber(def:GetAttribute("Plates")) or 0) > 0 then
+						local pPos = def:GetPivot().Position
+						local d = (pPos - (localRoot :: BasePart).Position).Magnitude
+						if d <= 220 then
+							local sp, on = cam:WorldToViewportPoint(pPos + Vector3.new(0, 2, 0))
+							if on and sp.Z > 0 then
+								activeWorld[def] = true
+								local lbl = worldLabels[def] or maid:AddDrawing("Text", { Size = 11, Center = true, Outline = true, Visible = false })
+								worldLabels[def] = lbl
+								if lbl then
+									lbl.Text = string.format("[PLATES x%d] %dm", tonumber(def:GetAttribute("Plates")) or 0, math.floor(d))
+									lbl.Position = Vector2.new(sp.X, sp.Y); lbl.Color = Color3.fromRGB(80, 230, 180); lbl.Visible = true
+								end
+							end
+						end
+					end
+				end
+			end
+		end
+		for inst, lbl in pairs(worldLabels) do
+			if not activeWorld[inst] then
+				lbl.Visible = false
+				if inst.Parent == nil then
+					pcall(function() maid:RemoveDrawing(lbl) end)
+					worldLabels[inst] = nil
+				end
+			end
+		end
+
+		-- Throttled HUD & Status updates
+		local now = os.clock()
+		if now - lastStatusAt > 0.35 then
+			lastStatusAt = now
+			local side = getMySide() or "LOBBY"
+			local tool = localChar and localChar:FindFirstChildOfClass("Tool")
+			local po = getPO()
+			local cash = if po and po.States then readState(po.States.Cash) else "?"
+			local ammoStr = "-"
+			if po and type(po.GetGunAmmo) == "function" and isGunTool(tool) then
+				local okA, a, r = pcall(function() return po:GetGunAmmo() end)
+				safeIdentity()
+				if okA then ammoStr = string.format("%s/%s", tostring(a), tostring(r)) end
+			end
+			local tgtText = if lockedTarget then lockedTarget.name else "None"
+			pcall(function()
+				safeIdentity()
+				combatStatusP:SetDesc(string.format(
+					"ฝั่ง: %s | ปืน: %s (%s) | เป้า: %s\nAim: %s | Fire: %s | NoRecoil: %s | NoSpread: %s",
+					side, if tool then tool.Name else "-", ammoStr, tgtText,
+					if state.aimEnabled then "ON" else "OFF", if state.autoFire then "ON" else "OFF",
+					if state.noRecoil then "ON" else "OFF", if state.noSpread then "ON" else "OFF"
+				))
+				botStatusP:SetDesc(string.format("Auto-Bot: %s\nAuto Pickup: %s | Auto Plate: %s | Anti-AFK: %s",
+					botStatusTh, if state.autoPickup then "ON" else "OFF", if state.autoPlate then "ON" else "OFF", if state.antiAfkIdle then "ON" else "OFF"))
+				espStatusP:SetDesc(string.format("แสดงผล %d เป้า | ระยะสูงสุด %d studs | เรดาร์: %s", visCount, maxDist, if state.radarEnabled then "ON" else "OFF"))
+				local specialStr = tostring(ReplicatedStorage:GetAttribute("RoundSpecial") or "")
+				local jHp = ReplicatedStorage:GetAttribute("JuggernautHealth")
+				local jMax = ReplicatedStorage:GetAttribute("JuggernautMax")
+				local jPhase = ReplicatedStorage:GetAttribute("JuggernautPhase")
+				local bossLine = if type(jHp) == "number" and type(jMax) == "number" and jMax > 0
+					then string.format("\nBoss: %.0f / %.0f (Phase %s)", jHp, jMax, tostring(jPhase or 1))
+					else ""
+				matchStatusP:SetDesc(string.format(
+					"แมพ: %s | เฟส: %s | รอบ #%s | ดาว: %s%s\nTier: %s | เหลือ: %s%s\nเงินสด: $%s | โค้ดไลค์: %s | เป้าหลัก: %s",
+					tostring(ReplicatedStorage:GetAttribute("RaidMap") or "?"),
+					tostring(ReplicatedStorage:GetAttribute("RaidPhase") or "?"),
+					tostring(ReplicatedStorage:GetAttribute("RaidRound") or "?"),
+					tostring(ReplicatedStorage:GetAttribute("RaidStars") or "?"),
+					if specialStr ~= "" then (" [" .. specialStr .. "]") else "",
+					tostring(ReplicatedStorage:GetAttribute("RaidTier") or "-"),
+					tostring(ReplicatedStorage:GetAttribute("RaidRemaining") or "-"),
+					bossLine,
+					tostring(cash),
+					tostring(ReplicatedStorage:GetAttribute("LikeCode") or "-"),
+					tostring(state.priorityPlayerName or "(None)")
+				))
+				overlay.SetSubtitle(string.format("FBI Raid  •  %s | %s", side, if state.autoBot then botStatusText else ("Target: " .. tgtText)))
+			end)
+		end
+	end)
+
+	-- Debug handle for verification
+	local genv = getgenv()
+	genv.__FBIRaidDebug = {
+		state = state,
+		applyGunMods = applyGunMods,
+		panic = panic,
+		getStatus = function()
+			return {
+				inLobby = isInLobby(),
+				side = getMySide(),
+				lock = lockedTarget and lockedTarget.name or nil,
+				botStatus = botStatusText,
+				targets = #collectTargets(),
+			}
+		end,
+	}
+	maid:Add(function()
+		genv.__FBIRaidDebug = nil
+	end)
+
+	local _engine = ctx.UniversalFeatures.AttachEngine(maid, state)
+	ctx.UniversalFeatures.BuildSharedFooterTabs(
+		ctx, Window, entry.id, activeProfile,
+		function(name) activeProfile = name end,
+		function() return state end,
+		function(profile) ctx.LaunchGame(entry.id, profile) end,
+		{ overlay = overlay, defaults = defaults }
+	)
+
+	pcall(function() Window:SelectTab(1) end)
+	Config.ArmTeleportQueue(entry.id)
+	WindUI:Notify({
+		Title = "Newsoyes Hub  •  FBI Raid Defense",
+		Content = "พร้อมใช้งาน! PANIC: " .. tostring(state.panicKey) .. " | Bot: " .. tostring(state.botToggleKey),
+		Icon = "shield",
+		Duration = 4,
+	})
+end
+
+return FBIRaid
 
 end
 
@@ -14066,13 +18973,2453 @@ return OperationZDay
 
 end
 
+-- >>> MODULE: games/spin_and_hide
+__NEWSOYES_MODULES['games/spin_and_hide'] = function()
+-- ============================================================
+--  Newsoyes Hub | Spin and Hide — Flagship OP Edition
+--  Team: Newsoyes
+--  Universe: 10775439496 | Place: 122378709558996
+-- ============================================================
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
+local Workspace = game:GetService("Workspace")
+local LocalPlayer = Players.LocalPlayer
+
+local SpinAndHide = {}
+
+local function getDefaultState(universalDefaults: { [string]: any }): { [string]: any }
+	local s: { [string]: any } = {
+		-- Combat / Aimbot
+		aimLock = true,
+		aimSticky = true,
+		aimHoldRmb = true,
+		aimToggleKey = "Q",
+		aimMode = "Instant",
+		aimSmooth = 1.0,
+		aimPart = "Head",
+		aimFov = 220,
+		aimMaxDist = 500,
+		aimVisCheck = false,
+		aimPrediction = true,
+		aimPredFactor = 0.12,
+		showFovCircle = true,
+		autoAssassinate = true,
+		autoMeleeRange = 14,
+		autoPickupGuns = true,
+
+		-- Survivor & Escape
+		autoDodgeShooter = false,
+		dodgeDistance = 42,
+		rageTpEscape = false,
+		autoInteract = true,
+		antiTired = true,
+
+		-- ESP & Radar
+		espEnabled = true,
+		espBoxes = true,
+		espNames = true,
+		espHealth = true,
+		espTracers = true,
+		espChams = true,
+		espFloorGuns = true,
+		radarEnabled = true,
+		radarSize = 145,
+		radarRange = 220,
+
+		-- Rewards & Auto
+		autoClaimRewards = true,
+		autoUnAfk = true,
+	}
+	for k, v in pairs(universalDefaults) do
+		s[k] = v
+	end
+	return s
+end
+
+function SpinAndHide.Init(ctx: any)
+	local WindUI = ctx.WindUI
+	local Config = ctx.Config
+	local UF = ctx.UniversalFeatures
+	local entry = ctx.GameEntry
+	local g = Config.LoadGlobal()
+
+	local maid = ctx.Maid.new(ctx.LiveState)
+	ctx.SetActiveMaid(maid)
+
+	local defaults = getDefaultState(UF.DEFAULTS)
+	local activeProfile = ctx.RequestedProfile or Config.GetActiveProfileName(entry.id)
+	local state = Config.LoadProfile(entry.id, activeProfile, defaults)
+
+	local autoSave = Config.CreateAutoSaver(entry.id, function()
+		return activeProfile
+	end, function()
+		return state
+	end)
+
+	local toggleKeyCode = (Enum.KeyCode :: any)[g.toggleKey or "RightControl"] or Enum.KeyCode.RightControl
+
+	local Window = WindUI:CreateWindow({
+		Title = "Newsoyes Hub  •  Spin and Hide",
+		Author = "Team Newsoyes",
+		Icon = "crown",
+		Folder = "NewsoyesHub",
+		Size = UDim2.fromOffset(650, 475),
+		MinSize = Vector2.new(520, 360),
+		MaxSize = Vector2.new(920, 650),
+		Transparent = true,
+		Theme = g.theme or "Newsoyes Cyber",
+		Resizable = true,
+		SideBarWidth = 172,
+		HideSearchBar = true,
+		ScrollBarEnabled = false,
+		ToggleKey = toggleKeyCode,
+		Topbar = { Height = 48, ButtonsType = "Mac" },
+		User = { Enabled = true, Anonymous = false },
+		OpenButton = {
+			Title = "Newsoyes",
+			Icon = "crown",
+			CornerRadius = UDim.new(0, 14),
+			StrokeThickness = 2,
+			Color = ColorSequence.new(Color3.fromHex("#00E5FF"), Color3.fromHex("#7C4DFF")),
+			OnlyMobile = false,
+			Enabled = true,
+			Draggable = true,
+		},
+	})
+
+	ctx.SetActiveWindow(Window)
+	Window:OnDestroy(function()
+		maid:Destroy()
+	end)
+
+	Window:Tag({ Title = "v" .. entry.version, Icon = "sparkles", Color = Color3.fromHex("#7C4DFF") })
+	Window:Tag({ Title = "OP EDITION", Icon = "activity", Color = Color3.fromHex("#22C55E") })
+
+	local overlay = ctx.HudOverlay.Attach(maid, {
+		watermarkEnabled = g.watermarkEnabled ~= false,
+		watermarkPosition = g.watermarkPosition or "TopRight",
+		crosshairEnabled = g.crosshairEnabled == true,
+		accentColor = ctx.Themes.GetAccent(g.theme),
+		version = entry.version,
+	})
+	overlay.SetSubtitle("Spin and Hide  •  Team Newsoyes")
+
+	local engine = UF.AttachEngine(maid, state)
+	if state.fullbright then engine.ApplyFullbright(true) end
+	if state.fpsBoost then engine.ApplyFpsBoost(true) end
+
+	-- ============================================================
+	--  Game References & Role Detection
+	-- ============================================================
+	local SpinShared = ReplicatedStorage:FindFirstChild("SpinShared")
+	local RemotesFolder = SpinShared and SpinShared:FindFirstChild("Remotes")
+	local RoundState = SpinShared and SpinShared:FindFirstChild("RoundState")
+
+	local function getRemote(name: string): Instance?
+		if not RemotesFolder then
+			SpinShared = ReplicatedStorage:FindFirstChild("SpinShared")
+			RemotesFolder = SpinShared and SpinShared:FindFirstChild("Remotes")
+		end
+		return RemotesFolder and RemotesFolder:FindFirstChild(name) or nil
+	end
+
+	local function fireRemote(name: string, ...: any)
+		local r = getRemote(name)
+		if r and (r:IsA("RemoteEvent") or r:IsA("UnreliableRemoteEvent")) then
+			pcall((r :: any).FireServer, r, ...)
+		end
+	end
+
+	local function invokeRemote(name: string, ...: any): (boolean, any)
+		local r = getRemote(name)
+		if r and r:IsA("RemoteFunction") then
+			return pcall((r :: any).InvokeServer, r, ...)
+		end
+		return false, nil
+	end
+
+	local function isPlayerShooter(plr: Player): boolean
+		if not RoundState then
+			SpinShared = ReplicatedStorage:FindFirstChild("SpinShared")
+			RoundState = SpinShared and SpinShared:FindFirstChild("RoundState")
+		end
+		if not RoundState then return false end
+		local s1 = RoundState:GetAttribute("ShooterId")
+		local s2 = RoundState:GetAttribute("ShooterId2")
+		local sn1 = tostring(RoundState:GetAttribute("ShooterName") or "")
+		local sn2 = tostring(RoundState:GetAttribute("ShooterName2") or "")
+		if (type(s1) == "number" and s1 ~= 0 and plr.UserId == s1)
+			or (type(s2) == "number" and s2 ~= 0 and plr.UserId == s2)
+			or (sn1 ~= "" and plr.Name == sn1)
+			or (sn2 ~= "" and plr.Name == sn2) then
+			return true
+		end
+		return false
+	end
+
+	local function amIShooter(): boolean
+		return isPlayerShooter(LocalPlayer)
+	end
+
+	local function getMyRoot(): BasePart?
+		local c = LocalPlayer.Character
+		return c and (c:FindFirstChild("HumanoidRootPart") :: BasePart?) or nil
+	end
+
+	local function getMyHum(): Humanoid?
+		local c = LocalPlayer.Character
+		return c and c:FindFirstChildOfClass("Humanoid") or nil
+	end
+
+	local function isValidCombatTarget(plr: Player): boolean
+		if plr == LocalPlayer then return false end
+		local ch = plr.Character
+		if not ch then return false end
+		local hum = ch:FindFirstChildOfClass("Humanoid")
+		if not hum or hum.Health <= 0 then return false end
+		local hrp = ch:FindFirstChild("HumanoidRootPart")
+		if not hrp or not hrp:IsA("BasePart") then return false end
+		-- If I am Shooter -> target Survivors; if I am Survivor -> target Shooter(s)
+		local iAmShooter = amIShooter()
+		local theyAreShooter = isPlayerShooter(plr)
+		if iAmShooter then
+			return not theyAreShooter
+		else
+			return theyAreShooter
+		end
+	end
+
+	local function getTargetPart(ch: Model): BasePart?
+		local p = ch:FindFirstChild(state.aimPart or "Head")
+		if p and p:IsA("BasePart") then return p end
+		return (ch:FindFirstChild("Head") or ch:FindFirstChild("UpperTorso") or ch:FindFirstChild("HumanoidRootPart")) :: BasePart?
+	end
+
+	local function isVisible(origin: Vector3, part: BasePart, ch: Model): boolean
+		local params = RaycastParams.new()
+		params.FilterType = Enum.RaycastFilterType.Exclude
+		local excl = {}
+		if LocalPlayer.Character then table.insert(excl, LocalPlayer.Character) end
+		params.FilterDescendantsInstances = excl
+		local res = Workspace:Raycast(origin, part.Position - origin, params)
+		if not res then return true end
+		return res.Instance:IsDescendantOf(ch)
+	end
+
+	local function findBestAimTarget(cam: Camera): (Player?, BasePart?)
+		local vp = cam.ViewportSize
+		local center = Vector2.new(vp.X * 0.5, vp.Y * 0.5)
+		local bestPlr: Player? = nil
+		local bestPart: BasePart? = nil
+		local bestScore = math.huge
+
+		for _, plr in ipairs(Players:GetPlayers()) do
+			if isValidCombatTarget(plr) and plr.Character then
+				local part = getTargetPart(plr.Character)
+				if part then
+					local dist = (part.Position - cam.CFrame.Position).Magnitude
+					if dist <= state.aimMaxDist then
+						local sp, onScreen = cam:WorldToViewportPoint(part.Position)
+						if onScreen and sp.Z > 0 then
+							local fovDist = (Vector2.new(sp.X, sp.Y) - center).Magnitude
+							if fovDist <= state.aimFov then
+								if not state.aimVisCheck or isVisible(cam.CFrame.Position, part, plr.Character) then
+									local score = fovDist + dist * 0.1
+									if score < bestScore then
+										bestScore = score
+										bestPlr = plr
+										bestPart = part
+									end
+								end
+							end
+						end
+					end
+				end
+			end
+		end
+		return bestPlr, bestPart
+	end
+
+	-- ============================================================
+	--  Hard Sticky Aim Lock Loop
+	-- ============================================================
+	local fovCircle = maid:AddDrawing("Circle", {
+		Visible = false,
+		Radius = state.aimFov,
+		Thickness = 1.5,
+		Color = Color3.fromRGB(0, 229, 255),
+		Transparency = 0.72,
+		Filled = false,
+		NumSides = 64,
+	})
+
+	local stickyPlayer: Player? = nil
+	local aimToggleActive = false
+
+	maid:Connect(UserInputService.InputBegan, function(input: InputObject, gp: boolean)
+		if gp then return end
+		local keyEnum = (Enum.KeyCode :: any)[state.aimToggleKey or "Q"]
+		if keyEnum and input.KeyCode == keyEnum then
+			aimToggleActive = not aimToggleActive
+			if not aimToggleActive then
+				stickyPlayer = nil
+			end
+		end
+	end)
+
+	maid:BindRenderStep("SpinHide_AimLock", Enum.RenderPriority.Camera.Value + 1, function()
+		local cam = Workspace.CurrentCamera
+		if not cam then return end
+		local vp = cam.ViewportSize
+		if fovCircle then
+			fovCircle.Visible = state.aimLock and state.showFovCircle
+			fovCircle.Position = Vector2.new(vp.X * 0.5, vp.Y * 0.5)
+			fovCircle.Radius = state.aimFov
+		end
+
+		if not state.aimLock then
+			stickyPlayer = nil
+			return
+		end
+
+		local rmbDown = UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton2)
+		local engaged = aimToggleActive or (not state.aimHoldRmb) or rmbDown
+		if not engaged then
+			stickyPlayer = nil
+			return
+		end
+
+		local part: BasePart? = nil
+		if state.aimSticky and stickyPlayer and stickyPlayer.Parent and isValidCombatTarget(stickyPlayer) and stickyPlayer.Character then
+			local spPart = getTargetPart(stickyPlayer.Character)
+			if spPart and (spPart.Position - cam.CFrame.Position).Magnitude <= state.aimMaxDist then
+				part = spPart
+			else
+				stickyPlayer = nil
+			end
+		end
+
+		if not part then
+			local foundPlr, foundPart = findBestAimTarget(cam)
+			stickyPlayer = foundPlr
+			part = foundPart
+		end
+
+		if part then
+			local aimPos = part.Position
+			if state.aimPrediction then
+				aimPos = aimPos + (part.AssemblyLinearVelocity * (state.aimPredFactor or 0.12))
+			end
+			local targetCf = CFrame.lookAt(cam.CFrame.Position, aimPos)
+			if state.aimMode == "Instant" or state.aimSmooth >= 0.99 then
+				cam.CFrame = targetCf
+			else
+				cam.CFrame = cam.CFrame:Lerp(targetCf, math.clamp(state.aimSmooth, 0.05, 1))
+			end
+		end
+	end)
+
+	-- ============================================================
+	--  Combat, Escape, Auto-Pickup & Rewards Loop
+	-- ============================================================
+	local function triggerPrompt(pp: ProximityPrompt)
+		if type(fireproximityprompt) == "function" then
+			pcall(fireproximityprompt, pp)
+		else
+			pcall(function()
+				pp:InputHoldBegin()
+				task.wait(math.min(pp.HoldDuration or 0, 0.15))
+				pp:InputHoldEnd()
+			end)
+		end
+	end
+
+	local lastRewardTick = 0
+	local lastAssassinateAt = 0
+
+	maid:Spawn(function()
+		while maid:IsAlive() do
+			local root = getMyRoot()
+			local hum = getMyHum()
+			local now = os.clock()
+
+			if root and hum and hum.Health > 0 then
+				-- Anti-Tired / Push Cooldown clear
+				if state.antiTired then
+					local ch = LocalPlayer.Character
+					if ch and ch:GetAttribute("PushTiredUntil") then
+						pcall(function() ch:SetAttribute("PushTiredUntil", 0) end)
+					end
+				end
+
+				-- Auto-Assassinate / Melee when close to target
+				if state.autoAssassinate and (now - lastAssassinateAt > 0.35) then
+					for _, plr in ipairs(Players:GetPlayers()) do
+						if isValidCombatTarget(plr) and plr.Character then
+							local eRoot = plr.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
+							if eRoot and (eRoot.Position - root.Position).Magnitude <= state.autoMeleeRange then
+								lastAssassinateAt = now
+								fireRemote("Assassinate", plr)
+								fireRemote("Melee", plr.Character)
+								break
+							end
+						end
+					end
+				end
+
+				-- Auto-Dodge Shooter (when Survivor)
+				if state.autoDodgeShooter and not amIShooter() then
+					for _, plr in ipairs(Players:GetPlayers()) do
+						if plr ~= LocalPlayer and isPlayerShooter(plr) and plr.Character then
+							local sRoot = plr.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
+							if sRoot then
+								local diff = root.Position - sRoot.Position
+								if diff.Magnitude < state.dodgeDistance and diff.Magnitude > 0.1 then
+									if state.rageTpEscape then
+										root.CFrame = CFrame.new(root.Position + diff.Unit * 55 + Vector3.new(0, 6, 0))
+									else
+										hum:MoveTo(root.Position + diff.Unit * 32)
+									end
+									break
+								end
+							end
+						end
+					end
+				end
+
+				-- Auto-Pickup Floor Guns
+				if state.autoPickupGuns then
+					local floorGuns = Workspace:FindFirstChild("FloorGuns")
+					if floorGuns then
+						for _, gModel in ipairs(floorGuns:GetChildren()) do
+							local pos = gModel:IsA("Model") and gModel:GetPivot().Position or (gModel:IsA("BasePart") and gModel.Position or nil)
+							if pos and (pos - root.Position).Magnitude <= 16 then
+								local pp = gModel:FindFirstChildWhichIsA("ProximityPrompt", true)
+								if pp and pp.Enabled then
+									triggerPrompt(pp)
+									break
+								end
+							end
+						end
+					end
+				end
+
+				-- Auto-Interact nearby Doors / LightsOut
+				if state.autoInteract then
+					local mapFolder = Workspace:FindFirstChild("Map")
+					if mapFolder then
+						for _, d in ipairs(mapFolder:GetDescendants()) do
+							if d:IsA("ProximityPrompt") and d.Enabled then
+								local p = d.Parent
+								local pos = p and (p:IsA("BasePart") and p.Position or (p:IsA("Attachment") and p.WorldPosition or nil))
+								if pos and (pos - root.Position).Magnitude <= (d.MaxActivationDistance + 1) then
+									triggerPrompt(d)
+									break
+								end
+							end
+						end
+					end
+				end
+			end
+
+			-- Periodic Rewards & Anti-AFK
+			if now - lastRewardTick > 10 then
+				lastRewardTick = now
+				if state.autoUnAfk then
+					fireRemote("SetAfk", false)
+				end
+				if state.autoClaimRewards then
+					invokeRemote("LevelRewardAction", "claimAll")
+					invokeRemote("RetentionAction", "claim")
+				end
+			end
+
+			task.wait(0.2)
+		end
+	end)
+
+	-- ============================================================
+	--  Hyper-Accurate 8-Corner Role ESP & 2D Radar
+	-- ============================================================
+	type EspObj = {
+		box: any,
+		name: any,
+		hpBg: any,
+		hpBar: any,
+		tracer: any,
+		highlight: Highlight?,
+	}
+	local esps: { [Player]: EspObj } = {}
+	local gunLabels: { any } = {}
+	for i = 1, 20 do
+		gunLabels[i] = maid:AddDrawing("Text", {
+			Visible = false,
+			Size = 14,
+			Center = true,
+			Outline = true,
+			Color = Color3.fromRGB(250, 204, 21),
+			Text = "",
+		})
+	end
+
+	local radarBg = maid:AddDrawing("Square", { Visible = false, Filled = true, Color = Color3.fromRGB(14, 18, 28), Transparency = 0.78, Thickness = 1 })
+	local radarBorder = maid:AddDrawing("Square", { Visible = false, Filled = false, Color = Color3.fromRGB(0, 229, 255), Transparency = 0.85, Thickness = 1.5 })
+	local radarCenterDot = maid:AddDrawing("Circle", { Visible = false, Filled = true, Radius = 3, Color = Color3.fromRGB(0, 229, 255) })
+	local radarDots: { any } = {}
+	for i = 1, 32 do
+		radarDots[i] = maid:AddDrawing("Circle", { Visible = false, Filled = true, Radius = 3.5, Color = Color3.fromRGB(34, 197, 94) })
+	end
+
+	local function removeEsp(plr: Player)
+		local obj = esps[plr]
+		if not obj then return end
+		pcall(function() obj.box.Visible = false obj.box:Remove() end)
+		pcall(function() obj.name.Visible = false obj.name:Remove() end)
+		pcall(function() obj.hpBg.Visible = false obj.hpBg:Remove() end)
+		pcall(function() obj.hpBar.Visible = false obj.hpBar:Remove() end)
+		pcall(function() obj.tracer.Visible = false obj.tracer:Remove() end)
+		if obj.highlight then pcall(function() obj.highlight:Destroy() end) end
+		esps[plr] = nil
+	end
+
+	maid:Add(function()
+		for p in pairs(esps) do removeEsp(p) end
+	end)
+
+	local function getOrCreateEsp(plr: Player): EspObj
+		local obj = esps[plr]
+		if obj then return obj end
+		obj = {
+			box = maid:AddDrawing("Square", { Visible = false, Filled = false, Thickness = 1.6, Color = Color3.fromRGB(74, 222, 128) }),
+			name = maid:AddDrawing("Text", { Visible = false, Size = 13, Center = true, Outline = true, Color = Color3.new(1, 1, 1) }),
+			hpBg = maid:AddDrawing("Square", { Visible = false, Filled = true, Color = Color3.fromRGB(15, 15, 20), Transparency = 0.7 }),
+			hpBar = maid:AddDrawing("Square", { Visible = false, Filled = true, Color = Color3.fromRGB(34, 197, 94) }),
+			tracer = maid:AddDrawing("Line", { Visible = false, Thickness = 1.3, Color = Color3.fromRGB(244, 63, 94), Transparency = 0.75 }),
+			highlight = nil,
+		}
+		esps[plr] = obj
+		return obj
+	end
+
+	local function computeAccurateBox(cam: Camera, model: Model): (boolean, number, number, number, number, number)
+		local cf, size = model:GetBoundingBox()
+		local hx = math.min(size.X * 0.5, 2.5)
+		local hy = math.min(size.Y * 0.5, 3.5)
+		local hz = math.min(size.Z * 0.5, 2.5)
+		local minX, minY = math.huge, math.huge
+		local maxX, maxY = -math.huge, -math.huge
+		local anyOn = false
+		for sx = -1, 1, 2 do
+			for sy = -1, 1, 2 do
+				for sz = -1, 1, 2 do
+					local sp, on = cam:WorldToViewportPoint(cf * Vector3.new(sx * hx, sy * hy, sz * hz))
+					if sp.Z > 0 then
+						if on then anyOn = true end
+						if sp.X < minX then minX = sp.X end
+						if sp.Y < minY then minY = sp.Y end
+						if sp.X > maxX then maxX = sp.X end
+						if sp.Y > maxY then maxY = sp.Y end
+					end
+				end
+			end
+		end
+		if not anyOn or minX >= maxX or minY >= maxY then return false, 0, 0, 0, 0, 0 end
+		return true, minX, minY, math.max(maxX - minX, 8), math.max(maxY - minY, 12), (minX + maxX) * 0.5
+	end
+
+	maid:BindRenderStep("SpinHide_ESP", Enum.RenderPriority.Camera.Value + 2, function()
+		local cam = Workspace.CurrentCamera
+		local myRoot = getMyRoot()
+		if not cam or not myRoot then return end
+		local vp = cam.ViewportSize
+
+		local activePlrs: { [Player]: boolean } = {}
+		if state.espEnabled then
+			for _, plr in ipairs(Players:GetPlayers()) do
+				if plr ~= LocalPlayer and plr.Character then
+					local ch = plr.Character
+					local hrp = ch:FindFirstChild("HumanoidRootPart") :: BasePart?
+					local hum = ch:FindFirstChildOfClass("Humanoid")
+					if hrp and hum and hum.Health > 0 then
+						activePlrs[plr] = true
+						local obj = getOrCreateEsp(plr)
+						local isShooter = isPlayerShooter(plr)
+						local isLocked = (stickyPlayer == plr)
+						local color = if isLocked then Color3.fromRGB(0, 229, 255)
+							elseif isShooter then Color3.fromRGB(244, 63, 94)
+							else Color3.fromRGB(74, 222, 128)
+
+						local dist = (hrp.Position - myRoot.Position).Magnitude
+						local okBox, x, y, w, h, centerX = computeAccurateBox(cam, ch)
+						if okBox then
+							local hpRatio = math.clamp(hum.Health / math.max(hum.MaxHealth, 1), 0, 1)
+							obj.box.Visible = state.espBoxes
+							obj.box.Color = color
+							obj.box.Thickness = (isShooter or isLocked) and 2.4 or 1.4
+							obj.box.Position = Vector2.new(x, y)
+							obj.box.Size = Vector2.new(w, h)
+
+							if state.espNames then
+								local roleTag = isShooter and "[SHOOTER] " or ""
+								local lockTag = isLocked and "[LOCKED] " or ""
+								obj.name.Visible = true
+								obj.name.Color = color
+								obj.name.Position = Vector2.new(centerX, y - 16)
+								obj.name.Text = string.format("%s%s%s [%dm]", lockTag, roleTag, plr.Name, math.floor(dist))
+							else
+								obj.name.Visible = false
+							end
+
+							if state.espHealth then
+								obj.hpBg.Visible = true
+								obj.hpBg.Position = Vector2.new(x - 6, y)
+								obj.hpBg.Size = Vector2.new(4, h)
+								obj.hpBar.Visible = true
+								obj.hpBar.Color = Color3.fromRGB(math.floor(255 * (1 - hpRatio)), math.floor(220 * hpRatio), 60)
+								obj.hpBar.Position = Vector2.new(x - 5, y + h * (1 - hpRatio))
+								obj.hpBar.Size = Vector2.new(2, math.max(h * hpRatio, 1))
+							else
+								obj.hpBg.Visible = false
+								obj.hpBar.Visible = false
+							end
+
+							if state.espTracers and (isShooter or amIShooter() or isLocked) then
+								obj.tracer.Visible = true
+								obj.tracer.Color = color
+								obj.tracer.From = Vector2.new(vp.X * 0.5, vp.Y)
+								obj.tracer.To = Vector2.new(centerX, y + h)
+							else
+								obj.tracer.Visible = false
+							end
+						else
+							obj.box.Visible = false
+							obj.name.Visible = false
+							obj.hpBg.Visible = false
+							obj.hpBar.Visible = false
+							obj.tracer.Visible = false
+						end
+
+						if state.espChams then
+							if not obj.highlight or obj.highlight.Parent ~= ch then
+								if obj.highlight then pcall(function() obj.highlight:Destroy() end) end
+								local hl = Instance.new("Highlight")
+								hl.Name = "NewsoyesSpinCham"
+								hl.FillTransparency = 0.55
+								hl.OutlineTransparency = 0.05
+								hl.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+								hl.Parent = ch
+								obj.highlight = hl
+							end
+							obj.highlight.FillColor = color
+							obj.highlight.OutlineColor = Color3.new(1, 1, 1)
+						elseif obj.highlight then
+							pcall(function() obj.highlight:Destroy() end)
+							obj.highlight = nil
+						end
+					end
+				end
+			end
+		end
+
+		for p in pairs(esps) do
+			if not activePlrs[p] then removeEsp(p) end
+		end
+
+		-- Floor Guns ESP
+		local gIdx = 0
+		if state.espFloorGuns then
+			local floorGuns = Workspace:FindFirstChild("FloorGuns")
+			if floorGuns then
+				for _, gModel in ipairs(floorGuns:GetChildren()) do
+					if gIdx >= 20 then break end
+					local pos = gModel:IsA("Model") and gModel:GetPivot().Position or (gModel:IsA("BasePart") and gModel.Position or nil)
+					if pos then
+						local sp, on = cam:WorldToViewportPoint(pos + Vector3.new(0, 1.5, 0))
+						if on and sp.Z > 0 then
+							gIdx += 1
+							local lbl = gunLabels[gIdx]
+							lbl.Visible = true
+							lbl.Position = Vector2.new(sp.X, sp.Y)
+							lbl.Text = string.format("[GUN] %s (%dm)", gModel.Name, math.floor((pos - myRoot.Position).Magnitude))
+						end
+					end
+				end
+			end
+		end
+		for i = gIdx + 1, 20 do gunLabels[i].Visible = false end
+
+		-- 2D Mini-Radar
+		if state.radarEnabled then
+			local sz = state.radarSize
+			local ox, oy = 20, vp.Y - sz - 24
+			local cx, cy = ox + sz * 0.5, oy + sz * 0.5
+			radarBg.Visible = true radarBg.Position = Vector2.new(ox, oy) radarBg.Size = Vector2.new(sz, sz)
+			radarBorder.Visible = true radarBorder.Position = Vector2.new(ox, oy) radarBorder.Size = Vector2.new(sz, sz)
+			radarCenterDot.Visible = true radarCenterDot.Position = Vector2.new(cx, cy)
+
+			local look = cam.CFrame.LookVector
+			local yaw = math.atan2(-look.X, -look.Z)
+			local cosY, sinY = math.cos(yaw), math.sin(yaw)
+			local scale = (sz * 0.46) / math.max(state.radarRange, 20)
+			local dIdx = 0
+			for _, plr in ipairs(Players:GetPlayers()) do
+				if dIdx >= 32 then break end
+				if plr ~= LocalPlayer and plr.Character then
+					local hrp = plr.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
+					local hum = plr.Character:FindFirstChildOfClass("Humanoid")
+					if hrp and hum and hum.Health > 0 then
+						local rel = hrp.Position - myRoot.Position
+						local rx = math.clamp((rel.X * cosY - rel.Z * sinY) * scale, -sz * 0.47, sz * 0.47)
+						local rz = math.clamp((rel.X * sinY + rel.Z * cosY) * scale, -sz * 0.47, sz * 0.47)
+						dIdx += 1
+						local dot = radarDots[dIdx]
+						local isSh = isPlayerShooter(plr)
+						dot.Visible = true
+						dot.Color = isSh and Color3.fromRGB(244, 63, 94) or Color3.fromRGB(74, 222, 128)
+						dot.Radius = isSh and 4.5 or 3
+						dot.Position = Vector2.new(cx + rx, cy + rz)
+					end
+				end
+			end
+			for i = dIdx + 1, 32 do radarDots[i].Visible = false end
+		else
+			radarBg.Visible = false radarBorder.Visible = false radarCenterDot.Visible = false
+			for i = 1, 32 do radarDots[i].Visible = false end
+		end
+	end)
+
+	-- ============================================================
+	--  UI Tabs
+	-- ============================================================
+	local CombatTab = Window:Tab({ Title = "Combat", Icon = "crosshair" })
+	CombatTab:Section({ Title = "Hard Sticky Aim Lock (Role-Aware)" })
+	CombatTab:Toggle({ Title = "Enable Hard Aim Lock", Icon = "crosshair", Value = state.aimLock, Callback = function(v: boolean) state.aimLock = v autoSave() end })
+	CombatTab:Toggle({ Title = "Sticky Lock (Stay Glued Until Dead)", Icon = "lock", Value = state.aimSticky, Callback = function(v: boolean) state.aimSticky = v autoSave() end })
+	CombatTab:Toggle({ Title = "Hold Right-Click (or Press Q to Toggle)", Icon = "mouse-pointer", Value = state.aimHoldRmb, Callback = function(v: boolean) state.aimHoldRmb = v autoSave() end })
+	CombatTab:Dropdown({ Title = "Aim Mode", Values = { "Instant", "Smooth" }, Value = state.aimMode, Callback = function(v: string) state.aimMode = v autoSave() end })
+	CombatTab:Dropdown({ Title = "Aim Part", Values = { "Head", "UpperTorso", "HumanoidRootPart" }, Value = state.aimPart, Callback = function(v: string) state.aimPart = v autoSave() end })
+	CombatTab:Slider({ Title = "Smoothness (1.0 = Hard Lock)", Step = 0.02, Value = { Min = 0.05, Max = 1.0, Default = state.aimSmooth }, Callback = function(v: number) state.aimSmooth = v autoSave() end })
+	CombatTab:Slider({ Title = "Aim FOV Radius", Step = 5, Value = { Min = 40, Max = 500, Default = state.aimFov }, Callback = function(v: number) state.aimFov = v autoSave() end })
+	CombatTab:Toggle({ Title = "Show FOV Circle", Icon = "circle", Value = state.showFovCircle, Callback = function(v: boolean) state.showFovCircle = v autoSave() end })
+	CombatTab:Toggle({ Title = "Velocity Prediction", Icon = "target", Value = state.aimPrediction, Callback = function(v: boolean) state.aimPrediction = v autoSave() end })
+	CombatTab:Toggle({ Title = "Visibility Check", Icon = "eye", Value = state.aimVisCheck, Callback = function(v: boolean) state.aimVisCheck = v autoSave() end })
+
+	CombatTab:Section({ Title = "Melee, Assassinate & Floor Guns" })
+	CombatTab:Toggle({ Title = "Auto Assassinate / Melee Aura", Icon = "swords", Value = state.autoAssassinate, Callback = function(v: boolean) state.autoAssassinate = v autoSave() end })
+	CombatTab:Toggle({ Title = "Auto Pickup Floor Guns", Icon = "package", Value = state.autoPickupGuns, Callback = function(v: boolean) state.autoPickupGuns = v autoSave() end })
+	CombatTab:Button({
+		Title = "TP Behind Shooter (Backstab!)",
+		Icon = "crosshair",
+		Callback = function()
+			local root = getMyRoot()
+			if not root then return end
+			for _, plr in ipairs(Players:GetPlayers()) do
+				if plr ~= LocalPlayer and isPlayerShooter(plr) and plr.Character then
+					local sRoot = plr.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
+					if sRoot then
+						root.CFrame = sRoot.CFrame * CFrame.new(0, 0, 3.5)
+						return
+					end
+				end
+			end
+		end,
+	})
+
+	local SurvTab = Window:Tab({ Title = "Survivor", Icon = "shield" })
+	SurvTab:Section({ Title = "Auto Escape & Survival" })
+	SurvTab:Toggle({ Title = "Auto Dodge Shooter", Icon = "shield", Value = state.autoDodgeShooter, Callback = function(v: boolean) state.autoDodgeShooter = v autoSave() end })
+	SurvTab:Slider({ Title = "Dodge Danger Distance", Step = 2, Value = { Min = 15, Max = 100, Default = state.dodgeDistance }, Callback = function(v: number) state.dodgeDistance = v autoSave() end })
+	SurvTab:Toggle({ Title = "Rage TP Escape (Instant Blink Away)", Icon = "zap", Value = state.rageTpEscape, Callback = function(v: boolean) state.rageTpEscape = v autoSave() end })
+	SurvTab:Toggle({ Title = "Auto Interact (Doors / LightsOut)", Icon = "zap", Value = state.autoInteract, Callback = function(v: boolean) state.autoInteract = v autoSave() end })
+	SurvTab:Toggle({ Title = "Anti-Tired / No Push Cooldown", Icon = "activity", Value = state.antiTired, Callback = function(v: boolean) state.antiTired = v autoSave() end })
+	SurvTab:Button({
+		Title = "TP to Nearest Floor Gun",
+		Icon = "compass",
+		Callback = function()
+			local root = getMyRoot()
+			local fg = Workspace:FindFirstChild("FloorGuns")
+			if not root or not fg then return end
+			for _, gModel in ipairs(fg:GetChildren()) do
+				local pos = gModel:IsA("Model") and gModel:GetPivot().Position or (gModel:IsA("BasePart") and gModel.Position or nil)
+				if pos then
+					root.CFrame = CFrame.new(pos + Vector3.new(0, 3, 0))
+					return
+				end
+			end
+		end,
+	})
+	SurvTab:Button({
+		Title = "TP to Safe High Spot (+60Y)",
+		Icon = "arrow-up",
+		Callback = function()
+			local root = getMyRoot()
+			if root then root.CFrame = root.CFrame + Vector3.new(0, 60, 0) end
+		end,
+	})
+
+	local EspTab = Window:Tab({ Title = "ESP & Radar", Icon = "eye" })
+	EspTab:Toggle({ Title = "Enable Role ESP (Shooter=Red, Survivor=Green)", Icon = "eye", Value = state.espEnabled, Callback = function(v: boolean) state.espEnabled = v autoSave() end })
+	EspTab:Toggle({ Title = "8-Corner Accurate Boxes", Icon = "square", Value = state.espBoxes, Callback = function(v: boolean) state.espBoxes = v autoSave() end })
+	EspTab:Toggle({ Title = "Names & Role Tags", Icon = "tag", Value = state.espNames, Callback = function(v: boolean) state.espNames = v autoSave() end })
+	EspTab:Toggle({ Title = "Health Bars", Icon = "heart", Value = state.espHealth, Callback = function(v: boolean) state.espHealth = v autoSave() end })
+	EspTab:Toggle({ Title = "Tracers to Shooter / Targets", Icon = "activity", Value = state.espTracers, Callback = function(v: boolean) state.espTracers = v autoSave() end })
+	EspTab:Toggle({ Title = "Role Highlight Chams", Icon = "sparkles", Value = state.espChams, Callback = function(v: boolean) state.espChams = v autoSave() end })
+	EspTab:Toggle({ Title = "Floor Guns ESP (Gold)", Icon = "package", Value = state.espFloorGuns, Callback = function(v: boolean) state.espFloorGuns = v autoSave() end })
+	EspTab:Toggle({ Title = "2D Mini-Radar", Icon = "radar", Value = state.radarEnabled, Callback = function(v: boolean) state.radarEnabled = v autoSave() end })
+
+	local RoundTab = Window:Tab({ Title = "Round & Rewards", Icon = "trophy" })
+	local statusPara = RoundTab:Paragraph({ Title = "Live Round Status", Desc = "Loading..." })
+	RoundTab:Toggle({ Title = "Auto Claim Level & Playtime Rewards", Icon = "sparkles", Value = state.autoClaimRewards, Callback = function(v: boolean) state.autoClaimRewards = v autoSave() end })
+	RoundTab:Toggle({ Title = "Auto Un-AFK (Always Join Rounds)", Icon = "play", Value = state.autoUnAfk, Callback = function(v: boolean) state.autoUnAfk = v autoSave() end })
+	RoundTab:Button({ Title = "Claim Lobby Obby Reward", Icon = "trophy", Callback = function() fireRemote("ObbyBeat") end })
+	RoundTab:Button({ Title = "Return to Lobby", Icon = "log-out", Callback = function() fireRemote("GoLobby") end })
+
+	maid:Spawn(function()
+		while maid:IsAlive() do
+			pcall(function()
+				local mapName = RoundState and tostring(RoundState:GetAttribute("MapName") or "Lobby") or "Lobby"
+				local phase = RoundState and tostring(RoundState:GetAttribute("Phase") or "Idle") or "Idle"
+				local mode = RoundState and tostring(RoundState:GetAttribute("Mode") or "-") or "-"
+				local shooter = RoundState and tostring(RoundState:GetAttribute("ShooterName") or "-") or "-"
+				local alive = RoundState and tostring(RoundState:GetAttribute("Alive") or 0) or "0"
+				local cash = tostring(LocalPlayer:GetAttribute("Cash") or 0)
+				local lvl = tostring(LocalPlayer:GetAttribute("Level") or 1)
+				local myRole = amIShooter() and "SHOOTER" or "SURVIVOR"
+
+				statusPara:SetDesc(string.format(
+					"Map: %s (%s) | Phase: %s\nShooter: %s | Alive: %s\nYour Role: %s | Cash: $%s | Lv.%s",
+					mapName, mode, phase, shooter, alive, myRole, cash, lvl
+				))
+				overlay.SetSubtitle(string.format("Spin & Hide • %s • %s • Shooter: %s", mapName, myRole, shooter))
+			end)
+			task.wait(1.2)
+		end
+	end)
+
+	UF.BuildPlayerAndUtilityTabs(ctx, Window, state, engine, autoSave, true)
+	UF.BuildSharedFooterTabs(
+		ctx, Window, entry.id, activeProfile,
+		function(n) activeProfile = n end,
+		function() return state end,
+		function(p) ctx.LaunchGame(entry.id, p) end,
+		{ overlay = overlay, defaults = defaults }
+	)
+
+	pcall(function() Window:SelectTab(1) end)
+	Config.ArmTeleportQueue(entry.id)
+
+	WindUI:Notify({
+		Title = "Newsoyes Hub  •  Spin and Hide",
+		Content = "โหลดโมดูล Spin and Hide OP Edition สำเร็จโดย Team Newsoyes!",
+		Icon = "crown",
+		Duration = 3,
+	})
+end
+
+return SpinAndHide
+
+end
+
+-- >>> MODULE: games/survival_games
+__NEWSOYES_MODULES['games/survival_games'] = function()
+-- ============================================================
+--  Newsoyes Hub | Survival Games — Flagship v4.0 (Legit & Smart Bot)
+--  Team: Newsoyes
+--  Universe: 10777148863 | Arena: 113891000465384 | Lobby: 124321724131587
+-- ============================================================
+
+local PathfindingService = game:GetService("PathfindingService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
+local Workspace = game:GetService("Workspace")
+local LocalPlayer = Players.LocalPlayer
+
+local SurvivalGames = {}
+
+local function restoreIdentity()
+	pcall(function()
+		if type(setthreadidentity) == "function" then
+			setthreadidentity(8)
+		end
+	end)
+end
+
+local function safeRequire(inst: Instance?): any
+	if not inst then return nil end
+	local ok, mod = pcall(require, inst)
+	restoreIdentity()
+	return ok and mod or nil
+end
+
+local TIER_RANK: { [string]: number } = {
+	COMMON = 1,
+	UNCOMMON = 2,
+	RARE = 3,
+	EPIC = 4,
+	LEGENDARY = 5,
+	MYTHIC = 6,
+}
+
+local TIER_COLOR: { [string]: Color3 } = {
+	COMMON = Color3.fromRGB(200, 210, 220),
+	UNCOMMON = Color3.fromRGB(74, 222, 128),
+	RARE = Color3.fromRGB(56, 189, 248),
+	EPIC = Color3.fromRGB(192, 132, 252),
+	LEGENDARY = Color3.fromRGB(250, 204, 21),
+	MYTHIC = Color3.fromRGB(244, 63, 94),
+}
+
+local CHEST_KIND_COLOR: { [string]: Color3 } = {
+	supply = Color3.fromRGB(244, 63, 94),
+	vault = Color3.fromRGB(250, 204, 21),
+	cache = Color3.fromRGB(192, 132, 252),
+	cornucopia = Color3.fromRGB(251, 146, 60),
+	landmark = Color3.fromRGB(56, 189, 248),
+	standard = Color3.fromRGB(74, 222, 128),
+}
+
+local function getDefaultState(universalDefaults: { [string]: any }): { [string]: any }
+	local s: { [string]: any } = {
+		-- Hard Sticky Aim Lock & Combat
+		aimLock = true,
+		aimStickyLock = true,
+		aimHoldRmb = true,
+		aimToggleKey = "Q",
+		aimPart = "Head",
+		aimMode = "Instant",
+		aimSmooth = 1.0,
+		aimFov = 220,
+		aimMaxDist = 360,
+		aimPrediction = true,
+		aimProjSpeed = 165,
+		aimVisCheck = false,
+		aimTeamCheck = true,
+		showFovCircle = true,
+		killAura = false,
+		killAuraRange = 14,
+		autoEquipMelee = true,
+		combatStrafe = false,
+		autoBowRelease = false,
+		autoExecute = true,
+		autoBearTrap = false,
+		autoSprint = true,
+		autoSlide = true,
+		autoEat = true,
+		autoEatHp = 65,
+		retreatWhenEating = true,
+
+		-- Spear-Only Auto-Loot & Human-like Smart Bot
+		spearOnlyMode = true,
+		autoDropNonSpears = true,
+		autoLootChests = true,
+		autoLootRange = 18,
+		autoPickup = true,
+		autoPickupRange = 18,
+		autoPickupMinTier = "COMMON",
+		autoForageScavenge = true,
+		autoBot = false,
+		autoBotAvoidTraps = true,
+		autoBotPathfinding = true,
+
+		-- ESP & Visuals
+		espPlayers = true,
+		espBoxes = true,
+		espNames = true,
+		espHealth = true,
+		espWeapon = true,
+		espTracers = false,
+		espChams = false,
+		espTeamCheck = true,
+		espMaxDist = 600,
+		espChests = true,
+		espChestsOnlyClosed = true,
+		espChestsMaxDist = 350,
+		espPickups = false,
+		espPickupsMinTier = "RARE",
+		espPickupsMaxDist = 250,
+		espTraps = true,
+		radarEnabled = true,
+		radarSize = 145,
+		radarRange = 220,
+
+		-- Lobby & AFK Progression
+		autoQueue = true,
+		autoOpenCards = true,
+		autoUpgradeRole = true,
+	}
+	for k, v in pairs(universalDefaults) do
+		s[k] = v
+	end
+	return s
+end
+
+function SurvivalGames.Init(ctx: any)
+	local WindUI = ctx.WindUI
+	local Config = ctx.Config
+	local UF = ctx.UniversalFeatures
+	local entry = ctx.GameEntry
+	local g = Config.LoadGlobal()
+
+	local maid = ctx.Maid.new(ctx.LiveState)
+	ctx.SetActiveMaid(maid)
+
+	local defaults = getDefaultState(UF.DEFAULTS)
+	local activeProfile = ctx.RequestedProfile or Config.GetActiveProfileName(entry.id)
+	local state = Config.LoadProfile(entry.id, activeProfile, defaults)
+
+	local autoSave = Config.CreateAutoSaver(entry.id, function()
+		return activeProfile
+	end, function()
+		return state
+	end)
+
+	local toggleKeyCode = (Enum.KeyCode :: any)[g.toggleKey or "RightControl"] or Enum.KeyCode.RightControl
+
+	local Window = WindUI:CreateWindow({
+		Title = "Newsoyes Hub  •  Survival Games v4.0",
+		Author = "Team Newsoyes",
+		Icon = "crown",
+		Folder = "NewsoyesHub",
+		Size = UDim2.fromOffset(650, 475),
+		MinSize = Vector2.new(520, 360),
+		MaxSize = Vector2.new(920, 650),
+		Transparent = true,
+		Theme = g.theme or "Newsoyes Cyber",
+		Resizable = true,
+		SideBarWidth = 172,
+		HideSearchBar = true,
+		ScrollBarEnabled = false,
+		ToggleKey = toggleKeyCode,
+		Topbar = { Height = 48, ButtonsType = "Mac" },
+		User = { Enabled = true, Anonymous = false },
+		OpenButton = {
+			Title = "Newsoyes",
+			Icon = "crown",
+			CornerRadius = UDim.new(0, 14),
+			StrokeThickness = 2,
+			Color = ColorSequence.new(Color3.fromHex("#00E5FF"), Color3.fromHex("#7C4DFF")),
+			OnlyMobile = false,
+			Enabled = true,
+			Draggable = true,
+		},
+	})
+
+	ctx.SetActiveWindow(Window)
+	Window:OnDestroy(function()
+		maid:Destroy()
+	end)
+
+	Window:Tag({ Title = "v4.0 LEGIT", Icon = "sparkles", Color = Color3.fromHex("#7C4DFF") })
+	Window:Tag({ Title = "ACTIVE", Icon = "activity", Color = Color3.fromHex("#22C55E") })
+
+	local overlay = ctx.HudOverlay.Attach(maid, {
+		watermarkEnabled = g.watermarkEnabled ~= false,
+		watermarkPosition = g.watermarkPosition or "TopRight",
+		crosshairEnabled = g.crosshairEnabled == true,
+		accentColor = ctx.Themes.GetAccent(g.theme),
+		version = "4.0.0",
+	})
+	overlay.SetSubtitle("Survival Games v4.0  •  Team Newsoyes")
+
+	local engine = UF.AttachEngine(maid, state)
+	if state.fullbright then engine.ApplyFullbright(true) end
+	if state.fpsBoost then engine.ApplyFpsBoost(true) end
+
+	-- ============================================================
+	--  Game References & Helpers
+	-- ============================================================
+	local RemotesFolder = ReplicatedStorage:FindFirstChild("Remotes")
+	local MatchFolder = ReplicatedStorage:FindFirstChild("Match")
+	local PlaceConfig = ReplicatedStorage:FindFirstChild("Place")
+
+	local function getRemote(name: string): Instance?
+		if not RemotesFolder then
+			RemotesFolder = ReplicatedStorage:FindFirstChild("Remotes")
+		end
+		return RemotesFolder and RemotesFolder:FindFirstChild(name) or nil
+	end
+
+	local function fireRemote(name: string, ...: any)
+		local r = getRemote(name)
+		if r and (r:IsA("RemoteEvent") or r:IsA("UnreliableRemoteEvent")) then
+			pcall((r :: any).FireServer, r, ...)
+		end
+	end
+
+	local function invokeRemote(name: string, ...: any): (boolean, any)
+		local r = getRemote(name)
+		if r and r:IsA("RemoteFunction") then
+			return pcall((r :: any).InvokeServer, r, ...)
+		end
+		return false, nil
+	end
+
+	local ItemsConfig = safeRequire(
+		ReplicatedStorage:FindFirstChild("Shared")
+			and ReplicatedStorage.Shared:FindFirstChild("Config")
+			and ReplicatedStorage.Shared.Config:FindFirstChild("Items")
+	)
+	local CardsController = safeRequire(
+		ReplicatedStorage:FindFirstChild("Client")
+			and ReplicatedStorage.Client:FindFirstChild("Controllers")
+			and ReplicatedStorage.Client.Controllers:FindFirstChild("CardsController")
+	)
+
+	local psClient = LocalPlayer:FindFirstChild("PlayerScripts")
+		and LocalPlayer.PlayerScripts:FindFirstChild("Client")
+	local InvController = safeRequire(
+		psClient and psClient:FindFirstChild("Controllers") and psClient.Controllers:FindFirstChild("InventoryController")
+	)
+	local StrikesMod = safeRequire(
+		psClient and psClient:FindFirstChild("Combat") and psClient.Combat:FindFirstChild("Strikes")
+	)
+	local HoldsMod = safeRequire(
+		psClient and psClient:FindFirstChild("Combat") and psClient.Combat:FindFirstChild("Holds")
+	)
+	local HandMod = safeRequire(
+		psClient and psClient:FindFirstChild("Combat") and psClient.Combat:FindFirstChild("Hand")
+	)
+	local GadgetsMod = safeRequire(
+		psClient and psClient:FindFirstChild("Combat") and psClient.Combat:FindFirstChild("Gadgets")
+	)
+
+	local botStatusText = "Idle"
+
+	local function getMyChar(): Model?
+		return LocalPlayer.Character
+	end
+
+	local function getMyRoot(): BasePart?
+		local c = getMyChar()
+		return c and (c:FindFirstChild("HumanoidRootPart") :: BasePart?) or nil
+	end
+
+	local function getMyHum(): Humanoid?
+		local c = getMyChar()
+		return c and c:FindFirstChildOfClass("Humanoid") or nil
+	end
+
+	local function getMyTeam(): any
+		local c = getMyChar()
+		if c then
+			local t = c:GetAttribute("Team")
+			if t ~= nil and t ~= 0 then return t end
+		end
+		return nil
+	end
+
+	local function getItemInfo(itemId: string?): (string, string, number)
+		if not itemId or itemId == "" then return "", "", 0 end
+		local lower = string.lower(itemId)
+		local cls = ""
+		local cat = ""
+		local rank = 1
+		if ItemsConfig and type(ItemsConfig.def) == "function" then
+			local ok, def = pcall(ItemsConfig.def, itemId)
+			restoreIdentity()
+			if ok and type(def) == "table" then
+				cls = tostring(def.class or "")
+				cat = tostring(def.category or "")
+				if type(ItemsConfig.tierIndex) == "function" and def.tier then
+					local okR, r = pcall(ItemsConfig.tierIndex, def.tier)
+					restoreIdentity()
+					if okR and type(r) == "number" then rank = r end
+				elseif def.tier and TIER_RANK[tostring(def.tier)] then
+					rank = TIER_RANK[tostring(def.tier)]
+				end
+			end
+		end
+		if string.find(lower, "spear") or string.find(lower, "glaive") then
+			cls = "spear"
+			cat = "weapon"
+		elseif cls == "" then
+			if string.find(lower, "sword") or string.find(lower, "blade") then cls = "sword" cat = "weapon"
+			elseif string.find(lower, "dagger") then cls = "dagger" cat = "weapon"
+			elseif string.find(lower, "bow") then cls = "bow" cat = "weapon"
+			elseif string.find(lower, "blowgun") then cls = "blowgun" cat = "weapon"
+			elseif string.find(lower, "trap") then cls = "tool" cat = "tool"
+			elseif string.find(lower, "bread") or string.find(lower, "fish") or string.find(lower, "berr") or string.find(lower, "meat") or string.find(lower, "apple") or string.find(lower, "stew") or string.find(lower, "cake") or string.find(lower, "pie") or string.find(lower, "ration") then
+				cls = "food" cat = "food"
+			elseif string.find(lower, "helm") or string.find(lower, "cap") or string.find(lower, "cuirass") or string.find(lower, "tunic") or string.find(lower, "plate") or string.find(lower, "armour") then
+				cls = "armour" cat = "armour"
+			end
+		end
+		return cls, cat, rank
+	end
+
+	local function getItemClass(itemId: string?): string
+		local cls = getItemInfo(itemId)
+		return cls
+	end
+
+	local function getBestSpearInInv(inv: any): (number?, number)
+		if not inv or type(inv.hotbar) ~= "table" then return nil, 0 end
+		local bestSlot: number? = nil
+		local bestRank = 0
+		for idx, s in ipairs(inv.hotbar) do
+			if type(s) == "table" and s.item and (s.count or 1) > 0 then
+				local cls, _, rank = getItemInfo(s.item)
+				if cls == "spear" and rank > bestRank then
+					bestRank = rank
+					bestSlot = idx
+				end
+			end
+		end
+		return bestSlot, bestRank
+	end
+
+	local function shouldTakeChestItem(itemId: string?, inv: any): boolean
+		if not itemId or itemId == "" then return false end
+		local cls, cat, rank = getItemInfo(itemId)
+		if not state.spearOnlyMode then
+			return true
+		end
+		-- Always take food
+		if cls == "food" or cat == "food" then
+			return true
+		end
+		-- Always take higher-tier armour
+		if cat == "armour" or cls == "armour" then
+			local lower = string.lower(itemId)
+			local isHead = string.find(lower, "helm") or string.find(lower, "cap") or string.find(lower, "crown") or string.find(lower, "hood")
+			local wornId = inv and (isHead and inv.head or inv.body) or ""
+			local _, _, wornRank = getItemInfo(wornId)
+			return rank > wornRank
+		end
+		-- Take Spear ONLY if stronger than our current best spear
+		if cls == "spear" then
+			local _, curBestRank = getBestSpearInInv(inv)
+			return rank > curBestRank
+		end
+		-- Skip all other weapons (swords, daggers, bows, blowguns, tools)
+		return false
+	end
+
+	local function getInventory(): any
+		if InvController and type(InvController.get) == "function" then
+			local ok, inv = pcall(InvController.get)
+			restoreIdentity()
+			if ok then return inv end
+		end
+		return nil
+	end
+
+	local function isAliveEnemy(model: Model, checkTeam: boolean): boolean
+		if not model or not model:IsA("Model") then return false end
+		local myChar = getMyChar()
+		if model == myChar then return false end
+		local hum = model:FindFirstChildOfClass("Humanoid")
+		if not hum or hum.Health <= 0 then return false end
+		if model:GetAttribute("Alive") == false then return false end
+		local hrp = model:FindFirstChild("HumanoidRootPart")
+		if not hrp or not hrp:IsA("BasePart") then return false end
+		if checkTeam then
+			local myTeam = getMyTeam()
+			local theirTeam = model:GetAttribute("Team")
+			if myTeam ~= nil and theirTeam ~= nil and myTeam == theirTeam then
+				return false
+			end
+		end
+		return true
+	end
+
+	local function getAllEnemies(checkTeam: boolean): { Model }
+		local list: { Model } = {}
+		for _, child in ipairs(Workspace:GetChildren()) do
+			if child:IsA("Model") and child:FindFirstChildOfClass("Humanoid") then
+				if isAliveEnemy(child, checkTeam) then
+					table.insert(list, child)
+				end
+			end
+		end
+		return list
+	end
+
+	local function getTargetPart(model: Model, partName: string): BasePart?
+		local p = model:FindFirstChild(partName)
+		if p and p:IsA("BasePart") then return p end
+		return (model:FindFirstChild("Head") or model:FindFirstChild("UpperTorso") or model:FindFirstChild("HumanoidRootPart")) :: BasePart?
+	end
+
+	local function isVisible(origin: Vector3, targetPart: BasePart, targetModel: Model): boolean
+		local params = RaycastParams.new()
+		params.FilterType = Enum.RaycastFilterType.Exclude
+		local excl = {}
+		local myChar = getMyChar()
+		if myChar then table.insert(excl, myChar) end
+		params.FilterDescendantsInstances = excl
+		local res = Workspace:Raycast(origin, targetPart.Position - origin, params)
+		if not res then return true end
+		return res.Instance:IsDescendantOf(targetModel)
+	end
+
+	local function getPredictedPosition(targetPart: BasePart, origin: Vector3): Vector3
+		if not state.aimPrediction then return targetPart.Position end
+		local heldClass = HandMod and HandMod.state and HandMod.state.class or ""
+		if heldClass ~= "bow" and heldClass ~= "blowgun" and heldClass ~= "spear" then
+			return targetPart.Position
+		end
+		local vel = targetPart.AssemblyLinearVelocity
+		local dist = (targetPart.Position - origin).Magnitude
+		local speed = math.max(state.aimProjSpeed, 60)
+		local travelTime = math.clamp(dist / speed, 0, 1.2)
+		-- Slight gravity drop compensation for bow/spear
+		local drop = 0.5 * 28 * (travelTime * travelTime)
+		return targetPart.Position + (vel * travelTime) + Vector3.new(0, drop, 0)
+	end
+
+	local function findBestAimTarget(): (Model?, BasePart?)
+		local cam = Workspace.CurrentCamera
+		if not cam then return nil, nil end
+		local vp = cam.ViewportSize
+		local center = Vector2.new(vp.X * 0.5, vp.Y * 0.5)
+		local bestModel: Model? = nil
+		local bestPart: BasePart? = nil
+		local bestScore = math.huge
+
+		for _, enemy in ipairs(getAllEnemies(state.aimTeamCheck)) do
+			local part = getTargetPart(enemy, state.aimPart)
+			if part then
+				local dist = (part.Position - cam.CFrame.Position).Magnitude
+				if dist <= state.aimMaxDist then
+					local sp, onScreen = cam:WorldToViewportPoint(part.Position)
+					if onScreen and sp.Z > 0 then
+						local fovDist = (Vector2.new(sp.X, sp.Y) - center).Magnitude
+						if fovDist <= state.aimFov then
+							if not state.aimVisCheck or isVisible(cam.CFrame.Position, part, enemy) then
+								local score = fovDist + dist * 0.12
+								if score < bestScore then
+									bestScore = score
+									bestModel = enemy
+									bestPart = part
+								end
+							end
+						end
+					end
+				end
+			end
+		end
+		return bestModel, bestPart
+	end
+
+	-- ============================================================
+	--  Hard Sticky Aim Lock + Projectile Prediction Loop
+	-- ============================================================
+	local fovCircle = maid:AddDrawing("Circle", {
+		Visible = false,
+		Radius = state.aimFov,
+		Thickness = 1.5,
+		Color = Color3.fromRGB(0, 229, 255),
+		Transparency = 0.72,
+		Filled = false,
+		NumSides = 64,
+	})
+
+	local stickyTarget: Model? = nil
+	local aimToggleActive = false
+
+	maid:Connect(UserInputService.InputBegan, function(input: InputObject, gp: boolean)
+		if gp then return end
+		local keyEnum = (Enum.KeyCode :: any)[state.aimToggleKey or "Q"]
+		if keyEnum and input.KeyCode == keyEnum then
+			aimToggleActive = not aimToggleActive
+			if not aimToggleActive then
+				stickyTarget = nil
+			end
+		end
+	end)
+
+	maid:BindRenderStep("SG_AimLock_v4", Enum.RenderPriority.Camera.Value + 1, function()
+		local cam = Workspace.CurrentCamera
+		if not cam then return end
+		local vp = cam.ViewportSize
+		if fovCircle then
+			fovCircle.Visible = state.showFovCircle and state.aimLock
+			fovCircle.Position = Vector2.new(vp.X * 0.5, vp.Y * 0.5)
+			fovCircle.Radius = state.aimFov
+		end
+
+		if not state.aimLock then
+			stickyTarget = nil
+			return
+		end
+
+		local rmbDown = UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton2)
+		local isEngaged = aimToggleActive or (not state.aimHoldRmb) or rmbDown
+		if not isEngaged then
+			stickyTarget = nil
+			return
+		end
+
+		local part: BasePart? = nil
+		-- Sticky Lock: keep glued to the same enemy until dead or out of range
+		if state.aimStickyLock and stickyTarget and stickyTarget.Parent and isAliveEnemy(stickyTarget, state.aimTeamCheck) then
+			local spPart = getTargetPart(stickyTarget, state.aimPart)
+			if spPart and (spPart.Position - cam.CFrame.Position).Magnitude <= state.aimMaxDist then
+				part = spPart
+			else
+				stickyTarget = nil
+			end
+		end
+
+		if not part then
+			local foundModel, foundPart = findBestAimTarget()
+			stickyTarget = foundModel
+			part = foundPart
+		end
+
+		if part then
+			local aimPos = getPredictedPosition(part, cam.CFrame.Position)
+			local targetCf = CFrame.lookAt(cam.CFrame.Position, aimPos)
+			if state.aimMode == "Instant" or state.aimSmooth >= 0.99 then
+				cam.CFrame = targetCf
+			else
+				cam.CFrame = cam.CFrame:Lerp(targetCf, math.clamp(state.aimSmooth, 0.05, 1))
+			end
+		end
+	end)
+
+	-- ============================================================
+	--  Combat Assist, Strafe, Auto-Eat, Auto-Trap, Auto-Execute
+	-- ============================================================
+	local lastEatAt = 0
+	local lastStrikeAt = 0
+	local lastSprintAt = 0
+	local lastSlideAt = 0
+	local lastTrapAt = 0
+	local strafeSign = 1
+	local lastStrafeFlip = 0
+	local preEatSlot: number? = nil
+
+	maid:Spawn(function()
+		while maid:IsAlive() do
+			local root = getMyRoot()
+			local hum = getMyHum()
+			local now = os.clock()
+
+			if root and hum and hum.Health > 0 then
+				-- Find closest enemy for combat decisions
+				local nearestEnemy: Model? = nil
+				local nearestRoot: BasePart? = nil
+				local nearestDist = math.huge
+				for _, enemy in ipairs(getAllEnemies(state.aimTeamCheck)) do
+					local eRoot = enemy:FindFirstChild("HumanoidRootPart") :: BasePart?
+					if eRoot then
+						local d = (eRoot.Position - root.Position).Magnitude
+						if d < nearestDist then
+							nearestDist = d
+							nearestEnemy = enemy
+							nearestRoot = eRoot
+						end
+					end
+				end
+
+				-- Auto Sprint
+				if state.autoSprint and (now - lastSprintAt > 0.6) then
+					local myChar = getMyChar()
+					if myChar and myChar:GetAttribute("Sprinting") ~= true and hum.MoveDirection.Magnitude > 0.1 then
+						lastSprintAt = now
+						fireRemote("MoveSprint", true)
+					end
+				end
+
+				-- Natural Auto Slide when closing distance or retreating
+				if state.autoSlide and (now - lastSlideAt > 4.2) and hum.MoveDirection.Magnitude > 0.6 then
+					if nearestDist > 16 and nearestDist < 42 then
+						lastSlideAt = now
+						fireRemote("MoveSlide", true)
+					end
+				end
+
+				-- Auto Eat + Tactical Retreat
+				local hpPct = (hum.Health / math.max(hum.MaxHealth, 1)) * 100
+				if state.autoEat and hpPct <= state.autoEatHp and (now - lastEatAt > 2.2) then
+					local inv = getInventory()
+					if inv and type(inv.hotbar) == "table" then
+						local foodSlot: number? = nil
+						for idx, entrySlot in ipairs(inv.hotbar) do
+							if type(entrySlot) == "table" and entrySlot.item and (entrySlot.count or 1) > 0 then
+								if getItemClass(entrySlot.item) == "food" then
+									foodSlot = idx
+									break
+								end
+							end
+						end
+						if foodSlot then
+							lastEatAt = now
+							preEatSlot = inv.selected or 1
+							fireRemote("InventorySelect", foodSlot)
+							task.wait(0.12)
+							if HoldsMod and type(HoldsMod.eatBegin) == "function" then
+								pcall(HoldsMod.eatBegin)
+								restoreIdentity()
+							end
+							if state.retreatWhenEating and nearestRoot and nearestDist < 28 then
+								local away = (root.Position - nearestRoot.Position)
+								if away.Magnitude > 0.1 then
+									hum:MoveTo(root.Position + away.Unit * 22)
+								end
+							end
+						end
+					end
+				elseif preEatSlot and hpPct > state.autoEatHp + 8 and (now - lastEatAt > 2.4) then
+					local restoreSlot = preEatSlot
+					preEatSlot = nil
+					fireRemote("InventorySelect", restoreSlot)
+				end
+
+				-- Defensive Auto-BearTrap when being chased closely
+				if state.autoBearTrap and nearestRoot and nearestDist < 12 and (now - lastTrapAt > 6) then
+					local inv = getInventory()
+					if inv and type(inv.hotbar) == "table" then
+						for idx, s in ipairs(inv.hotbar) do
+							if type(s) == "table" and s.item and string.find(string.lower(s.item), "trap") then
+								lastTrapAt = now
+								local prev = inv.selected or 1
+								fireRemote("InventorySelect", idx)
+								task.wait(0.1)
+								if GadgetsMod and type(GadgetsMod.place) == "function" then
+									pcall(GadgetsMod.place)
+									restoreIdentity()
+								end
+								task.wait(0.1)
+								fireRemote("InventorySelect", prev)
+								break
+							end
+						end
+					end
+				end
+
+				-- Auto-Execute downed/finisher prompts
+				if state.autoExecute and nearestEnemy and nearestDist < 11 then
+					local eHum = nearestEnemy:FindFirstChildOfClass("Humanoid")
+					if eHum and eHum.Health > 0 and eHum.Health <= 18 then
+						fireRemote("CombatExecute", nearestEnemy:GetAttribute("Ref") or nearestEnemy.Name)
+					end
+				end
+
+				-- Natural Combat Strafe (legit left/right kiting)
+				if state.combatStrafe and nearestRoot and nearestDist <= 18 and nearestDist >= 3.5 then
+					if now - lastStrafeFlip > 1.1 then
+						lastStrafeFlip = now
+						strafeSign = -strafeSign
+					end
+					local toEnemy = (nearestRoot.Position - root.Position)
+					local flatDir = Vector3.new(toEnemy.X, 0, toEnemy.Z)
+					if flatDir.Magnitude > 0.1 then
+						local right = flatDir.Unit:Cross(Vector3.new(0, 1, 0))
+						local desired = root.Position + right * (strafeSign * 7) + flatDir.Unit * (nearestDist > 9 and 4 or -2)
+						hum:MoveTo(desired)
+					end
+				end
+
+				-- Kill Aura (Legit Range Melee Strike)
+				if state.killAura and nearestEnemy and nearestDist <= state.killAuraRange and (now - lastStrikeAt > 0.22) then
+					lastStrikeAt = now
+					if state.autoEquipMelee then
+						local inv = getInventory()
+						if inv and type(inv.hotbar) == "table" then
+							local curItem = inv.hotbar[inv.selected or 1]
+							local curClass = curItem and getItemClass(curItem.item) or ""
+							if curClass ~= "sword" and curClass ~= "dagger" and curClass ~= "spear" then
+								for idx, s in ipairs(inv.hotbar) do
+									if type(s) == "table" and s.item then
+										local cls = getItemClass(s.item)
+										if cls == "sword" or cls == "spear" or cls == "dagger" then
+											fireRemote("InventorySelect", idx)
+											break
+										end
+									end
+								end
+							end
+						end
+					end
+					if StrikesMod and type(StrikesMod.try) == "function" then
+						pcall(StrikesMod.try, "strike")
+						restoreIdentity()
+					end
+				end
+
+				-- Auto Bow Release (Full Charge)
+				if state.autoBowRelease and HoldsMod and HandMod and HandMod.state then
+					local hs = HandMod.state
+					if hs.drawing and type(HoldsMod.draw) == "function" then
+						local ok, pct = pcall(HoldsMod.draw)
+						restoreIdentity()
+						if ok and type(pct) == "number" and pct >= 0.98 then
+							pcall(HoldsMod.drawEnd, true)
+							restoreIdentity()
+						end
+					end
+				end
+			end
+
+			task.wait(0.08)
+		end
+	end)
+
+	-- ============================================================
+	--  Loot, Human-like Pathfinding Smart Bot & Lobby Automation
+	-- ============================================================
+	local function triggerPrompt(prompt: ProximityPrompt)
+		if type(fireproximityprompt) == "function" then
+			pcall(fireproximityprompt, prompt)
+		else
+			pcall(function()
+				prompt:InputHoldBegin()
+				task.wait(math.min(prompt.HoldDuration or 0, 0.2))
+				prompt:InputHoldEnd()
+			end)
+		end
+	end
+
+	local function getChestPriority(chest: Model): number
+		local kind = tostring(chest:GetAttribute("ChestKind") or "standard")
+		if kind == "supply" then return 6 end
+		if kind == "vault" then return 5 end
+		if kind == "cache" then return 4 end
+		if kind == "cornucopia" then return 3 end
+		if kind == "landmark" then return 2 end
+		return 1
+	end
+
+	local function findNearestChest(onlyClosed: boolean, maxDist: number): (Model?, number)
+		local root = getMyRoot()
+		local chestsFolder = Workspace:FindFirstChild("Chests")
+		if not root or not chestsFolder then return nil, math.huge end
+		local best: Model? = nil
+		local bestScore = math.huge
+		local bestDist = math.huge
+
+		for _, c in ipairs(chestsFolder:GetChildren()) do
+			if c:IsA("Model") then
+				local cState = tostring(c:GetAttribute("ChestState") or "closed")
+				local locked = c:GetAttribute("Locked") == true
+				if not locked and cState ~= "empty" and (not onlyClosed or cState == "closed") then
+					local pos = c:GetPivot().Position
+					local d = (pos - root.Position).Magnitude
+					if d <= maxDist then
+						local score = d - (getChestPriority(c) * 24)
+						if score < bestScore then
+							bestScore = score
+							best = c
+							bestDist = d
+						end
+					end
+				end
+			end
+		end
+		return best, bestDist
+	end
+
+	local function runLobbyAutomation()
+		-- 1. Auto-Open pending card chests
+		if state.autoOpenCards and CardsController and type(CardsController.pending) == "function" then
+			local ok, pending = pcall(CardsController.pending)
+			restoreIdentity()
+			if ok and type(pending) == "table" then
+				for k, v in pairs(pending) do
+					local cid = type(v) == "string" and v or tostring(k)
+					if cid ~= "" then
+						invokeRemote("CardsOpen", cid)
+						task.wait(0.35)
+					end
+				end
+			end
+		end
+
+		-- 2. Auto-Upgrade active Role (Cards or Coins)
+		if state.autoUpgradeRole then
+			local myRole = tostring(LocalPlayer:GetAttribute("Role") or "")
+			if myRole ~= "" then
+				if CardsController and type(CardsController.need) == "function" then
+					local ok, have, need = pcall(CardsController.need, myRole)
+					restoreIdentity()
+					if ok and type(have) == "number" and type(need) == "number" and need > 0 and have >= need then
+						invokeRemote("CardsLevelUp", myRole)
+						task.wait(0.3)
+					end
+				end
+				invokeRemote("RoleLevelUp", myRole)
+			end
+		end
+
+		-- 3. Auto-Join Solo Queue
+		if state.autoQueue then
+			botStatusText = "Lobby: Joining Solo Queue..."
+			invokeRemote("QueueJoin", "solo")
+			invokeRemote("QueueStartNow")
+		end
+	end
+
+	local function walkNaturalTo(hum: Humanoid, root: BasePart, dest: Vector3)
+		if not state.autoBotPathfinding or (dest - root.Position).Magnitude < 18 then
+			hum:MoveTo(dest)
+			return
+		end
+		local path = PathfindingService:CreatePath({
+			AgentRadius = 2.2,
+			AgentHeight = 5.5,
+			AgentCanJump = true,
+			WaypointSpacing = 6,
+		})
+		local ok = pcall(function()
+			path:ComputeAsync(root.Position, dest)
+		end)
+		if ok and path.Status == Enum.PathStatus.Success then
+			local wps = path:GetWaypoints()
+			local wp = wps[2] or wps[1]
+			if wp then
+				if wp.Action == Enum.PathWaypointAction.Jump then
+					hum.Jump = true
+				end
+				hum:MoveTo(wp.Position)
+				return
+			end
+		end
+		hum:MoveTo(dest)
+	end
+
+	local lootedChestIds: { [string]: number } = {}
+	local lastLobbyTick = 0
+
+	maid:Spawn(function()
+		while maid:IsAlive() do
+			local root = getMyRoot()
+			local hum = getMyHum()
+			local now = os.clock()
+
+			-- Lobby AFK Progression & Re-Queue
+			if PlaceConfig and PlaceConfig:GetAttribute("Place") == "lobby" then
+				if now - lastLobbyTick > 3.5 then
+					lastLobbyTick = now
+					runLobbyAutomation()
+				end
+				task.wait(0.5)
+				continue
+			end
+
+			if root and hum and hum.Health > 0 then
+				-- Spear-Only Inventory Cleaner (Keep ONLY 1 strongest Spear + Armour + Food; drop everything else)
+				if state.spearOnlyMode and state.autoDropNonSpears then
+					local inv = getInventory()
+					if inv and type(inv.hotbar) == "table" then
+						local bestSpearSlot, _ = getBestSpearInInv(inv)
+						for idx, s in ipairs(inv.hotbar) do
+							if type(s) == "table" and s.item and (s.count or 1) > 0 then
+								local cls, cat = getItemInfo(s.item)
+								local isFood = (cls == "food" or cat == "food")
+								local isBestSpear = (idx == bestSpearSlot)
+								if not isFood and not isBestSpear then
+									fireRemote("InventoryDrop", idx)
+									task.wait(0.08)
+									break
+								end
+							end
+						end
+						-- Auto-equip best spear when not eating
+						if bestSpearSlot and not preEatSlot and inv.selected ~= bestSpearSlot then
+							fireRemote("InventorySelect", bestSpearSlot)
+						end
+					end
+				end
+
+				-- Auto Loot Nearby Chests (Spear-Only Smart Filter + Auto-Take Best Tier)
+				if state.autoLootChests then
+					local chestsFolder = Workspace:FindFirstChild("Chests")
+					if chestsFolder then
+						for _, c in ipairs(chestsFolder:GetChildren()) do
+							if c:IsA("Model") then
+								local cid = tostring(c:GetAttribute("ChestId") or "")
+								local cState = tostring(c:GetAttribute("ChestState") or "closed")
+								local locked = c:GetAttribute("Locked") == true
+								if cid ~= "" and not locked and cState ~= "empty" and (now - (lootedChestIds[cid] or 0) > 3.5) then
+									local d = (c:GetPivot().Position - root.Position).Magnitude
+									if d <= state.autoLootRange then
+										lootedChestIds[cid] = now
+										local inv = getInventory()
+										local okOpen, res = invokeRemote("ChestOpen", cid)
+										if okOpen and type(res) == "table" and type(res.cards) == "table" then
+											for idx, card in ipairs(res.cards) do
+												if type(card) == "table" and not card.taken then
+													local itemId = tostring(card.item or card.id or "")
+													if shouldTakeChestItem(itemId, inv) then
+														invokeRemote("ChestTake", cid, idx)
+														inv = getInventory()
+													end
+												end
+											end
+											fireRemote("ChestClose", cid)
+										else
+											local pp = c:FindFirstChildWhichIsA("ProximityPrompt", true)
+											if pp and pp.Enabled then
+												triggerPrompt(pp)
+											end
+										end
+										break
+									end
+								end
+							end
+						end
+					end
+				end
+
+				-- Auto Pickup Ground Loot
+				if state.autoPickup then
+					local pickupsFolder = Workspace:FindFirstChild("Pickups")
+					local minRank = TIER_RANK[state.autoPickupMinTier] or 1
+					if pickupsFolder then
+						for _, p in ipairs(pickupsFolder:GetChildren()) do
+							if p:IsA("Model") then
+								local tier = tostring(p:GetAttribute("Tier") or "COMMON")
+								if (TIER_RANK[tier] or 1) >= minRank then
+									local d = (p:GetPivot().Position - root.Position).Magnitude
+									if d <= state.autoPickupRange then
+										local pp = p:FindFirstChildWhichIsA("ProximityPrompt", true)
+										if pp and pp.Enabled then
+											triggerPrompt(pp)
+											break
+										end
+									end
+								end
+							end
+						end
+					end
+				end
+
+				-- Auto Forage & Scavenge Prompts
+				if state.autoForageScavenge then
+					for _, d in ipairs(Workspace:GetDescendants()) do
+						if d:IsA("ProximityPrompt") and d.Enabled and (d.Name == "ForagePrompt" or d.Name == "ScavengePrompt") then
+							local parent = d.Parent
+							local pos = if parent and parent:IsA("Attachment") then parent.WorldPosition
+								elseif parent and parent:IsA("BasePart") then parent.Position
+								else nil
+							if pos and (pos - root.Position).Magnitude <= (d.MaxActivationDistance + 2) then
+								triggerPrompt(d)
+								break
+							end
+						end
+					end
+				end
+
+				-- Human-like Smart Bot (Pathfinding, No Blatant TP)
+				if state.autoBot then
+					local moveTarget: Vector3? = nil
+
+					-- Priority 1: Avoid armed BearTraps
+					if state.autoBotAvoidTraps then
+						local gadgets = Workspace:FindFirstChild("Gadgets")
+						if gadgets then
+							for _, gModel in ipairs(gadgets:GetChildren()) do
+								if gModel.Name == "BearTrap" and gModel:GetAttribute("State") == "armed" then
+									local tPos = gModel:GetPivot().Position
+									local diff = root.Position - tPos
+									if diff.Magnitude < 11 then
+										botStatusText = "Avoiding BearTrap"
+										moveTarget = root.Position + diff.Unit * 16
+										break
+									end
+								end
+							end
+						end
+					end
+
+					-- Priority 2: Retreat if Low HP
+					local hpPct = (hum.Health / math.max(hum.MaxHealth, 1)) * 100
+					if not moveTarget and hpPct <= state.autoEatHp then
+						local nearestE: BasePart? = nil
+						local bestD = math.huge
+						for _, enemy in ipairs(getAllEnemies(state.aimTeamCheck)) do
+							local eRoot = enemy:FindFirstChild("HumanoidRootPart") :: BasePart?
+							if eRoot then
+								local d = (eRoot.Position - root.Position).Magnitude
+								if d < bestD then bestD = d nearestE = eRoot end
+							end
+						end
+						if nearestE and bestD < 45 then
+							botStatusText = "Retreating to Heal"
+							moveTarget = root.Position + (root.Position - nearestE.Position).Unit * 28
+						end
+					end
+
+					-- Priority 3: Gear up from chests if missing melee weapon
+					if not moveTarget then
+						local inv = getInventory()
+						local hasWeapon = false
+						if inv and type(inv.hotbar) == "table" then
+							for _, s in ipairs(inv.hotbar) do
+								if type(s) == "table" and s.item then
+									local cls = getItemClass(s.item)
+									if cls == "sword" or cls == "spear" or cls == "dagger" then
+										hasWeapon = true
+										break
+									end
+								end
+							end
+						end
+
+						if not hasWeapon then
+							local chest = findNearestChest(true, 550)
+							if chest then
+								botStatusText = "Looting " .. tostring(chest:GetAttribute("ChestKind") or "Chest")
+								moveTarget = chest:GetPivot().Position
+							end
+						end
+					end
+
+					-- Priority 4: Hunt nearest alive enemy
+					if not moveTarget then
+						local nearest: BasePart? = nil
+						local bestD = math.huge
+						for _, enemy in ipairs(getAllEnemies(state.aimTeamCheck)) do
+							local eRoot = enemy:FindFirstChild("HumanoidRootPart") :: BasePart?
+							if eRoot then
+								local d = (eRoot.Position - root.Position).Magnitude
+								if d < bestD then bestD = d nearest = eRoot end
+							end
+						end
+						if nearest then
+							botStatusText = string.format("Hunting (%dm)", math.floor(bestD))
+							moveTarget = nearest.Position
+						else
+							local chest = findNearestChest(false, 600)
+							if chest then
+								botStatusText = "Roaming to Chest"
+								moveTarget = chest:GetPivot().Position
+							end
+						end
+					end
+
+					if moveTarget then
+						walkNaturalTo(hum, root, moveTarget)
+					end
+				else
+					botStatusText = "Standby"
+				end
+			end
+
+			task.wait(0.28)
+		end
+	end)
+
+	-- ============================================================
+	--  ESP & 2D Radar Engine
+	-- ============================================================
+	type PlayerEspObj = {
+		box: any,
+		name: any,
+		hpBg: any,
+		hpBar: any,
+		tracer: any,
+		highlight: Highlight?,
+	}
+	local playerEsps: { [Model]: PlayerEspObj } = {}
+	local worldLabels: { any } = {}
+	local MAX_WORLD_LABELS = 45
+
+	for i = 1, MAX_WORLD_LABELS do
+		worldLabels[i] = maid:AddDrawing("Text", {
+			Visible = false,
+			Size = 13,
+			Center = true,
+			Outline = true,
+			Color = Color3.new(1, 1, 1),
+			Text = "",
+		})
+	end
+
+	local radarBg = maid:AddDrawing("Square", {
+		Visible = false,
+		Filled = true,
+		Color = Color3.fromRGB(14, 18, 28),
+		Transparency = 0.78,
+		Thickness = 1,
+	})
+	local radarBorder = maid:AddDrawing("Square", {
+		Visible = false,
+		Filled = false,
+		Color = Color3.fromRGB(0, 229, 255),
+		Transparency = 0.85,
+		Thickness = 1.5,
+	})
+	local radarCenterDot = maid:AddDrawing("Circle", {
+		Visible = false,
+		Filled = true,
+		Radius = 3,
+		Color = Color3.fromRGB(0, 229, 255),
+	})
+	local radarDots: { any } = {}
+	for i = 1, 32 do
+		radarDots[i] = maid:AddDrawing("Circle", {
+			Visible = false,
+			Filled = true,
+			Radius = 3,
+			Color = Color3.fromRGB(244, 63, 94),
+		})
+	end
+
+	local function removePlayerEsp(model: Model)
+		local obj = playerEsps[model]
+		if not obj then return end
+		pcall(function() obj.box.Visible = false obj.box:Remove() end)
+		pcall(function() obj.name.Visible = false obj.name:Remove() end)
+		pcall(function() obj.hpBg.Visible = false obj.hpBg:Remove() end)
+		pcall(function() obj.hpBar.Visible = false obj.hpBar:Remove() end)
+		pcall(function() obj.tracer.Visible = false obj.tracer:Remove() end)
+		if obj.highlight then
+			pcall(function() obj.highlight:Destroy() end)
+		end
+		playerEsps[model] = nil
+	end
+
+	maid:Add(function()
+		for m in pairs(playerEsps) do
+			removePlayerEsp(m)
+		end
+	end)
+
+	local function getOrCreatePlayerEsp(model: Model): PlayerEspObj
+		local obj = playerEsps[model]
+		if obj then return obj end
+		obj = {
+			box = maid:AddDrawing("Square", { Visible = false, Filled = false, Thickness = 1.5, Color = Color3.fromRGB(244, 63, 94) }),
+			name = maid:AddDrawing("Text", { Visible = false, Size = 13, Center = true, Outline = true, Color = Color3.fromRGB(255, 255, 255) }),
+			hpBg = maid:AddDrawing("Square", { Visible = false, Filled = true, Color = Color3.fromRGB(15, 15, 20), Transparency = 0.7 }),
+			hpBar = maid:AddDrawing("Square", { Visible = false, Filled = true, Color = Color3.fromRGB(34, 197, 94) }),
+			tracer = maid:AddDrawing("Line", { Visible = false, Thickness = 1.2, Color = Color3.fromRGB(244, 63, 94), Transparency = 0.7 }),
+			highlight = nil,
+		}
+		playerEsps[model] = obj
+		return obj
+	end
+
+	local function computeAccurateBox(cam: Camera, model: Model, hrp: BasePart): (boolean, number, number, number, number, number)
+		local cf, size = model:GetBoundingBox()
+		local hx = math.min(size.X * 0.5, 2.5)
+		local hy = math.min(size.Y * 0.5, 3.5)
+		local hz = math.min(size.Z * 0.5, 2.5)
+		local minX, minY = math.huge, math.huge
+		local maxX, maxY = -math.huge, -math.huge
+		local anyOn = false
+		for sx = -1, 1, 2 do
+			for sy = -1, 1, 2 do
+				for sz = -1, 1, 2 do
+					local corner = cf * Vector3.new(sx * hx, sy * hy, sz * hz)
+					local sp, on = cam:WorldToViewportPoint(corner)
+					if sp.Z > 0 then
+						if on then anyOn = true end
+						if sp.X < minX then minX = sp.X end
+						if sp.Y < minY then minY = sp.Y end
+						if sp.X > maxX then maxX = sp.X end
+						if sp.Y > maxY then maxY = sp.Y end
+					end
+				end
+			end
+		end
+		if not anyOn or minX >= maxX or minY >= maxY then
+			return false, 0, 0, 0, 0, 0
+		end
+		local w = math.max(maxX - minX, 8)
+		local h = math.max(maxY - minY, 12)
+		return true, minX, minY, w, h, (minX + maxX) * 0.5
+	end
+
+	maid:BindRenderStep("SG_ESP_Radar_v4", Enum.RenderPriority.Camera.Value + 2, function()
+		local cam = Workspace.CurrentCamera
+		local myRoot = getMyRoot()
+		if not cam or not myRoot then return end
+		local vp = cam.ViewportSize
+
+		local activeModels: { [Model]: boolean } = {}
+		local enemies = getAllEnemies(state.espTeamCheck)
+
+		if state.espPlayers then
+			for _, model in ipairs(enemies) do
+				activeModels[model] = true
+				local obj = getOrCreatePlayerEsp(model)
+				local hrp = model:FindFirstChild("HumanoidRootPart") :: BasePart?
+				local hum = model:FindFirstChildOfClass("Humanoid")
+				if hrp and hum then
+					local dist = (hrp.Position - myRoot.Position).Magnitude
+					local okBox, x, y, w, h, centerX = false, 0, 0, 0, 0, 0
+					if dist <= state.espMaxDist then
+						okBox, x, y, w, h, centerX = computeAccurateBox(cam, model, hrp)
+					end
+					if okBox then
+						local hpRatio = math.clamp(hum.Health / math.max(hum.MaxHealth, 1), 0, 1)
+						local hpColor = Color3.fromRGB(math.floor(255 * (1 - hpRatio)), math.floor(220 * hpRatio), 60)
+						local isLocked = (stickyTarget == model)
+
+						obj.box.Visible = state.espBoxes
+						obj.box.Color = isLocked and Color3.fromRGB(0, 229, 255) or Color3.fromRGB(244, 63, 94)
+						obj.box.Thickness = isLocked and 2.5 or 1.5
+						obj.box.Position = Vector2.new(x, y)
+						obj.box.Size = Vector2.new(w, h)
+
+						if state.espNames then
+							local held = tostring(model:GetAttribute("Held") or "")
+							local armorPct = math.floor((tonumber(model:GetAttribute("ArmourReduce")) or 0) * 100)
+							local prefix = isLocked and "[LOCKED] " or ""
+							local label = string.format("%s%s [%dm]", prefix, model.Name, math.floor(dist))
+							if state.espWeapon and held ~= "" then
+								label = label .. " | " .. held
+							end
+							if armorPct > 0 then
+								label = label .. string.format(" (%d%%)", armorPct)
+							end
+							obj.name.Visible = true
+							obj.name.Color = isLocked and Color3.fromRGB(0, 229, 255) or Color3.fromRGB(255, 255, 255)
+							obj.name.Position = Vector2.new(centerX, y - 16)
+							obj.name.Text = label
+						else
+							obj.name.Visible = false
+						end
+
+						if state.espHealth then
+							obj.hpBg.Visible = true
+							obj.hpBg.Position = Vector2.new(x - 6, y)
+							obj.hpBg.Size = Vector2.new(4, h)
+							obj.hpBar.Visible = true
+							obj.hpBar.Color = hpColor
+							obj.hpBar.Position = Vector2.new(x - 5, y + h * (1 - hpRatio))
+							obj.hpBar.Size = Vector2.new(2, math.max(h * hpRatio, 1))
+						else
+							obj.hpBg.Visible = false
+							obj.hpBar.Visible = false
+						end
+
+						if state.espTracers then
+							obj.tracer.Visible = true
+							obj.tracer.Color = isLocked and Color3.fromRGB(0, 229, 255) or Color3.fromRGB(244, 63, 94)
+							obj.tracer.From = Vector2.new(vp.X * 0.5, vp.Y)
+							obj.tracer.To = Vector2.new(centerX, y + h)
+						else
+							obj.tracer.Visible = false
+						end
+					else
+						obj.box.Visible = false
+						obj.name.Visible = false
+						obj.hpBg.Visible = false
+						obj.hpBar.Visible = false
+						obj.tracer.Visible = false
+					end
+
+					if state.espChams then
+						if not obj.highlight or not obj.highlight.Parent then
+							local hl = Instance.new("Highlight")
+							hl.Name = "NewsoyesSGCham"
+							hl.FillColor = Color3.fromRGB(244, 63, 94)
+							hl.OutlineColor = Color3.fromRGB(255, 255, 255)
+							hl.FillTransparency = 0.55
+							hl.OutlineTransparency = 0.1
+							hl.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+							hl.Parent = model
+							obj.highlight = hl
+						end
+					elseif obj.highlight then
+						pcall(function() obj.highlight:Destroy() end)
+						obj.highlight = nil
+					end
+				end
+			end
+		end
+
+		for m in pairs(playerEsps) do
+			if not activeModels[m] or not m.Parent then
+				removePlayerEsp(m)
+			end
+		end
+
+		-- World Labels (Chests, Pickups, BearTraps)
+		local labelIdx = 0
+		local function pushLabel(worldPos: Vector3, text: string, color: Color3)
+			if labelIdx >= MAX_WORLD_LABELS then return end
+			local sp, onScreen = cam:WorldToViewportPoint(worldPos)
+			if onScreen and sp.Z > 0 then
+				labelIdx += 1
+				local lbl = worldLabels[labelIdx]
+				lbl.Visible = true
+				lbl.Position = Vector2.new(sp.X, sp.Y)
+				lbl.Text = text
+				lbl.Color = color
+			end
+		end
+
+		if state.espChests then
+			local chestsFolder = Workspace:FindFirstChild("Chests")
+			if chestsFolder then
+				for _, c in ipairs(chestsFolder:GetChildren()) do
+					if labelIdx >= MAX_WORLD_LABELS then break end
+					if c:IsA("Model") then
+						local cState = tostring(c:GetAttribute("ChestState") or "closed")
+						if cState ~= "empty" and (not state.espChestsOnlyClosed or cState == "closed") then
+							local pos = c:GetPivot().Position
+							local d = (pos - myRoot.Position).Magnitude
+							if d <= state.espChestsMaxDist then
+								local kind = tostring(c:GetAttribute("ChestKind") or "standard")
+								local tier = tostring(c:GetAttribute("FindTier") or "")
+								local tag = string.upper(kind) .. (tier ~= "" and (" [" .. tier .. "]") or "") .. string.format(" %dm", math.floor(d))
+								pushLabel(pos + Vector3.new(0, 2, 0), tag, CHEST_KIND_COLOR[kind] or Color3.fromRGB(74, 222, 128))
+							end
+						end
+					end
+				end
+			end
+		end
+
+		if state.espPickups then
+			local pickupsFolder = Workspace:FindFirstChild("Pickups")
+			local minRank = TIER_RANK[state.espPickupsMinTier] or 1
+			if pickupsFolder then
+				for _, p in ipairs(pickupsFolder:GetChildren()) do
+					if labelIdx >= MAX_WORLD_LABELS then break end
+					if p:IsA("Model") then
+						local tier = tostring(p:GetAttribute("Tier") or "COMMON")
+						if (TIER_RANK[tier] or 1) >= minRank then
+							local pos = p:GetPivot().Position
+							local d = (pos - myRoot.Position).Magnitude
+							if d <= state.espPickupsMaxDist then
+								local item = tostring(p:GetAttribute("Item") or "Item")
+								pushLabel(pos + Vector3.new(0, 1.2, 0), string.format("%s [%s] %dm", item, tier, math.floor(d)), TIER_COLOR[tier] or Color3.new(1, 1, 1))
+							end
+						end
+					end
+				end
+			end
+		end
+
+		if state.espTraps then
+			local gadgetsFolder = Workspace:FindFirstChild("Gadgets")
+			if gadgetsFolder then
+				for _, gModel in ipairs(gadgetsFolder:GetChildren()) do
+					if labelIdx >= MAX_WORLD_LABELS then break end
+					if gModel.Name == "BearTrap" and gModel:GetAttribute("State") == "armed" then
+						local pos = gModel:GetPivot().Position
+						local d = (pos - myRoot.Position).Magnitude
+						if d <= 200 then
+							pushLabel(pos + Vector3.new(0, 1.5, 0), string.format("TRAP! %dm", math.floor(d)), Color3.fromRGB(255, 60, 60))
+						end
+					end
+				end
+			end
+		end
+
+		for i = labelIdx + 1, MAX_WORLD_LABELS do
+			worldLabels[i].Visible = false
+		end
+
+		-- 2D Mini-Radar
+		if state.radarEnabled then
+			local sz = state.radarSize
+			local ox = 20
+			local oy = vp.Y - sz - 24
+			local cx = ox + sz * 0.5
+			local cy = oy + sz * 0.5
+
+			radarBg.Visible = true
+			radarBg.Position = Vector2.new(ox, oy)
+			radarBg.Size = Vector2.new(sz, sz)
+			radarBorder.Visible = true
+			radarBorder.Position = Vector2.new(ox, oy)
+			radarBorder.Size = Vector2.new(sz, sz)
+			radarCenterDot.Visible = true
+			radarCenterDot.Position = Vector2.new(cx, cy)
+
+			local look = cam.CFrame.LookVector
+			local yaw = math.atan2(-look.X, -look.Z)
+			local cosY = math.cos(yaw)
+			local sinY = math.sin(yaw)
+			local scale = (sz * 0.46) / math.max(state.radarRange, 20)
+
+			local dotIdx = 0
+			for _, enemy in ipairs(enemies) do
+				if dotIdx >= 32 then break end
+				local eRoot = enemy:FindFirstChild("HumanoidRootPart") :: BasePart?
+				if eRoot then
+					local rel = eRoot.Position - myRoot.Position
+					local rx = math.clamp((rel.X * cosY - rel.Z * sinY) * scale, -sz * 0.47, sz * 0.47)
+					local rz = math.clamp((rel.X * sinY + rel.Z * cosY) * scale, -sz * 0.47, sz * 0.47)
+					dotIdx += 1
+					local dot = radarDots[dotIdx]
+					dot.Visible = true
+					dot.Position = Vector2.new(cx + rx, cy + rz)
+				end
+			end
+			for i = dotIdx + 1, 32 do
+				radarDots[i].Visible = false
+			end
+		else
+			radarBg.Visible = false
+			radarBorder.Visible = false
+			radarCenterDot.Visible = false
+			for i = 1, 32 do
+				radarDots[i].Visible = false
+			end
+		end
+	end)
+
+	-- ============================================================
+	--  UI Tabs
+	-- ============================================================
+	local CombatTab = Window:Tab({ Title = "Combat", Icon = "crosshair" })
+	CombatTab:Section({ Title = "Hard Sticky Aim Lock" })
+	CombatTab:Toggle({ Title = "Enable Hard Aim Lock", Icon = "crosshair", Value = state.aimLock, Callback = function(v: boolean) state.aimLock = v autoSave() end })
+	CombatTab:Toggle({ Title = "Sticky Lock (Stay Glued Until Dead)", Icon = "lock", Value = state.aimStickyLock, Callback = function(v: boolean) state.aimStickyLock = v autoSave() end })
+	CombatTab:Toggle({ Title = "Hold Right-Click (or Press Q to Toggle)", Icon = "mouse-pointer", Value = state.aimHoldRmb, Callback = function(v: boolean) state.aimHoldRmb = v autoSave() end })
+	CombatTab:Dropdown({ Title = "Aim Mode", Values = { "Instant", "Smooth" }, Value = state.aimMode, Callback = function(v: string) state.aimMode = v autoSave() end })
+	CombatTab:Toggle({ Title = "Projectile Prediction (Spear / Bow)", Icon = "target", Value = state.aimPrediction, Callback = function(v: boolean) state.aimPrediction = v autoSave() end })
+	CombatTab:Dropdown({ Title = "Aim Part", Values = { "Head", "UpperTorso", "HumanoidRootPart" }, Value = state.aimPart, Callback = function(v: string) state.aimPart = v autoSave() end })
+	CombatTab:Slider({ Title = "Aim Smoothness (1.0 = Hard Lock)", Step = 0.02, Value = { Min = 0.06, Max = 1.0, Default = state.aimSmooth }, Callback = function(v: number) state.aimSmooth = v autoSave() end })
+	CombatTab:Slider({ Title = "Aim FOV Radius", Step = 5, Value = { Min = 40, Max = 420, Default = state.aimFov }, Callback = function(v: number) state.aimFov = v autoSave() end })
+	CombatTab:Toggle({ Title = "Show FOV Circle", Icon = "circle", Value = state.showFovCircle, Callback = function(v: boolean) state.showFovCircle = v autoSave() end })
+	CombatTab:Toggle({ Title = "Visibility Check", Icon = "eye", Value = state.aimVisCheck, Callback = function(v: boolean) state.aimVisCheck = v autoSave() end })
+	CombatTab:Toggle({ Title = "Team Check", Icon = "shield", Value = state.aimTeamCheck, Callback = function(v: boolean) state.aimTeamCheck = v autoSave() end })
+
+	CombatTab:Section({ Title = "Legit Combat Assist & Survival" })
+	CombatTab:Toggle({ Title = "Kill Aura (Legit Melee Strike)", Icon = "swords", Value = state.killAura, Callback = function(v: boolean) state.killAura = v autoSave() end })
+	CombatTab:Slider({ Title = "Melee Strike Range", Step = 1, Value = { Min = 8, Max = 20, Default = state.killAuraRange }, Callback = function(v: number) state.killAuraRange = v autoSave() end })
+	CombatTab:Toggle({ Title = "Natural Combat Strafe (Auto Kiting)", Icon = "activity", Value = state.combatStrafe, Callback = function(v: boolean) state.combatStrafe = v autoSave() end })
+	CombatTab:Toggle({ Title = "Auto Equip Melee Weapon", Icon = "zap", Value = state.autoEquipMelee, Callback = function(v: boolean) state.autoEquipMelee = v autoSave() end })
+	CombatTab:Toggle({ Title = "Auto Bow Release (Full Charge)", Icon = "target", Value = state.autoBowRelease, Callback = function(v: boolean) state.autoBowRelease = v autoSave() end })
+	CombatTab:Toggle({ Title = "Auto Execute Low-HP Finisher", Icon = "swords", Value = state.autoExecute, Callback = function(v: boolean) state.autoExecute = v autoSave() end })
+	CombatTab:Toggle({ Title = "Auto BearTrap (Drop When Chased)", Icon = "triangle-alert", Value = state.autoBearTrap, Callback = function(v: boolean) state.autoBearTrap = v autoSave() end })
+	CombatTab:Toggle({ Title = "Auto Sprint", Icon = "zap", Value = state.autoSprint, Callback = function(v: boolean) state.autoSprint = v autoSave() end })
+	CombatTab:Toggle({ Title = "Smart Auto Slide", Icon = "zap", Value = state.autoSlide, Callback = function(v: boolean) state.autoSlide = v autoSave() end })
+	CombatTab:Toggle({ Title = "Auto Eat Food (Low HP)", Icon = "heart", Value = state.autoEat, Callback = function(v: boolean) state.autoEat = v autoSave() end })
+	CombatTab:Toggle({ Title = "Tactical Retreat While Eating", Icon = "shield", Value = state.retreatWhenEating, Callback = function(v: boolean) state.retreatWhenEating = v autoSave() end })
+	CombatTab:Slider({ Title = "Auto Eat HP Threshold (%)", Step = 5, Value = { Min = 20, Max = 90, Default = state.autoEatHp }, Callback = function(v: number) state.autoEatHp = v autoSave() end })
+
+	local LootTab = Window:Tab({ Title = "Smart Bot", Icon = "bot" })
+	LootTab:Section({ Title = "Human-like Auto-Win Smart Bot" })
+	LootTab:Toggle({ Title = "Enable Human-like Smart Bot (AFK)", Icon = "bot", Value = state.autoBot, Callback = function(v: boolean) state.autoBot = v autoSave() end })
+	LootTab:Toggle({ Title = "Use PathfindingService (Natural Walk)", Icon = "compass", Value = state.autoBotPathfinding, Callback = function(v: boolean) state.autoBotPathfinding = v autoSave() end })
+	LootTab:Toggle({ Title = "Avoid Armed Bear Traps", Icon = "triangle-alert", Value = state.autoBotAvoidTraps, Callback = function(v: boolean) state.autoBotAvoidTraps = v autoSave() end })
+
+	LootTab:Section({ Title = "Spear-Only Auto-Loot & Drop" })
+	LootTab:Toggle({ Title = "Spear-Only Mode (Best Spear + Armor + Food)", Icon = "swords", Value = state.spearOnlyMode, Callback = function(v: boolean) state.spearOnlyMode = v autoSave() end })
+	LootTab:Toggle({ Title = "Auto Drop Non-Spears & Weaker Spears", Icon = "trash-2", Value = state.autoDropNonSpears, Callback = function(v: boolean) state.autoDropNonSpears = v autoSave() end })
+	LootTab:Toggle({ Title = "Auto Loot Nearby Chests", Icon = "package", Value = state.autoLootChests, Callback = function(v: boolean) state.autoLootChests = v autoSave() end })
+	LootTab:Slider({ Title = "Auto Loot Chest Range", Step = 1, Value = { Min = 8, Max = 26, Default = state.autoLootRange }, Callback = function(v: number) state.autoLootRange = v autoSave() end })
+	LootTab:Toggle({ Title = "Auto Pickup Ground Loot", Icon = "sparkles", Value = state.autoPickup, Callback = function(v: boolean) state.autoPickup = v autoSave() end })
+	LootTab:Dropdown({ Title = "Pickup Minimum Tier", Values = { "COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY" }, Value = state.autoPickupMinTier, Callback = function(v: string) state.autoPickupMinTier = v autoSave() end })
+	LootTab:Toggle({ Title = "Auto Forage & Scavenge", Icon = "leaf", Value = state.autoForageScavenge, Callback = function(v: boolean) state.autoForageScavenge = v autoSave() end })
+
+	local EspTab = Window:Tab({ Title = "ESP & Radar", Icon = "eye" })
+	EspTab:Section({ Title = "Enemy ESP" })
+	EspTab:Toggle({ Title = "Enable Enemy ESP", Icon = "eye", Value = state.espPlayers, Callback = function(v: boolean) state.espPlayers = v autoSave() end })
+	EspTab:Toggle({ Title = "Boxes", Icon = "square", Value = state.espBoxes, Callback = function(v: boolean) state.espBoxes = v autoSave() end })
+	EspTab:Toggle({ Title = "Names, Distance & Armor %", Icon = "tag", Value = state.espNames, Callback = function(v: boolean) state.espNames = v autoSave() end })
+	EspTab:Toggle({ Title = "Show Held Weapon", Icon = "swords", Value = state.espWeapon, Callback = function(v: boolean) state.espWeapon = v autoSave() end })
+	EspTab:Toggle({ Title = "Health Bars", Icon = "heart", Value = state.espHealth, Callback = function(v: boolean) state.espHealth = v autoSave() end })
+	EspTab:Toggle({ Title = "Tracers", Icon = "activity", Value = state.espTracers, Callback = function(v: boolean) state.espTracers = v autoSave() end })
+	EspTab:Toggle({ Title = "Highlight Chams", Icon = "sparkles", Value = state.espChams, Callback = function(v: boolean) state.espChams = v autoSave() end })
+	EspTab:Toggle({ Title = "Skip Teammates", Icon = "shield", Value = state.espTeamCheck, Callback = function(v: boolean) state.espTeamCheck = v autoSave() end })
+
+	EspTab:Section({ Title = "World & Radar" })
+	EspTab:Toggle({ Title = "Chest ESP (Color by Kind/Tier)", Icon = "package", Value = state.espChests, Callback = function(v: boolean) state.espChests = v autoSave() end })
+	EspTab:Toggle({ Title = "Chests: Closed Only", Icon = "lock", Value = state.espChestsOnlyClosed, Callback = function(v: boolean) state.espChestsOnlyClosed = v autoSave() end })
+	EspTab:Toggle({ Title = "Ground Pickup ESP", Icon = "sparkles", Value = state.espPickups, Callback = function(v: boolean) state.espPickups = v autoSave() end })
+	EspTab:Dropdown({ Title = "Pickup ESP Min Tier", Values = { "COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY" }, Value = state.espPickupsMinTier, Callback = function(v: string) state.espPickupsMinTier = v autoSave() end })
+	EspTab:Toggle({ Title = "BearTrap Warning ESP", Icon = "triangle-alert", Value = state.espTraps, Callback = function(v: boolean) state.espTraps = v autoSave() end })
+	EspTab:Toggle({ Title = "2D Mini-Radar", Icon = "radar", Value = state.radarEnabled, Callback = function(v: boolean) state.radarEnabled = v autoSave() end })
+
+	local MatchTab = Window:Tab({ Title = "Lobby & AFK", Icon = "trophy" })
+	local statusPara = MatchTab:Paragraph({
+		Title = "Live Match & Bot Telemetry",
+		Desc = "Loading telemetry...",
+	})
+	MatchTab:Section({ Title = "Lobby Progression & Auto-Requeue" })
+	MatchTab:Toggle({ Title = "Auto Queue Solo in Lobby", Icon = "play", Value = state.autoQueue, Callback = function(v: boolean) state.autoQueue = v autoSave() end })
+	MatchTab:Toggle({ Title = "Auto Open Pending Card Chests", Icon = "package", Value = state.autoOpenCards, Callback = function(v: boolean) state.autoOpenCards = v autoSave() end })
+	MatchTab:Toggle({ Title = "Auto Upgrade Active Role", Icon = "sparkles", Value = state.autoUpgradeRole, Callback = function(v: boolean) state.autoUpgradeRole = v autoSave() end })
+	MatchTab:Button({ Title = "Run Lobby Open Cards & Upgrade Now", Icon = "sparkles", Callback = function() runLobbyAutomation() end })
+	MatchTab:Button({ Title = "Leave Current Match", Icon = "log-out", Callback = function() fireRemote("MatchLeave") end })
+
+	maid:Spawn(function()
+		while maid:IsAlive() do
+			pcall(function()
+				local mapName = MatchFolder and tostring(MatchFolder:GetAttribute("MapName") or "Lobby") or "Lobby"
+				local phase = MatchFolder and tostring(MatchFolder:GetAttribute("Phase") or "idle") or "idle"
+				local alive = MatchFolder and tostring(MatchFolder:GetAttribute("Alive") or 0) or "0"
+				local total = MatchFolder and tostring(MatchFolder:GetAttribute("Total") or 0) or "0"
+				local mode = MatchFolder and tostring(MatchFolder:GetAttribute("Mode") or "solo") or "solo"
+				local role = tostring(LocalPlayer:GetAttribute("Role") or "none")
+				local rLvl = tostring(LocalPlayer:GetAttribute("RoleLevel") or 1)
+				local myChar = getMyChar()
+				local kills = myChar and tostring(myChar:GetAttribute("Kills") or 0) or "0"
+
+				statusPara:SetDesc(string.format(
+					"Map: %s (%s) | Phase: %s\nAlive: %s / %s | Kills: %s\nRole: %s (Lv.%s) | Bot: %s",
+					mapName, mode, phase, alive, total, kills, role, rLvl, botStatusText
+				))
+				overlay.SetSubtitle(string.format("SG v4.0 • %s • %s/%s • %s", mapName, alive, total, botStatusText))
+			end)
+			task.wait(1.2)
+		end
+	end)
+
+	UF.BuildPlayerAndUtilityTabs(ctx, Window, state, engine, autoSave, true)
+	UF.BuildSharedFooterTabs(
+		ctx, Window, entry.id, activeProfile,
+		function(n) activeProfile = n end,
+		function() return state end,
+		function(p) ctx.LaunchGame(entry.id, p) end,
+		{ overlay = overlay, defaults = defaults }
+	)
+
+	pcall(function() Window:SelectTab(1) end)
+	Config.ArmTeleportQueue(entry.id)
+
+	WindUI:Notify({
+		Title = "Newsoyes Hub  •  Survival Games v4.0",
+		Content = "อัปเกรดเป็น Flagship v4.0 (Legit + Human-like Smart Bot) สำเร็จ!",
+		Icon = "crown",
+		Duration = 3.5,
+	})
+end
+
+return SurvivalGames
+
+end
+
 -- >>> MODULE: games/universal
 __NEWSOYES_MODULES['games/universal'] = function()
 -- Newsoyes Hub v3.0 | Universal Hub Module (ใช้ได้ทุกแมพบน Roblox)
 
 local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+local Workspace = game:GetService("Workspace")
+local LocalPlayer = Players.LocalPlayer
 
 local UniversalGame = {}
+
+local function getDefaultState(universalDefaults: { [string]: any }): { [string]: any }
+	local s: { [string]: any } = {
+		aimEnabled = false,
+		aimSticky = true,
+		aimHoldRmb = true,
+		aimToggleKey = "Q",
+		aimMode = "Instant",
+		aimSmooth = 1.0,
+		aimPart = "Head",
+		aimFov = 200,
+		aimMaxDist = 500,
+		aimTeamCheck = true,
+		aimVisCheck = false,
+		aimPrediction = false,
+		aimPredFactor = 0.14,
+		aimShowFov = true,
+		aimTargetNpcs = false,
+	}
+	for k, v in pairs(universalDefaults) do
+		s[k] = v
+	end
+	return s
+end
 
 function UniversalGame.Init(ctx: any)
 	local WindUI = ctx.WindUI
@@ -14085,8 +21432,9 @@ function UniversalGame.Init(ctx: any)
 	local maid = ctx.Maid.new(ctx.LiveState)
 	ctx.SetActiveMaid(maid)
 
+	local defaults = getDefaultState(UF.DEFAULTS)
 	local activeProfile = ctx.RequestedProfile or Config.GetActiveProfileName(entry.id)
-	local state = Config.LoadProfile(entry.id, activeProfile, UF.DEFAULTS)
+	local state = Config.LoadProfile(entry.id, activeProfile, defaults)
 
 	local autoSave = Config.CreateAutoSaver(entry.id, function()
 		return activeProfile
@@ -14210,6 +21558,183 @@ function UniversalGame.Init(ctx: any)
 		end,
 	})
 
+	-- ============================================================
+	--  Universal Aimbot Engine (Works in Any Game)
+	-- ============================================================
+	local fovCircle = maid:AddDrawing("Circle", {
+		Visible = false,
+		Radius = state.aimFov,
+		Thickness = 1.5,
+		Color = Color3.fromRGB(0, 229, 255),
+		Transparency = 0.75,
+		Filled = false,
+		NumSides = 64,
+	})
+
+	local stickyTarget: Model? = nil
+	local aimToggleActive = false
+
+	maid:Connect(UserInputService.InputBegan, function(input: InputObject, gp: boolean)
+		if gp then return end
+		local keyEnum = (Enum.KeyCode :: any)[state.aimToggleKey or "Q"]
+		if keyEnum and input.KeyCode == keyEnum then
+			aimToggleActive = not aimToggleActive
+			if not aimToggleActive then
+				stickyTarget = nil
+			end
+		end
+	end)
+
+	local function isEnemyChar(model: Model): boolean
+		if not model or not model:IsA("Model") then return false end
+		local myChar = LocalPlayer.Character
+		if model == myChar then return false end
+		local hum = model:FindFirstChildOfClass("Humanoid")
+		if not hum or hum.Health <= 0 then return false end
+		local plr = Players:GetPlayerFromCharacter(model)
+		if plr then
+			if state.aimTeamCheck and LocalPlayer.Team ~= nil and plr.Team == LocalPlayer.Team then
+				return false
+			end
+			return true
+		end
+		return state.aimTargetNpcs == true
+	end
+
+	local function getAimPart(model: Model): BasePart?
+		local p = model:FindFirstChild(state.aimPart or "Head")
+		if p and p:IsA("BasePart") then return p end
+		return (model:FindFirstChild("Head") or model:FindFirstChild("UpperTorso") or model:FindFirstChild("Torso") or model:FindFirstChild("HumanoidRootPart")) :: BasePart?
+	end
+
+	local function isTargetVisible(origin: Vector3, part: BasePart, model: Model): boolean
+		local params = RaycastParams.new()
+		params.FilterType = Enum.RaycastFilterType.Exclude
+		local excl = {}
+		if LocalPlayer.Character then table.insert(excl, LocalPlayer.Character) end
+		params.FilterDescendantsInstances = excl
+		local res = Workspace:Raycast(origin, part.Position - origin, params)
+		if not res then return true end
+		return res.Instance:IsDescendantOf(model)
+	end
+
+	local function findBestUniversalTarget(cam: Camera): (Model?, BasePart?)
+		local vp = cam.ViewportSize
+		local center = Vector2.new(vp.X * 0.5, vp.Y * 0.5)
+		local bestModel: Model? = nil
+		local bestPart: BasePart? = nil
+		local bestScore = math.huge
+
+		local candidates: { Model } = {}
+		for _, p in ipairs(Players:GetPlayers()) do
+			if p ~= LocalPlayer and p.Character then
+				table.insert(candidates, p.Character)
+			end
+		end
+		if state.aimTargetNpcs then
+			for _, c in ipairs(Workspace:GetChildren()) do
+				if c:IsA("Model") and c:FindFirstChildOfClass("Humanoid") and not Players:GetPlayerFromCharacter(c) then
+					table.insert(candidates, c)
+				end
+			end
+		end
+
+		for _, model in ipairs(candidates) do
+			if isEnemyChar(model) then
+				local part = getAimPart(model)
+				if part then
+					local dist = (part.Position - cam.CFrame.Position).Magnitude
+					if dist <= state.aimMaxDist then
+						local sp, onScreen = cam:WorldToViewportPoint(part.Position)
+						if onScreen and sp.Z > 0 then
+							local fovDist = (Vector2.new(sp.X, sp.Y) - center).Magnitude
+							if fovDist <= state.aimFov then
+								if not state.aimVisCheck or isTargetVisible(cam.CFrame.Position, part, model) then
+									local score = fovDist + dist * 0.1
+									if score < bestScore then
+										bestScore = score
+										bestModel = model
+										bestPart = part
+									end
+								end
+							end
+						end
+					end
+				end
+			end
+		end
+		return bestModel, bestPart
+	end
+
+	maid:BindRenderStep("Universal_Aimbot", Enum.RenderPriority.Camera.Value + 1, function()
+		local cam = Workspace.CurrentCamera
+		if not cam then return end
+		local vp = cam.ViewportSize
+		if fovCircle then
+			fovCircle.Visible = state.aimEnabled and state.aimShowFov
+			fovCircle.Position = Vector2.new(vp.X * 0.5, vp.Y * 0.5)
+			fovCircle.Radius = state.aimFov
+		end
+
+		if not state.aimEnabled then
+			stickyTarget = nil
+			return
+		end
+
+		local rmbDown = UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton2)
+		local engaged = aimToggleActive or (not state.aimHoldRmb) or rmbDown
+		if not engaged then
+			stickyTarget = nil
+			return
+		end
+
+		local part: BasePart? = nil
+		if state.aimSticky and stickyTarget and stickyTarget.Parent and isEnemyChar(stickyTarget) then
+			local spPart = getAimPart(stickyTarget)
+			if spPart and (spPart.Position - cam.CFrame.Position).Magnitude <= state.aimMaxDist then
+				part = spPart
+			else
+				stickyTarget = nil
+			end
+		end
+
+		if not part then
+			local foundModel, foundPart = findBestUniversalTarget(cam)
+			stickyTarget = foundModel
+			part = foundPart
+		end
+
+		if part then
+			local aimPos = part.Position
+			if state.aimPrediction then
+				aimPos = aimPos + (part.AssemblyLinearVelocity * (state.aimPredFactor or 0.14))
+			end
+			local targetCf = CFrame.lookAt(cam.CFrame.Position, aimPos)
+			if state.aimMode == "Instant" or state.aimSmooth >= 0.99 then
+				cam.CFrame = targetCf
+			else
+				cam.CFrame = cam.CFrame:Lerp(targetCf, math.clamp(state.aimSmooth, 0.05, 1))
+			end
+		end
+	end)
+
+	-- Aimbot Tab (First Tab in Universal Hub)
+	local AimTab = Window:Tab({ Title = "Aimbot", Icon = "crosshair" })
+	AimTab:Section({ Title = "Universal Hard / Smooth Aimbot" })
+	AimTab:Toggle({ Title = "Enable Aimbot", Icon = "crosshair", Value = state.aimEnabled, Callback = function(v: boolean) state.aimEnabled = v autoSave() end })
+	AimTab:Toggle({ Title = "Sticky Lock (Stay Locked Until Dead)", Icon = "lock", Value = state.aimSticky, Callback = function(v: boolean) state.aimSticky = v autoSave() end })
+	AimTab:Toggle({ Title = "Hold Right-Click (or Press Q to Toggle)", Icon = "mouse-pointer", Value = state.aimHoldRmb, Callback = function(v: boolean) state.aimHoldRmb = v autoSave() end })
+	AimTab:Dropdown({ Title = "Aim Mode", Values = { "Instant", "Smooth" }, Value = state.aimMode, Callback = function(v: string) state.aimMode = v autoSave() end })
+	AimTab:Dropdown({ Title = "Target Part", Values = { "Head", "UpperTorso", "HumanoidRootPart" }, Value = state.aimPart, Callback = function(v: string) state.aimPart = v autoSave() end })
+	AimTab:Slider({ Title = "Smoothness (1.0 = Hard Lock)", Step = 0.02, Value = { Min = 0.05, Max = 1.0, Default = state.aimSmooth }, Callback = function(v: number) state.aimSmooth = v autoSave() end })
+	AimTab:Slider({ Title = "FOV Radius", Step = 5, Value = { Min = 40, Max = 500, Default = state.aimFov }, Callback = function(v: number) state.aimFov = v autoSave() end })
+	AimTab:Slider({ Title = "Max Distance", Step = 25, Value = { Min = 50, Max = 1500, Default = state.aimMaxDist }, Callback = function(v: number) state.aimMaxDist = v autoSave() end })
+	AimTab:Toggle({ Title = "Show FOV Circle", Icon = "circle", Value = state.aimShowFov, Callback = function(v: boolean) state.aimShowFov = v autoSave() end })
+	AimTab:Toggle({ Title = "Team Check", Icon = "shield", Value = state.aimTeamCheck, Callback = function(v: boolean) state.aimTeamCheck = v autoSave() end })
+	AimTab:Toggle({ Title = "Visibility Check (Wall Check)", Icon = "eye", Value = state.aimVisCheck, Callback = function(v: boolean) state.aimVisCheck = v autoSave() end })
+	AimTab:Toggle({ Title = "Velocity Prediction", Icon = "target", Value = state.aimPrediction, Callback = function(v: boolean) state.aimPrediction = v autoSave() end })
+	AimTab:Toggle({ Title = "Also Target NPCs / Bots", Icon = "bot", Value = state.aimTargetNpcs, Callback = function(v: boolean) state.aimTargetNpcs = v autoSave() end })
+
 	UF.BuildPlayerAndUtilityTabs(ctx, Window, state, engine, autoSave, true)
 
 	UF.BuildSharedFooterTabs(
@@ -14228,7 +21753,7 @@ function UniversalGame.Init(ctx: any)
 		end,
 		{
 			overlay = overlay,
-			defaults = UF.DEFAULTS,
+			defaults = defaults,
 			companion = companion,
 		}
 	)
@@ -18283,5 +25808,5 @@ else
 	end
 end
 
-print("[Newsoyes Hub v" .. tostring(Themes.VERSION or "3.8.0") .. "] โหลดสำเร็จโดย Team Newsoyes!")
+print("[Newsoyes Hub v" .. tostring(Themes.VERSION or "3.9.0") .. "] โหลดสำเร็จโดย Team Newsoyes!")
 

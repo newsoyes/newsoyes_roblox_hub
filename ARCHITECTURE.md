@@ -11,7 +11,8 @@ sctip_roblox/
 ├── build.py                # Bundler: รวม core/* + games/* + loader.luau -> dist/NewsoyesHub.luau + manifest.json + ซิงก์เข้า Real
 ├── new_game.py             # CLI สร้างโมดูลเกมใหม่ใน games/ และลงทะเบียนใน core/registry.luau
 ├── loader.luau             # Entrypoint หลัก (Lifecycle, Double-boot guard, WindUI loader, ctx, LaunchGame)
-├── cloud_loader.luau       # ตัวโหลด 1 บรรทัดสำหรับ GitHub Cloud Auto-Updater
+├── l.lua                   # ตัวรันสั้น 1 บรรทัด Smart-SHA Cloud Loader (ไม่ติดแคช CDN 5 นาที)
+├── cloud_loader.luau       # ตัวโหลด GitHub Cloud Auto-Updater (ระบบ Smart-SHA เดียวกับ l.lua)
 ├── manifest.json           # ข้อมูลเวอร์ชัน + รายชื่อเกมที่ build.py สร้างให้อัตโนมัติ
 ├── README.md               # คู่มือใช้งานเร็ว (Quick Start)
 ├── ARCHITECTURE.md         # เอกสารสถาปัตยกรรมฉบับสมบูรณ์ (ไฟล์นี้)
@@ -27,8 +28,12 @@ sctip_roblox/
 │   ├── universal_features.luau # Movement, Visuals, Server, Config/Profiles, Switch Game, Unload
 │   └── launcher.luau           # หน้าเลือกเกม (Detected Card + Quick Launch Buttons + Search/Dropdown)
 ├── games/                  # โมดูลเฉพาะแต่ละเกม (ต้อง return { Init = function(ctx) ... end })
+│   ├── dropzone_br.luau        # Dropzone Battle Royale (Universe 10769850944: Lobby/KOBALT/Deathmatch)
 │   ├── operation_zday.luau     # Operation Z-Day (Universe 10774046818)
 │   ├── voxel_wars.luau         # Voxel Wars (Universe 10773416193, Place 78884249003161)
+│   ├── fbi_raid_defense.luau   # FBI Raid Defense (Universe 10777898685)
+│   ├── survival_games.luau     # Survival Games (Universe 10777148863)
+│   ├── spin_and_hide.luau      # Spin and Hide (Universe 10775439496)
 │   └── universal.luau          # Universal Hub (Fallback สำหรับทุกแมพ)
 ├── dashboard/              # Local Companion + Real-time HTTP Server
 │   ├── server.py               # Pure Python asyncio HTTP + WebSocket (Port 8765) + /loader + /manifest.json
@@ -86,12 +91,11 @@ sctip_roblox/
   loadstring(readfile("NewsoyesHub/autoload_bundle.luau"))()
   ```
 
-### B) GitHub Cloud Loader (`cloud_loader.luau`)
-ตั้งค่าชี้ไปที่ `https://raw.githubusercontent.com/newsoyes/newsoyes_roblox_hub/main` แล้ว ใช้คำสั่ง 1 บรรทัด:
+### B) GitHub Short Cloud Loader (`l.lua` & `cloud_loader.luau`)
+ตั้งค่าชี้ไปที่ `newsoyes/newsoyes_roblox_hub` ใช้ระบบ **Smart SHA Cache-Buster** (เช็ก commit SHA ล่าสุดผ่าน GitHub Git Ref API แล้วดึง `dist/NewsoyesHub.luau` ตาม SHA นั้นทันที ไม่ติดแคช 5 นาที พร้อมแคชลงเครื่อง):
 ```lua
-loadstring(game:HttpGet("https://raw.githubusercontent.com/newsoyes/newsoyes_roblox_hub/main/cloud_loader.luau"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/newsoyes/newsoyes_roblox_hub/main/l.lua"))()
 ```
-*(หากยังไม่ได้อัปเดตไฟล์ขึ้น GitHub ให้ใช้ `http://127.0.0.1:8765/loader` หรือ `readfile("NewsoyesHub/autoload_bundle.luau")` ในเครื่องแทน)*
 
 ---
 
@@ -126,3 +130,11 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/newsoyes/newsoyes_rob
 - **Honeypot Remotes (ห้ามยิงเด็ดขาด!):**
   - `Voxel.Remotes`: `applydamage`, `hitplayer`, `setwalkspeed`, `teleportplayer`, `togglegod`, `refillammo`, `spawncar`, `espupdate`, `aimassisttarget`, `playerpositions`, `getenemydata`
   - `Game.Remotes`: `grantscrap`, `adminpanel`, `addxp`, `setplayerlevel`, `unlockall`, `redeemcode`, `CheatFlag`
+
+### Dropzone Battle Royale (`games/dropzone_br.luau`) Ground Truth
+- **Universe / Places:** `universeId = 10769850944`, `Lobby = 97410220632721`, `KOBALT = 116409709288055`, `Deathmatch = 120106997279538`
+- **Entities (`Workspace.Live`):** ทั้งคนและบอทอยู่ใน `Workspace.Live` แยกด้วย `IsBot`, `TeamId`, `Eliminated`, `Knocked`, `Deploy`, `HelmetLevel`, `VestLevel`, `Equipped`
+- **Camera & Ballistics:** `CameraClientService.setViewAngles(yawDeg, pitchDeg)` ใช้หน่วยองศาตรงกับ `atan2(-look.X, -look.Z)` และ `asin(look.Y)`; `WeaponClientService.fireOne()` ยกวิถีตาม `WeaponStats.zeroAngle(stats, zeroing)` อัตโนมัติ (Gravity = `27.25`, `MetersPerStud = 0.36`) จึงต้องหักล้าง `zeroAngle` ออกเมื่อคำนวณเผื่อกระสุนตก
+- **Safe Recoil/Spread/Input:** คุมแรงดีดผ่าน `maid:Override` บน `CameraClientService.addRecoil/kick/shake` + `VehicleClientService.addRecoil`, คุมความบานผ่าน `WeaponStats.spreadOf`, ยิงอัตโนมัติผ่าน `InputClientService.trigger("Fire", "Begin"|"End")`
+- **Honeypot Remotes (ห้ามยิงเด็ดขาด!):**
+  - `ReplicatedStorage.Shared.AdminTools` (`Utilities.Net.Remotes`): `AdminCommand`, `GiveItem`, `AddCurrency`, `SetPlayerStat`, `DevSpawnVehicle`, `KillPlayer`, `GetAdminKey`

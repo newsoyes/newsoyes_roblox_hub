@@ -349,4 +349,4 @@ else
 	end
 end
 
-print("[Newsoyes Hub v" .. tostring(Themes.VERSION or "3.8.0") .. "] โหลดสำเร็จโดย Team Newsoyes!")
+print("[Newsoyes Hub v" .. tostring(Themes.VERSION or "3.9.0") .. "] โหลดสำเร็จโดย Team Newsoyes!")

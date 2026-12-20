@@ -1,71 +1,106 @@
 -- ============================================================
---  Newsoyes Hub | 1-Line GitHub Cloud Auto-Updater Loader
+--  Newsoyes Hub | GitHub Cloud Auto-Updater Loader (Smart SHA)
 --  Team: Newsoyes
---  วิธีใช้เมื่อคุณอัปโหลดโฟลเดอร์นี้ขึ้น GitHub:
---    1. แก้ GITHUB_REPO เป็น "<ชื่อบัญชี>/<ชื่อรีโป>" เช่น "newsoyes/newsoyes-hub"
---    2. แจกคำสั่งเดียวนี้ให้ทีมใช้ได้ตลอดชีพ:
---       loadstring(game:HttpGet("https://raw.githubusercontent.com/<user>/<repo>/main/cloud_loader.luau"))()
---    3. ทุกครั้งที่คุณเพิ่มเกมที่ 2..100+ แล้วรัน python build.py + git push
---       ผู้ใช้ทุกคนจะได้เวอร์ชันใหม่ + แจ้งเตือน Changelog ทันทีโดยไม่ต้องแก้สคริปต์!
+--  แนะนำใช้ลิงก์สั้นกว่าเดิม:
+--    loadstring(game:HttpGet("https://raw.githubusercontent.com/newsoyes/newsoyes_roblox_hub/main/l.lua"))()
 -- ============================================================
 
-local GITHUB_REPO = "newsoyes/newsoyes_roblox_hub"
-local GITHUB_BRANCH = "main"
+local REPO = "newsoyes/newsoyes_roblox_hub"
+local BRANCH = "main"
 
 local HttpService = game:GetService("HttpService")
-local BASE_URL = string.format("https://raw.githubusercontent.com/%s/%s", GITHUB_REPO, GITHUB_BRANCH)
-local MANIFEST_URL = BASE_URL .. "/manifest.json"
-local BUNDLE_URL = BASE_URL .. "/dist/NewsoyesHub.luau"
-local CACHE_VERSION_FILE = "NewsoyesHub/last_seen_version.txt"
+local CACHE_DIR = "NewsoyesHub"
+local BUNDLE_FILE = CACHE_DIR .. "/autoload_bundle.luau"
+local SHA_FILE = CACHE_DIR .. "/last_seen_sha.txt"
+local VER_FILE = CACHE_DIR .. "/last_seen_version.txt"
 
-if GITHUB_REPO == "YOUR_GITHUB_USER/YOUR_REPO_NAME" then
-	warn("[Newsoyes Cloud] กรุณาแก้ค่า GITHUB_REPO ใน cloud_loader.luau ก่อนใช้งานแบบออนไลน์ (ตอนนี้สามารถรัน dist/NewsoyesHub.luau ในเครื่องได้ทันที)")
-	return
+local canFS = type(isfile) == "function" and type(readfile) == "function" and type(writefile) == "function"
+local forceRefresh = type(getgenv) == "function" and getgenv().__NewsoyesForceRefresh == true
+if forceRefresh and type(getgenv) == "function" then
+	getgenv().__NewsoyesForceRefresh = nil
 end
 
--- 1) ดึง manifest.json เพื่อตรวจสอบเวอร์ชันล่าสุดและจำนวนเกมทั้งหมด
-local okManifest, rawManifest = pcall(function()
-	return game:HttpGet(MANIFEST_URL)
-end)
+local function ensureDir()
+	if type(isfolder) == "function" and type(makefolder) == "function" and not isfolder(CACHE_DIR) then
+		pcall(makefolder, CACHE_DIR)
+	end
+end
 
-local latestVersion = "unknown"
-local gamesCount = 0
-if okManifest and type(rawManifest) == "string" then
-	local decOk, manifest = pcall(function()
-		return HttpService:JSONDecode(rawManifest)
+local function httpGet(url: string): (boolean, string)
+	local ok, res = pcall(function()
+		return game:HttpGet(url)
 	end)
-	if decOk and type(manifest) == "table" then
-		latestVersion = tostring(manifest.version or "unknown")
-		if type(manifest.games) == "table" then
-			gamesCount = #manifest.games
-		end
-		-- เช็กว่าเพิ่งอัปเดตเวอร์ชันใหม่หรือไม่
-		if type(isfile) == "function" and type(readfile) == "function" and type(writefile) == "function" then
-			local prev = if isfile(CACHE_VERSION_FILE) then readfile(CACHE_VERSION_FILE) else ""
-			if prev ~= latestVersion then
-				pcall(writefile, CACHE_VERSION_FILE, latestVersion)
-				print(string.format("[Newsoyes Cloud] อัปเดตเป็นเวอร์ชัน v%s (%d เกม) แล้ว!", latestVersion, gamesCount))
+	if ok and type(res) == "string" and #res > 0 then
+		return true, res
+	end
+	return false, tostring(res)
+end
+
+local latestSha: string? = nil
+local okRef, rawRef = httpGet(string.format("https://api.github.com/repos/%s/git/ref/heads/%s?t=%d", REPO, BRANCH, os.time()))
+if okRef then
+	local okDec, data = pcall(HttpService.JSONDecode, HttpService, rawRef)
+	if okDec and type(data) == "table" and type(data.object) == "table" and type(data.object.sha) == "string" and #data.object.sha >= 7 then
+		latestSha = data.object.sha
+	end
+end
+
+local bundleSrc: string? = nil
+local cachedSha = (canFS and isfile(SHA_FILE)) and readfile(SHA_FILE) or ""
+if not forceRefresh and latestSha and cachedSha == latestSha and canFS and isfile(BUNDLE_FILE) then
+	local cached = readfile(BUNDLE_FILE)
+	if type(cached) == "string" and #cached > 1000 then
+		bundleSrc = cached
+		print(string.format("[Newsoyes Cloud] ใช้แคชล่าสุดตรง GitHub [%s] (เปิดทันที)", string.sub(latestSha, 1, 7)))
+	end
+end
+
+if not bundleSrc then
+	local ref = latestSha or BRANCH
+	local base = string.format("https://raw.githubusercontent.com/%s/%s", REPO, ref)
+	local bust = latestSha and "" or ("?t=" .. tostring(os.time()))
+
+	local okBundle, fetched = httpGet(base .. "/dist/NewsoyesHub.luau" .. bust)
+	if okBundle and #fetched > 1000 then
+		bundleSrc = fetched
+
+		local latestVer = "latest"
+		local gamesCount = 0
+		local okMan, rawMan = httpGet(base .. "/manifest.json" .. bust)
+		if okMan then
+			local okJ, man = pcall(HttpService.JSONDecode, HttpService, rawMan)
+			if okJ and type(man) == "table" then
+				latestVer = tostring(man.version or "latest")
+				if type(man.games) == "table" then
+					gamesCount = #man.games
+				end
 			end
+		end
+
+		if canFS then
+			pcall(function()
+				ensureDir()
+				writefile(BUNDLE_FILE, fetched)
+				if latestSha then
+					writefile(SHA_FILE, latestSha)
+				end
+				writefile(VER_FILE, latestVer)
+			end)
+		end
+
+		local shaTag = latestSha and string.sub(latestSha, 1, 7) or "main"
+		print(string.format("[Newsoyes Cloud] โหลดเวอร์ชันล่าสุด v%s (%d เกม) [%s] สำเร็จ!", latestVer, gamesCount, shaTag))
+	elseif canFS and isfile(BUNDLE_FILE) then
+		local fallback = readfile(BUNDLE_FILE)
+		if type(fallback) == "string" and #fallback > 1000 then
+			bundleSrc = fallback
+			warn("[Newsoyes Cloud] ดาวน์โหลดจาก GitHub ไม่สำเร็จ — ใช้ไฟล์แคชในเครื่องแทน")
 		end
 	end
 end
 
--- 2) โหลดและรัน dist/NewsoyesHub.luau เวอร์ชันล่าสุด + แคชไว้สำหรับ queue_on_teleport
-local okBundle, bundleSrc = pcall(function()
-	return game:HttpGet(BUNDLE_URL)
-end)
-
-if not okBundle or type(bundleSrc) ~= "string" or #bundleSrc < 100 then
-	error("[Newsoyes Cloud] ไม่สามารถดาวน์โหลด NewsoyesHub.luau ได้: " .. tostring(bundleSrc))
-end
-
-if type(writefile) == "function" then
-	pcall(function()
-		if type(isfolder) == "function" and type(makefolder) == "function" and not isfolder("NewsoyesHub") then
-			makefolder("NewsoyesHub")
-		end
-		writefile("NewsoyesHub/autoload_bundle.luau", bundleSrc)
-	end)
+if not bundleSrc then
+	error("[Newsoyes Cloud] ไม่สามารถโหลด NewsoyesHub.luau จาก GitHub หรือแคชในเครื่องได้")
 end
 
 local fn, compileErr = loadstring(bundleSrc, "@NewsoyesHub_Cloud")

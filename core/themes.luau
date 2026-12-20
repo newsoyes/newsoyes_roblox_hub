@@ -2,7 +2,7 @@
 
 local Themes = {}
 
-Themes.VERSION = "3.8.0"
+Themes.VERSION = "3.9.0"
 
 Themes.CUSTOM_THEMES = {
 	{
@@ -80,7 +80,17 @@ Themes.LIST = {
 	"Light",
 }
 
-Themes.CHANGELOG = [[v3.8.0 — Implant Reforge AI, Xmas Tree Daily Gift, Live Mythic Crate Decoder, Meta Loadout & 100% Error-Check (Team Newsoyes)
+Themes.CHANGELOG = [[v3.9.0 — Dropzone Battle Royale (KOBALT/Deathmatch/Lobby), 7-Game Hub & Instant Smart-SHA Short Loader (Team Newsoyes)
+• เพิ่มเกมใหม่ Dropzone Battle Royale (Universe 10769850944 — รองรับครบทั้ง Lobby, KOBALT และ Deathmatch WAREHOUSE) แบบ AC-Safe Full Suite:
+  - Camera Aim Lock ผ่าน CameraClientService จริง + คำนวณ Ballistics (แรงโน้มถ่วง, แรงต้านอากาศ, หักล้างระยะ Zeroing อัตโนมัติ, ดักหน้าความเร็วเป้าหมาย) พร้อม Wall Check, Sticky Lock, FOV Circle และตัวกรองคน/บอท/คนล้ม/ร่มชูชีพ
+  - Recoil & Camera Kick/Shake Control (0-100%) + Bullet Spread Control (0-100%) + Auto Hold Breath + Auto Reload + Triggerbot / Auto-Fire ผ่าน InputClientService จริง
+  - Player & Bot ESP (กรอบ 8 มุม, HP Bar, ปืนที่ถือ, ระดับหมวก/เกราะ H/V, Skeleton, Tracers, Highlight Chams จำกัด 18 ตัวกันเกินลิมิต) + 2D Tactical Radar
+  - World & Event ESP: Supply Airdrops / Death Crates, Vehicles (HP/น้ำมัน), High-Tier Loot Filter, Christmas Socks, Recall Uplink Towers, Grenade Danger และ Safe Zone / Red Barrage Alert
+  - Anti-Cheat Safe Automation: Smart Auto-Loot (เฉพาะระยะเอื้อมจริงผ่าน LootClientService), Auto-Heal / Auto-Boost, Auto-Open Doors, Clear Scope Vignette, No-Fog, No Zone Blur และ Lobby Auto-Queue (หลีกเลี่ยง Honeypot Remotes ทั้งหมด)
+• เพิ่มไฟล์รันสั้น 1 บรรทัด l.lua (และอัปเกรด cloud_loader.luau) ด้วยระบบ Smart SHA Cache-Buster: เช็ก commit SHA ล่าสุดผ่าน GitHub Git Ref API (354 bytes) แล้วดึง dist/NewsoyesHub.luau ตาม SHA นั้นทันทีแบบไม่ติดแคช 5 นาทีของ GitHub Raw CDN พร้อมแคชลงเครื่อง (เปิดทันทีหาก SHA ไม่เปลี่ยน + Fallback ออฟไลน์)
+• รวมครบทั้งหมด 7 โมดูลบน GitHub: Operation Z-Day, Voxel Wars, FBI Raid Defense, Survival Games, Spin and Hide, Dropzone Battle Royale และ Universal Hub
+
+v3.8.0 — Implant Reforge AI, Xmas Tree Daily Gift, Live Mythic Crate Decoder, Meta Loadout & 100% Error-Check (Team Newsoyes)
 • เพิ่มระบบ Smart Implant Reforge Engine: จัดการข้อเสนอ Reforge ที่ค้างอยู่ (Auto-Resolve Offer) เลือกผลลัพธ์ที่ได้คะแนนสูงสุดระหว่างค่าเดิม/Roll 1/Roll 2 อัตโนมัติ พร้อมปุ่ม Reforge แถวที่อ่อนที่สุดของ Slot 1 / Slot 2 ในคลิกเดียว (เช็กกฎ canForge และราคา Credits จริง) และแสดง Top-5 อันดับ Implant ในกระเป๋าบนแดชบอร์ดสด
 • เพิ่มระบบ Auto-Claim ของขวัญต้นคริสต์มาสประจำวัน (Christmas Tree Daily Gift: +50 Slay Bells & +5,000 Credits ฟรีทุกวันใน HQ) + ปุ่มวาร์ปไปต้นคริสต์มาส + Auto-Claim รางวัล Favorite (+1 Mutagen Vault & +2,500 Credits) + ตารางติดตาม Event Quests รายข้อแบบสด (รวมตรวจจับเควสยิม Curls ของอีเวนต์ในโหมด Auto-Quest)
 • เพิ่มตัวติดตาม Double Weekend (2x Strength / 2x XP) บนแดชบอร์ด Gym + ปุ่ม "จัดชุดปืนแรงสุดอัตโนมัติ (Equip Best Primary & Pistol)" จากคลัง Arsenal จริง + ปุ่ม System Self-Diagnostics ตรวจสอบ Remote/Module/Bridge/Executor แบบละเอียดในคลิกเดียว
