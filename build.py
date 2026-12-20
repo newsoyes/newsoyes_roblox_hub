@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent
 DIST_DIR = ROOT / "dist"
 OUT_FILE = DIST_DIR / "NewsoyesHub.luau"
 MANIFEST_FILE = ROOT / "manifest.json"
-VERSION = "3.9.0"
+VERSION = "3.10.0"
 
 CORE_ORDER = [
     "core/maid",

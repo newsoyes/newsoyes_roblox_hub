@@ -1,5 +1,5 @@
 -- ============================================================
---  Newsoyes Hub | Dropzone Battle Royale (KOBALT / Deathmatch / Lobby)
+--  Newsoyes Hub v3.10.0 | Dropzone Battle Royale (KOBALT / Deathmatch / Lobby)
 --  Team: Newsoyes
 --  Universe: 10769850944
 --  Places: 97410220632721 (Lobby), 116409709288055 (KOBALT), 120106997279538 (Deathmatch)
@@ -9,7 +9,6 @@
 local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
@@ -23,10 +22,134 @@ local DEFAULT_GRAVITY = 27.25
 local MAX_ESP_SLOTS = 48
 local MAX_WORLD_SLOTS = 48
 local MAX_CHAM_HIGHLIGHTS = 18
+local RADAR_ZONE_SEGMENTS = 24
 
 local function ensureIdentity()
 	if type(setthreadidentity) == "function" then
 		pcall(setthreadidentity, 8)
+	end
+end
+
+-- ============================================================
+--  ESP Color Palettes (Including Snow-Contrast for KOBALT!)
+-- ============================================================
+local ESP_PALETTES: { [string]: { player: Color3, bot: Color3, team: Color3, lock: Color3, driver: Color3, knocked: Color3, fov: Color3 } } = {
+	["Snow Contrast"] = {
+		player = Color3.fromRGB(220, 20, 60),
+		bot = Color3.fromRGB(234, 88, 12),
+		team = Color3.fromRGB(16, 185, 129),
+		lock = Color3.fromRGB(0, 180, 255),
+		driver = Color3.fromRGB(168, 0, 255),
+		knocked = Color3.fromRGB(202, 138, 4),
+		fov = Color3.fromRGB(0, 180, 255),
+	},
+	["Cyber Neon"] = {
+		player = Color3.fromRGB(255, 59, 92),
+		bot = Color3.fromRGB(251, 146, 60),
+		team = Color3.fromRGB(52, 211, 153),
+		lock = Color3.fromRGB(0, 229, 255),
+		driver = Color3.fromRGB(217, 70, 239),
+		knocked = Color3.fromRGB(250, 204, 21),
+		fov = Color3.fromRGB(0, 229, 255),
+	},
+	["Tactical Military"] = {
+		player = Color3.fromRGB(239, 68, 68),
+		bot = Color3.fromRGB(245, 158, 11),
+		team = Color3.fromRGB(132, 204, 22),
+		lock = Color3.fromRGB(250, 204, 21),
+		driver = Color3.fromRGB(249, 115, 22),
+		knocked = Color3.fromRGB(163, 163, 163),
+		fov = Color3.fromRGB(250, 204, 21),
+	},
+	["Stealth Minimal"] = {
+		player = Color3.fromRGB(244, 114, 182),
+		bot = Color3.fromRGB(253, 186, 116),
+		team = Color3.fromRGB(110, 231, 183),
+		lock = Color3.fromRGB(125, 211, 252),
+		driver = Color3.fromRGB(196, 181, 253),
+		knocked = Color3.fromRGB(203, 213, 225),
+		fov = Color3.fromRGB(148, 163, 184),
+	},
+}
+
+-- ============================================================
+--  Weapon Meta Tier Table (All 29 Guns Verified from WeaponConfig)
+-- ============================================================
+local WEAPON_META: { [string]: { class: string, tier: number, slot: string } } = {
+	-- Assault Rifles & LMG
+	Groza     = { class = "AR",  tier = 100, slot = "Primary" },
+	AUG       = { class = "AR",  tier = 96,  slot = "Primary" },
+	M249      = { class = "LMG", tier = 95,  slot = "Primary" },
+	HK416     = { class = "AR",  tier = 94,  slot = "Primary" },
+	BerylM762 = { class = "AR",  tier = 92,  slot = "Primary" },
+	AKM       = { class = "AR",  tier = 88,  slot = "Primary" },
+	SCARL     = { class = "AR",  tier = 86,  slot = "Primary" },
+	M16A4     = { class = "AR",  tier = 74,  slot = "Primary" },
+	-- Snipers & DMRs
+	AWM       = { class = "SR",  tier = 100, slot = "Primary" },
+	Mk14      = { class = "DMR", tier = 96,  slot = "Primary" },
+	M24       = { class = "SR",  tier = 90,  slot = "Primary" },
+	SLR       = { class = "DMR", tier = 86,  slot = "Primary" },
+	Kar98k    = { class = "SR",  tier = 84,  slot = "Primary" },
+	SKS       = { class = "DMR", tier = 80,  slot = "Primary" },
+	Mini14    = { class = "DMR", tier = 78,  slot = "Primary" },
+	VSS       = { class = "DMR", tier = 72,  slot = "Primary" },
+	-- SMGs
+	Vector    = { class = "SMG", tier = 78,  slot = "Primary" },
+	UMP45     = { class = "SMG", tier = 74,  slot = "Primary" },
+	Tommy     = { class = "SMG", tier = 68,  slot = "Primary" },
+	MicroUZI  = { class = "SMG", tier = 64,  slot = "Primary" },
+	-- Shotguns
+	DBS       = { class = "SG",  tier = 62,  slot = "Primary" },
+	S12K      = { class = "SG",  tier = 58,  slot = "Primary" },
+	S686      = { class = "SG",  tier = 52,  slot = "Primary" },
+	S1897     = { class = "SG",  tier = 50,  slot = "Primary" },
+	-- Pistols
+	FlareGun  = { class = "Pistol", tier = 99, slot = "Pistol" },
+	P18C      = { class = "Pistol", tier = 75, slot = "Pistol" },
+	R1895     = { class = "Pistol", tier = 62, slot = "Pistol" },
+	P92       = { class = "Pistol", tier = 55, slot = "Pistol" },
+	-- Special
+	Crossbow  = { class = "Special", tier = 40, slot = "Primary" },
+}
+
+local function weaponRoleScore(weaponId: string, combo: string, targetSlot: string): number
+	local info = WEAPON_META[weaponId]
+	if not info then
+		return 30
+	end
+	if info.slot == "Pistol" then
+		return targetSlot == "Pistol" and info.tier or -1
+	end
+	if targetSlot == "Pistol" then
+		return -1
+	end
+	local base = info.tier
+	if combo == "AR + Sniper/DMR" then
+		if targetSlot == "Primary1" then
+			if info.class == "AR" or info.class == "LMG" then return base + 60 end
+			if info.class == "SMG" then return base + 25 end
+			return base
+		else
+			if info.class == "SR" or info.class == "DMR" then return base + 60 end
+			if info.class == "AR" or info.class == "LMG" then return base + 15 end
+			return base
+		end
+	elseif combo == "Double AR" then
+		if info.class == "AR" or info.class == "LMG" then return base + 60 end
+		if info.class == "DMR" or info.class == "SMG" then return base + 20 end
+		return base
+	elseif combo == "AR + SMG" then
+		if targetSlot == "Primary1" then
+			if info.class == "AR" or info.class == "LMG" then return base + 60 end
+			return base
+		else
+			if info.class == "SMG" then return base + 60 end
+			if info.class == "SG" then return base + 20 end
+			return base
+		end
+	else
+		return base
 	end
 end
 
@@ -37,10 +160,10 @@ local function getDefaultState(universalDefaults: { [string]: any }): { [string]
 		aimTriggerMode = "Hold RMB",
 		aimToggleKey = "Q",
 		aimPart = "Head",
-		aimSmooth = 0.30,
+		aimSmooth = 0.32,
 		aimSticky = true,
-		aimFov = 180,
-		aimMaxDist = 450,
+		aimFov = 185,
+		aimMaxDist = 480,
 		aimVisCheck = true,
 		aimBallistics = true,
 		aimLeadScale = 1.0,
@@ -48,22 +171,32 @@ local function getDefaultState(universalDefaults: { [string]: any }): { [string]
 		aimTargetBots = true,
 		aimIgnoreKnocked = true,
 		aimIgnoreParachute = false,
+		-- Vehicle Aim Lock
+		aimLockVehicles = true,
+		aimPrioritizeDrivers = false,
+		aimDriversOnlyInVeh = false,
 		showFovCircle = true,
+		targetHud = true,
+		lockLine = true,
 
 		-- Gun Control & Triggerbot
 		recoilControl = true,
 		recoilReduction = 85,
 		spreadControl = true,
 		spreadReduction = 75,
+		noSway = true,
+		autoFullAuto = true,
 		autoHoldBreath = true,
+		autoReload = true,
+		autoSwapOnEmpty = true,
 		triggerbot = false,
 		triggerMaxDist = 180,
 		triggerDelayMs = 35,
 		autoFireOnLock = false,
-		autoReload = true,
 
-		-- Player & Bot ESP / Radar
+		-- Player & Bot ESP / Radar / Tactical HUD
 		espEnabled = true,
+		espPalette = "Snow Contrast",
 		espMaxDist = 500,
 		espShowPlayers = true,
 		espShowBots = true,
@@ -75,9 +208,14 @@ local function getDefaultState(universalDefaults: { [string]: any }): { [string]
 		espHealth = true,
 		espTracers = false,
 		espChams = false,
+		threatWarning = true,
+		threatProximityDist = 35,
+		hitCounterHud = true,
 		radarEnabled = true,
-		radarSize = 150,
+		radarSize = 155,
 		radarRange = 250,
+		radarShowZone = true,
+		radarShowVehicles = true,
 
 		-- World & Loot ESP
 		espCrates = true,
@@ -90,14 +228,22 @@ local function getDefaultState(universalDefaults: { [string]: any }): { [string]
 		espZoneInfo = true,
 		espGrenades = true,
 
-		-- Automation & QoL (Anti-Cheat Safe)
+		-- Smart Auto-Loot (Weapons, Attachments, Crates, Gear)
 		autoLoot = true,
 		autoLootUpgradesOnly = true,
+		autoLootWeapons = true,
+		autoLootWeaponCombo = "AR + Sniper/DMR",
+		autoLootAttachments = true,
+		autoLootCrates = true,
+
+		-- Survival, Team & QoL (Anti-Cheat Safe)
 		autoHeal = true,
 		autoHealThreshold = 65,
 		autoBoost = false,
 		autoBoostThreshold = 35,
 		autoOpenDoors = true,
+		autoRevive = true,
+		autoRefuel = true,
 		clearScope = false,
 		noFog = false,
 		noZoneBlur = true,
@@ -109,7 +255,6 @@ local function getDefaultState(universalDefaults: { [string]: any }): { [string]
 	return s
 end
 
--- Safe lazy module resolver under ReplicatedStorage.RELOCATED_MODULES
 local function findPath(root: Instance?, segments: { string }): Instance?
 	local cur: Instance? = root
 	for _, seg in ipairs(segments) do
@@ -135,45 +280,23 @@ local function safeRequire(root: Instance?, segments: { string }): any
 end
 
 local HIGH_TIER_IDS: { [string]: boolean } = {
-	Helmet2 = true,
-	Helmet3 = true,
-	Vest2 = true,
-	Vest3 = true,
-	Backpack2 = true,
-	Backpack3 = true,
-	MedKit = true,
-	FirstAid = true,
-	Adrenaline = true,
-	Painkiller = true,
-	Frag = true,
-	AWM = true,
-	M24 = true,
-	Kar98k = true,
-	Mk14 = true,
-	Groza = true,
-	AUG = true,
-	M249 = true,
-	HK416 = true,
-	M416 = true,
-	AKM = true,
-	BerylM762 = true,
-	SCARL = true,
-	Vector = true,
-	SKS = true,
-	Mini14 = true,
-	SLR = true,
-	VSS = true,
-	FlareGun = true,
+	Helmet2 = true, Helmet3 = true,
+	Vest2 = true, Vest3 = true,
+	Backpack2 = true, Backpack3 = true,
+	MedKit = true, FirstAid = true, Adrenaline = true, Painkiller = true,
+	Frag = true, FlareGun = true,
+	AWM = true, M24 = true, Kar98k = true, Mk14 = true,
+	Groza = true, AUG = true, M249 = true, HK416 = true,
+	AKM = true, BerylM762 = true, SCARL = true, Vector = true,
+	SKS = true, Mini14 = true, SLR = true, VSS = true,
 }
 
 local function isHighTierItem(itemId: string, cat: string, isWeapon: boolean): boolean
 	if HIGH_TIER_IDS[itemId] then
 		return true
 	end
-	if string.find(itemId, "3", 1, true) and (cat == "Helmet" or cat == "Vest" or cat == "Backpack") then
-		return true
-	end
-	if string.find(itemId, "2", 1, true) and (cat == "Helmet" or cat == "Vest" or cat == "Backpack") then
+	if (string.find(itemId, "3", 1, true) or string.find(itemId, "2", 1, true))
+		and (cat == "Helmet" or cat == "Vest" or cat == "Backpack") then
 		return true
 	end
 	if cat == "Attachment" then
@@ -188,7 +311,7 @@ local function isHighTierItem(itemId: string, cat: string, isWeapon: boolean): b
 			return true
 		end
 	end
-	return isWeapon and (string.find(itemId, "Sniper", 1, true) ~= nil)
+	return isWeapon and WEAPON_META[itemId] ~= nil and WEAPON_META[itemId].tier >= 80
 end
 
 local function dirToYawPitch(dir: Vector3): (number, number)
@@ -227,6 +350,15 @@ local function ballisticsZeroRad(v0: number, drag: number, zeroStuds: number, gr
 	return math.atan2(0.5 * gravity * t * t, zeroStuds)
 end
 
+local function cardinalDir(delta: Vector3, camLook: Vector3, camRight: Vector3): string
+	local fwd = delta:Dot(camLook)
+	local rgt = delta:Dot(camRight)
+	if math.abs(fwd) > math.abs(rgt) then
+		return fwd >= 0 and "FRONT" or "BEHIND"
+	end
+	return rgt >= 0 and "RIGHT" or "LEFT"
+end
+
 function DropzoneBR.Init(ctx: any)
 	ensureIdentity()
 	local WindUI = ctx.WindUI
@@ -256,10 +388,13 @@ function DropzoneBR.Init(ctx: any)
 	local WeaponService = safeRequire(Reloc, { "Systems", "Gameplay", "WeaponSystem", "SystemPackage", "WeaponClientService" })
 	local WeaponStatsMod = safeRequire(Reloc, { "Systems", "Gameplay", "WeaponSystem", "SystemPackage", "WeaponStats" })
 	local VehicleService = safeRequire(Reloc, { "Systems", "Gameplay", "VehicleSystem", "SystemPackage", "VehicleClientService" })
+	local VehicleFireMod = safeRequire(Reloc, { "Systems", "Gameplay", "VehicleSystem", "SystemPackage", "VehicleFire" })
 	local LootService = safeRequire(Reloc, { "Systems", "Gameplay", "LootSystem", "SystemPackage", "LootClientService" })
+	local InventoryService = safeRequire(Reloc, { "Systems", "Gameplay", "InventorySystem", "SystemPackage", "InventoryClientService" })
 	local ItemConfigMod = safeRequire(Reloc, { "Systems", "Gameplay", "InventorySystem", "SystemPackage", "ItemConfig" })
 	local HealService = safeRequire(Reloc, { "Systems", "Gameplay", "HealSystem", "SystemPackage", "HealClientService" })
 	local DoorService = safeRequire(Reloc, { "Systems", "Gameplay", "DoorSystem", "SystemPackage", "DoorClientService" })
+	local KnockService = safeRequire(Reloc, { "Systems", "Gameplay", "KnockSystem", "SystemPackage", "KnockClientService" })
 	local ZoneService = safeRequire(Reloc, { "Systems", "Gameplay", "ZoneSystem", "SystemPackage", "ZoneClientService" })
 	local LobbyService = safeRequire(Reloc, { "Systems", "Gameplay", "LobbySystem", "SystemPackage", "LobbyClientService" })
 	local InputService = safeRequire(Reloc, { "Systems", "Core", "InputSystem", "SystemPackage", "InputClientService" })
@@ -286,13 +421,13 @@ function DropzoneBR.Init(ctx: any)
 		Author = "Team Newsoyes",
 		Icon = "crown",
 		Folder = "NewsoyesHub",
-		Size = UDim2.fromOffset(665, 485),
+		Size = UDim2.fromOffset(675, 495),
 		MinSize = Vector2.new(540, 380),
-		MaxSize = Vector2.new(940, 660),
+		MaxSize = Vector2.new(960, 680),
 		Transparent = true,
 		Theme = g.theme or "Newsoyes Cyber",
 		Resizable = true,
-		SideBarWidth = 174,
+		SideBarWidth = 176,
 		HideSearchBar = true,
 		ScrollBarEnabled = false,
 		ToggleKey = toggleKeyCode,
@@ -316,7 +451,7 @@ function DropzoneBR.Init(ctx: any)
 	end)
 
 	Window:Tag({ Title = "v" .. entry.version, Icon = "sparkles", Color = Color3.fromHex("#7C4DFF") })
-	Window:Tag({ Title = "AC-SAFE SUITE", Icon = "shield-check", Color = Color3.fromHex("#22C55E") })
+	Window:Tag({ Title = "AC-SAFE PRO", Icon = "shield-check", Color = Color3.fromHex("#22C55E") })
 
 	local overlay = ctx.HudOverlay.Attach(maid, {
 		watermarkEnabled = g.watermarkEnabled ~= false,
@@ -336,7 +471,7 @@ function DropzoneBR.Init(ctx: any)
 	end
 
 	-- ============================================================
-	--  Safe Recoil & Spread Overrides (Auto-Restored by Maid!)
+	--  Safe Recoil, Spread & Scope Sway Overrides (Auto-Restored!)
 	-- ============================================================
 	if type(CameraService) == "table" then
 		if type(CameraService.addRecoil) == "function" then
@@ -406,8 +541,75 @@ function DropzoneBR.Init(ctx: any)
 		end)
 	end
 
+	-- No Scope Sway (override getSwayLevel + safely restore stats.sway on cleanup)
+	local savedSwayByStats: { [any]: number } = {}
+	if type(WeaponService) == "table" and type(WeaponService.getSwayLevel) == "function" then
+		local origSwayLevel = WeaponService.getSwayLevel
+		maid:Override(WeaponService, "getSwayLevel", function(...)
+			if state.noSway then
+				return 0
+			end
+			return origSwayLevel(...)
+		end)
+	end
+	maid:Add(function()
+		for st, origVal in pairs(savedSwayByStats) do
+			if type(st) == "table" then
+				pcall(function()
+					st.sway = origVal
+				end)
+			end
+		end
+	end)
+
+	-- Live Hitmarker / Headshot Telemetry Hook
+	local sessionHits = 0
+	local sessionHeadshots = 0
+	local lastHitText = ""
+	local lastHitAt = 0
+	if type(WeaponService) == "table" and type(WeaponService.HitMarker) == "table" and type(WeaponService.HitMarker.Connect) == "function" then
+		local okConn, hitConn = pcall(function()
+			return WeaponService.HitMarker:Connect(function(info: any, arg2: any)
+				if not maid:IsAlive() then
+					return
+				end
+				sessionHits += 1
+				local isHead = false
+				local isKill = false
+				if type(info) == "table" then
+					isHead = info.head == true or info.headshot == true or info.zone == "Head"
+					isKill = info.kill == true or info.elim == true
+				elseif type(info) == "boolean" then
+					isHead = info
+					isKill = arg2 == true
+				elseif type(info) == "string" then
+					local low = string.lower(info)
+					isHead = string.find(low, "head") ~= nil
+					isKill = string.find(low, "kill") ~= nil
+				end
+				if isHead then
+					sessionHeadshots += 1
+				end
+				lastHitText = isKill and "ELIMINATION!" or (isHead and "HEADSHOT!" or "HIT")
+				lastHitAt = os.clock()
+			end)
+		end)
+		ensureIdentity()
+		if okConn and hitConn then
+			maid:Add(function()
+				pcall(function()
+					if type(hitConn) == "table" and type(hitConn.Disconnect) == "function" then
+						hitConn:Disconnect()
+					elseif typeof(hitConn) == "RBXScriptConnection" then
+						hitConn:Disconnect()
+					end
+				end)
+			end)
+		end
+	end
+
 	-- ============================================================
-	--  No-Fog & Lighting Restoration Helpers
+	--  No-Fog & CombatScope Cleanup Helpers
 	-- ============================================================
 	local origFogEnd = Lighting.FogEnd
 	local origFogStart = Lighting.FogStart
@@ -461,7 +663,7 @@ function DropzoneBR.Init(ctx: any)
 	end
 
 	-- ============================================================
-	--  Entity, Team & Visibility Helpers (Direct Attributes -> No Capability Loss)
+	--  Entity, Vehicle, Team & Visibility Helpers
 	-- ============================================================
 	local function getMyChar(): Model?
 		local c = LocalPlayer.Character
@@ -508,6 +710,41 @@ function DropzoneBR.Init(ctx: any)
 		return true, hum, root
 	end
 
+	-- Resolve vehicle model and true 3D velocity for occupants (drivers/passengers)
+	local function getCharVehicleInfo(char: Model, root: BasePart): (boolean, boolean, Model?, Vector3, number)
+		local inVeh = char:GetAttribute("InVehicle") == true
+		local seatIdx = tonumber(char:GetAttribute("VehicleSeat")) or 0
+		local veh: Model? = nil
+
+		if inVeh then
+			if type(VehicleFireMod) == "table" and type(VehicleFireMod.vehicleOf) == "function" then
+				local okV, v = pcall(VehicleFireMod.vehicleOf, char)
+				ensureIdentity()
+				if okV and typeof(v) == "Instance" and v:IsA("Model") then
+					veh = v
+				end
+			end
+			if not veh then
+				local arp = root.AssemblyRootPart
+				if arp and arp ~= root and arp.Parent and arp.Parent:IsA("Model") and arp.Parent:GetAttribute("Kind") ~= nil then
+					veh = arp.Parent
+				end
+			end
+		end
+
+		local vel = root.AssemblyLinearVelocity
+		if veh then
+			local prim = veh.PrimaryPart or root.AssemblyRootPart
+			if prim and prim:IsA("BasePart") then
+				vel = prim.AssemblyLinearVelocity
+			end
+		end
+
+		local speedKmh = vel.Magnitude * METERS_PER_STUD * 3.6
+		local isDriver = inVeh and seatIdx == 1
+		return inVeh, isDriver, veh, vel, speedKmh
+	end
+
 	local function getAimPartOf(char: Model, cam: Camera, pref: string): BasePart?
 		local head = char:FindFirstChild("Head") :: BasePart?
 		local torso = (char:FindFirstChild("Torso") or char:FindFirstChild("UpperTorso") or char:FindFirstChild("HumanoidRootPart")) :: BasePart?
@@ -516,7 +753,6 @@ function DropzoneBR.Init(ctx: any)
 		elseif pref == "Torso" then
 			return torso or head
 		else
-			-- Nearest to crosshair center
 			local vp = cam.ViewportSize
 			local center = Vector2.new(vp.X * 0.5, vp.Y * 0.5)
 			local bestPart: BasePart? = nil
@@ -537,42 +773,56 @@ function DropzoneBR.Init(ctx: any)
 		end
 	end
 
-	-- Cached visibility raycast filter (refreshed periodically to save CPU)
-	local visParams = RaycastParams.new()
-	visParams.FilterType = Enum.RaycastFilterType.Exclude
-	visParams.IgnoreWater = true
-	pcall(function()
-		visParams.RespectCanCollide = true
-	end)
+	-- Dual visibility raycasters:
+	-- 1) visParamsFoot: excludes characters/FX/loot (respects buildings & cover)
+	-- 2) visParamsVeh: ALSO excludes Vehicles folder (matches VehicleFire.throughHit so we lock drivers through car chassis/windshield!)
+	local visParamsFoot = RaycastParams.new()
+	visParamsFoot.FilterType = Enum.RaycastFilterType.Exclude
+	visParamsFoot.IgnoreWater = true
+	pcall(function() visParamsFoot.RespectCanCollide = true end)
+
+	local visParamsVeh = RaycastParams.new()
+	visParamsVeh.FilterType = Enum.RaycastFilterType.Exclude
+	visParamsVeh.IgnoreWater = true
+	pcall(function() visParamsVeh.RespectCanCollide = true end)
+
 	local lastFilterRefresh = 0
-	local function refreshVisFilter(force: boolean?)
+	local function refreshVisFilters(force: boolean?)
 		local now = os.clock()
 		if not force and (now - lastFilterRefresh) < 1.0 then
 			return
 		end
 		lastFilterRefresh = now
-		local list: { Instance } = {}
+		local listFoot: { Instance } = {}
 		local myChar = getMyChar()
 		if myChar then
-			table.insert(list, myChar)
+			table.insert(listFoot, myChar)
 		end
 		for _, fname in ipairs({ "Live", "Loot", "FX", "Projectiles", "DeployFX", "GlassShards", "ZoneFX", "ChristmasSocks", "FootstepFX" }) do
 			local f = Workspace:FindFirstChild(fname)
 			if f then
-				table.insert(list, f)
+				table.insert(listFoot, f)
 			end
 		end
-		visParams.FilterDescendantsInstances = list
+		visParamsFoot.FilterDescendantsInstances = listFoot
+
+		local listVeh = table.clone(listFoot)
+		local vehFolder = Workspace:FindFirstChild("Vehicles")
+		if vehFolder then
+			table.insert(listVeh, vehFolder)
+		end
+		visParamsVeh.FilterDescendantsInstances = listVeh
 	end
 
-	local function hasLineOfSight(origin: Vector3, targetPos: Vector3): boolean
-		refreshVisFilter(false)
+	local function hasLineOfSight(origin: Vector3, targetPos: Vector3, throughVehicles: boolean?): boolean
+		refreshVisFilters(false)
 		local diff = targetPos - origin
 		local dist = diff.Magnitude
 		if dist < 1 then
 			return true
 		end
-		local res = Workspace:Raycast(origin, diff, visParams)
+		local params = throughVehicles and visParamsVeh or visParamsFoot
+		local res = Workspace:Raycast(origin, diff, params)
 		if not res then
 			return true
 		end
@@ -643,10 +893,10 @@ function DropzoneBR.Init(ctx: any)
 		end
 	end
 
-	local function computeBallisticsPoint(origin: Vector3, part: BasePart, root: BasePart): Vector3
+	local function computeBallisticsPoint(origin: Vector3, part: BasePart, targetVel: Vector3): (Vector3, number)
 		local pos = part.Position
 		if not state.aimBallistics then
-			return pos
+			return pos, 0
 		end
 		local stats: any = nil
 		local wState: any = nil
@@ -654,53 +904,96 @@ function DropzoneBR.Init(ctx: any)
 			local ok1, s = pcall(WeaponService.getStats)
 			local ok2, ws = pcall(WeaponService.getState)
 			ensureIdentity()
-			if ok1 and type(s) == "table" then
-				stats = s
-			end
-			if ok2 and type(ws) == "table" then
-				wState = ws
-			end
+			if ok1 and type(s) == "table" then stats = s end
+			if ok2 and type(ws) == "table" then wState = ws end
 		end
 		if not stats or stats.isGun ~= true or type(stats.v0) ~= "number" or stats.v0 < 50 then
-			return pos
+			return pos, 0
+		end
+
+		-- Apply No Scope Sway cleanly on active weapon stats table
+		if type(stats.sway) == "number" then
+			if savedSwayByStats[stats] == nil then
+				savedSwayByStats[stats] = stats.sway
+			end
+			stats.sway = state.noSway and 0 or savedSwayByStats[stats]
 		end
 
 		local v0 = stats.v0
 		local drag = tonumber(stats.drag) or 0
-		local vel = root.AssemblyLinearVelocity
 		local leadScale = tonumber(state.aimLeadScale) or 1.0
 
 		local predicted = pos
 		local dist = (predicted - origin).Magnitude
 		local flightT = 0
-		for _ = 1, 2 do
+		for _ = 1, 3 do
 			flightT = math.clamp(ballisticsTimeFor(v0, drag, dist), 0, 2.5)
-			predicted = pos + vel * (flightT * leadScale)
+			predicted = pos + targetVel * (flightT * leadScale)
 			dist = (predicted - origin).Magnitude
 		end
 		flightT = math.clamp(ballisticsTimeFor(v0, drag, dist), 0, 2.5)
 
-		-- Compensate for gravity drop minus the game's built-in zeroing elevation
 		local dropY = 0.5 * DEFAULT_GRAVITY * flightT * flightT
 		local zeroMeters = (type(wState) == "table" and tonumber(wState.zeroing)) or 100
 		local zeroStuds = zeroMeters * STUDS_PER_METER
 		local zeroRad = ballisticsZeroRad(v0, drag, zeroStuds, DEFAULT_GRAVITY)
 		local targetDropRad = math.atan2(dropY, math.max(dist, 1))
-		local netRad = targetDropRad - zeroRad
-		local netOffsetY = math.tan(netRad) * dist
-		-- Clamp extreme close-range or huge-distance anomalies
-		netOffsetY = math.clamp(netOffsetY, -4, 180)
-		return predicted + Vector3.new(0, netOffsetY, 0)
+		local netOffsetY = math.clamp(math.tan(targetDropRad - zeroRad) * dist, -4, 180)
+		return predicted + Vector3.new(0, netOffsetY, 0), flightT
 	end
 
 	-- ============================================================
-	--  Drawing Pools (FOV Circle, Enemy ESP, Skeleton, 2D Radar, World ESP)
+	--  Drawing Pools (FOV, Target Lock HUD, Threat/Hit HUD, ESP, Radar)
 	-- ============================================================
 	local fovCircle = maid:AddDrawing("Circle", {
 		Thickness = 1.5,
-		Color = Color3.fromRGB(0, 229, 255),
+		Color = Color3.fromRGB(0, 180, 255),
 		Filled = false,
 		Transparency = 0.85,
+		Visible = false,
+	})
+
+	local lockLineDraw = maid:AddDrawing("Line", {
+		Thickness = 1.4,
+		Color = Color3.fromRGB(0, 229, 255),
+		Transparency = 0.85,
+		Visible = false,
+	})
+
+	local targetHudBg = maid:AddDrawing("Square", {
+		Filled = true,
+		Color = Color3.fromRGB(10, 14, 24),
+		Transparency = 0.82,
+		Visible = false,
+	})
+	local targetHudBorder = maid:AddDrawing("Square", {
+		Filled = false,
+		Thickness = 1.4,
+		Color = Color3.fromRGB(0, 229, 255),
+		Transparency = 0.9,
+		Visible = false,
+	})
+	local targetHudText = maid:AddDrawing("Text", {
+		Size = 13,
+		Center = true,
+		Outline = true,
+		Color = Color3.fromRGB(235, 246, 255),
+		Visible = false,
+	})
+
+	local threatBanner = maid:AddDrawing("Text", {
+		Size = 15,
+		Center = true,
+		Outline = true,
+		Color = Color3.fromRGB(255, 65, 80),
+		Visible = false,
+	})
+
+	local hitHudText = maid:AddDrawing("Text", {
+		Size = 13,
+		Center = true,
+		Outline = true,
+		Color = Color3.fromRGB(125, 211, 252),
 		Visible = false,
 	})
 
@@ -723,19 +1016,17 @@ function DropzoneBR.Init(ctx: any)
 	local espSlots: { any } = {}
 	local function getEspSlot(idx: number): any
 		local slot = espSlots[idx]
-		if slot then
-			return slot
-		end
+		if slot then return slot end
 		slot = {
 			corners = {
-				maid:AddDrawing("Line", { Thickness = 1.6, Visible = false }),
-				maid:AddDrawing("Line", { Thickness = 1.6, Visible = false }),
-				maid:AddDrawing("Line", { Thickness = 1.6, Visible = false }),
-				maid:AddDrawing("Line", { Thickness = 1.6, Visible = false }),
-				maid:AddDrawing("Line", { Thickness = 1.6, Visible = false }),
-				maid:AddDrawing("Line", { Thickness = 1.6, Visible = false }),
-				maid:AddDrawing("Line", { Thickness = 1.6, Visible = false }),
-				maid:AddDrawing("Line", { Thickness = 1.6, Visible = false }),
+				maid:AddDrawing("Line", { Thickness = 1.7, Visible = false }),
+				maid:AddDrawing("Line", { Thickness = 1.7, Visible = false }),
+				maid:AddDrawing("Line", { Thickness = 1.7, Visible = false }),
+				maid:AddDrawing("Line", { Thickness = 1.7, Visible = false }),
+				maid:AddDrawing("Line", { Thickness = 1.7, Visible = false }),
+				maid:AddDrawing("Line", { Thickness = 1.7, Visible = false }),
+				maid:AddDrawing("Line", { Thickness = 1.7, Visible = false }),
+				maid:AddDrawing("Line", { Thickness = 1.7, Visible = false }),
 			},
 			hpBg = maid:AddDrawing("Line", { Thickness = 3.5, Color = Color3.fromRGB(15, 15, 18), Visible = false }),
 			hpFill = maid:AddDrawing("Line", { Thickness = 2.0, Color = Color3.fromRGB(46, 204, 113), Visible = false }),
@@ -771,9 +1062,7 @@ function DropzoneBR.Init(ctx: any)
 	local worldSlots: { any } = {}
 	local function getWorldSlot(idx: number): any
 		local slot = worldSlots[idx]
-		if slot then
-			return slot
-		end
+		if slot then return slot end
 		slot = {
 			dot = maid:AddDrawing("Circle", { Radius = 3.5, Filled = true, Transparency = 0.9, Visible = false }),
 			label = maid:AddDrawing("Text", { Size = 12, Center = true, Outline = true, Visible = false }),
@@ -787,7 +1076,7 @@ function DropzoneBR.Init(ctx: any)
 		if slot.label then slot.label.Visible = false end
 	end
 
-	-- 2D Minimap Radar drawings
+	-- 2D Minimap Radar (Entities + Vehicles + Safe Zone Ring!)
 	local radarBg = maid:AddDrawing("Square", {
 		Filled = true,
 		Color = Color3.fromRGB(10, 14, 24),
@@ -812,8 +1101,20 @@ function DropzoneBR.Init(ctx: any)
 		radarBlips[idx] = b
 		return b
 	end
+	local radarVehBlips: { any } = {}
+	local function getRadarVehBlip(idx: number): any
+		local b = radarVehBlips[idx]
+		if b then return b end
+		b = maid:AddDrawing("Square", { Size = Vector2.new(4.5, 4.5), Filled = true, Color = Color3.fromRGB(56, 189, 248), Visible = false })
+		radarVehBlips[idx] = b
+		return b
+	end
+	local radarZoneLines: { any } = {}
+	for i = 1, RADAR_ZONE_SEGMENTS do
+		radarZoneLines[i] = maid:AddDrawing("Line", { Thickness = 1.3, Color = Color3.fromRGB(59, 130, 246), Transparency = 0.85, Visible = false })
+	end
 
-	-- Highlight Chams manager (strictly capped to MAX_CHAM_HIGHLIGHTS)
+	-- Highlight Chams manager
 	local chamFolder = Instance.new("Folder")
 	chamFolder.Name = "NewsoyesDropzoneChams"
 	pcall(function()
@@ -833,29 +1134,26 @@ function DropzoneBR.Init(ctx: any)
 	end)
 
 	-- ============================================================
-	--  World Targets Cache (Refreshed every 0.45s for 100+ FPS!)
+	--  World Targets & Vehicles Cache (Refreshed every 0.45s)
 	-- ============================================================
-	type WorldMarker = {
-		pos: Vector3,
-		text: string,
-		color: Color3,
-		distM: number,
-		priority: number,
-	}
+	type WorldMarker = { pos: Vector3, text: string, color: Color3, distM: number, priority: number }
 	local cachedWorldMarkers: { WorldMarker } = {}
+	local cachedVehiclePositions: { { pos: Vector3, occupied: boolean } } = {}
 
 	local function refreshWorldMarkers()
 		local markers: { WorldMarker } = {}
+		local vehPositions: { { pos: Vector3, occupied: boolean } } = {}
 		local cam = Workspace.CurrentCamera
 		if not cam then
 			cachedWorldMarkers = markers
+			cachedVehiclePositions = vehPositions
 			return
 		end
 		local myChar = getMyChar()
 		local myRoot = myChar and (myChar:FindFirstChild("HumanoidRootPart") :: BasePart?) or nil
 		local refPos = myRoot and myRoot.Position or cam.CFrame.Position
 
-		-- 1) Active Supply Drop Planes / Markers
+		-- 1) Supply Airdrops & Death Crates
 		if state.espCrates then
 			if type(SupplyMarkersMod) == "table" and type(SupplyMarkersMod.list) == "function" then
 				local ok, list = pcall(SupplyMarkersMod.list)
@@ -908,7 +1206,7 @@ function DropzoneBR.Init(ctx: any)
 			end
 		end
 
-		-- 2) Grenades / Projectiles Warning
+		-- 2) Grenades / Projectiles
 		if state.espGrenades then
 			local projFolder = Workspace:FindFirstChild("Projectiles")
 			if projFolder then
@@ -934,8 +1232,8 @@ function DropzoneBR.Init(ctx: any)
 			end
 		end
 
-		-- 3) Vehicles
-		if state.espVehicles then
+		-- 3) Vehicles (also cached for 2D Radar!)
+		if state.espVehicles or state.radarShowVehicles then
 			local vehFolder = Workspace:FindFirstChild("Vehicles")
 			if vehFolder then
 				for _, vh in ipairs(vehFolder:GetChildren()) do
@@ -944,19 +1242,28 @@ function DropzoneBR.Init(ctx: any)
 						if okP and cf then
 							local p = cf.Position
 							local dm = (p - refPos).Magnitude * METERS_PER_STUD
+							local driverName = tostring(vh:GetAttribute("Driver") or "")
+							local occupied = driverName ~= ""
 							if dm <= 600 then
-								local dname = tostring(vh:GetAttribute("DisplayName") or vh.Name)
-								local fuel = tonumber(vh:GetAttribute("Fuel")) or 0
-								local hp = tonumber(vh:GetAttribute("Health")) or 0
-								local maxHp = tonumber(vh:GetAttribute("MaxHealth")) or 1
-								local hpPct = math.floor(math.clamp(hp / math.max(maxHp, 1), 0, 1) * 100)
-								table.insert(markers, {
-									pos = p + Vector3.new(0, 4, 0),
-									text = string.format("[%s] %d%%HP %d%%F %.0fm", dname, hpPct, math.floor(fuel), dm),
-									color = Color3.fromRGB(56, 189, 248),
-									distM = dm,
-									priority = 4,
-								})
+								table.insert(vehPositions, { pos = p, occupied = occupied })
+								if state.espVehicles then
+									local dname = tostring(vh:GetAttribute("DisplayName") or vh.Name)
+									local fuel = tonumber(vh:GetAttribute("Fuel")) or 0
+									local hp = tonumber(vh:GetAttribute("Health")) or 0
+									local maxHp = tonumber(vh:GetAttribute("MaxHealth")) or 1
+									local hpPct = math.floor(math.clamp(hp / math.max(maxHp, 1), 0, 1) * 100)
+									local spd = math.floor(tonumber(vh:GetAttribute("Speed")) or 0)
+									local lbl = occupied
+										and string.format("[%s | DRIVER:%s %dkm/h] %.0fm", dname, driverName, spd, dm)
+										or string.format("[%s] %d%%HP %d%%F %.0fm", dname, hpPct, math.floor(fuel), dm)
+									table.insert(markers, {
+										pos = p + Vector3.new(0, 4.2, 0),
+										text = lbl,
+										color = occupied and Color3.fromRGB(217, 70, 239) or Color3.fromRGB(56, 189, 248),
+										distM = dm,
+										priority = occupied and 1 or 4,
+									})
+								end
 							end
 						end
 					end
@@ -1014,7 +1321,7 @@ function DropzoneBR.Init(ctx: any)
 			end
 		end
 
-		-- 6) Ground Loot (Filtered by tier & distance)
+		-- 6) Ground Loot
 		if state.espLoot then
 			local lootFolder = Workspace:FindFirstChild("Loot")
 			if lootFolder then
@@ -1041,9 +1348,7 @@ function DropzoneBR.Init(ctx: any)
 									if okC and type(cVal) == "string" then cat = cVal end
 									if okD and type(dVal) == "string" then dName = dVal end
 								end
-								if isWep then
-									cat = "Weapon"
-								end
+								if isWep then cat = "Weapon" end
 
 								local include = false
 								if tierMode == "All" then
@@ -1089,10 +1394,11 @@ function DropzoneBR.Init(ctx: any)
 			return a.distM < b.distM
 		end)
 		cachedWorldMarkers = markers
+		cachedVehiclePositions = vehPositions
 	end
 
 	-- ============================================================
-	--  Main Render Loop (Aim Lock + Triggerbot + ESP + Radar + Zone)
+	--  Main Render Loop (Vehicle/Foot Aim Lock, ESP, Radar, Threat & Target HUD)
 	-- ============================================================
 	local function renderStep(dt: number)
 		local cam = Workspace.CurrentCamera
@@ -1100,6 +1406,7 @@ function DropzoneBR.Init(ctx: any)
 			return
 		end
 
+		local palette = ESP_PALETTES[state.espPalette or "Snow Contrast"] or ESP_PALETTES["Snow Contrast"]
 		local vp = cam.ViewportSize
 		local center = Vector2.new(vp.X * 0.5, vp.Y * 0.5)
 		local myChar = getMyChar()
@@ -1107,7 +1414,6 @@ function DropzoneBR.Init(ctx: any)
 		local myPos = myRoot and myRoot.Position or cam.CFrame.Position
 		local myTeamId = getMyTeamId()
 
-		-- Camera mode guard (skip aiming in Lobby/Spectate/Deploy or when cursor unlocked)
 		local camMode = "TPP"
 		local isAds = false
 		if type(CameraService) == "table" then
@@ -1144,16 +1450,15 @@ function DropzoneBR.Init(ctx: any)
 			fovCircle.Visible = state.aimLock and state.showFovCircle and inCombatView
 			if fovCircle.Visible then
 				fovCircle.Position = center
-				fovCircle.Radius = tonumber(state.aimFov) or 180
-				fovCircle.Color = lockedTargetChar and Color3.fromRGB(255, 75, 95) or Color3.fromRGB(0, 229, 255)
+				fovCircle.Radius = tonumber(state.aimFov) or 185
+				fovCircle.Color = lockedTargetChar and palette.lock or palette.fov
 			end
 		end
 
-		-- Gather live entities from Workspace.Live
 		local liveFolder = Workspace:FindFirstChild("Live")
 		local espUsed = 0
 		local radarUsed = 0
-		local chamCandidates: { { char: Model, distM: number, isTeammate: boolean, isBot: boolean, isKnocked: boolean } } = {}
+		local chamCandidates: { { char: Model, distM: number, col: Color3 } } = {}
 
 		local aimActive = isAimTriggerHeld() and inCombatView
 			and (UserInputService.MouseBehavior == Enum.MouseBehavior.LockCenter or UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton2))
@@ -1166,26 +1471,47 @@ function DropzoneBR.Init(ctx: any)
 			end
 		end
 
-		local fovRadius = tonumber(state.aimFov) or 180
-		local aimMaxDistM = tonumber(state.aimMaxDist) or 450
+		local fovRadius = tonumber(state.aimFov) or 185
+		local aimMaxDistM = tonumber(state.aimMaxDist) or 480
 		local espMaxDistM = tonumber(state.espMaxDist) or 500
 
 		local bestTargetChar: Model? = nil
 		local bestTargetPart: BasePart? = nil
-		local bestTargetRoot: BasePart? = nil
+		local bestTargetHum: Humanoid? = nil
+		local bestTargetVel = Vector3.zero
+		local bestTargetDistM = 0
+		local bestTargetInVeh = false
+		local bestTargetIsDriver = false
+		local bestTargetSpdKmh = 0
 		local bestTargetScore = math.huge
+
 		local stickyStillValid = false
 		local stickyPart: BasePart? = nil
-		local stickyRoot: BasePart? = nil
+		local stickyHum: Humanoid? = nil
+		local stickyVel = Vector3.zero
+		local stickyDistM = 0
+		local stickyInVeh = false
+		local stickyIsDriver = false
+		local stickySpdKmh = 0
 
-		-- Setup Radar Frame
+		-- Threat tracking
+		local aimingAtMeName: string? = nil
+		local aimingAtMeDist = math.huge
+		local nearEnemyName: string? = nil
+		local nearEnemyDist = math.huge
+		local nearEnemyDir = ""
+		local proxLimitM = tonumber(state.threatProximityDist) or 35
+
+		-- Setup 2D Radar
 		local showRadar = state.radarEnabled and inCombatView and liveFolder ~= nil
-		local rSize = tonumber(state.radarSize) or 150
+		local rSize = tonumber(state.radarSize) or 155
 		local rRangeM = tonumber(state.radarRange) or 250
 		local rPosX = 18
 		local rPosY = vp.Y - rSize - 22
 		local rCenterX = rPosX + rSize * 0.5
 		local rCenterY = rPosY + rSize * 0.5
+		local halfR = (rSize * 0.5) - 4
+
 		local camLookFlat = Vector3.new(cam.CFrame.LookVector.X, 0, cam.CFrame.LookVector.Z)
 		if camLookFlat.Magnitude < 0.001 then
 			camLookFlat = Vector3.new(0, 0, -1)
@@ -1205,12 +1531,86 @@ function DropzoneBR.Init(ctx: any)
 				radarBg.Size = Vector2.new(rSize, rSize)
 				radarBorder.Position = Vector2.new(rPosX, rPosY)
 				radarBorder.Size = Vector2.new(rSize, rSize)
+				radarBorder.Color = palette.fov
 				radarCrossH.From = Vector2.new(rPosX, rCenterY)
 				radarCrossH.To = Vector2.new(rPosX + rSize, rCenterY)
 				radarCrossV.From = Vector2.new(rCenterX, rPosY)
 				radarCrossV.To = Vector2.new(rCenterX, rPosY + rSize)
 				radarSelf.Position = Vector2.new(rCenterX, rCenterY)
+				radarSelf.Color = palette.fov
 			end
+		end
+
+		-- Draw Safe Zone Circle inside 2D Radar
+		local zoneRingDrawn = false
+		if showRadar and state.radarShowZone then
+			local matchInfo = ReplicatedStorage:FindFirstChild("MatchInfo")
+			if matchInfo then
+				local zR = tonumber(matchInfo:GetAttribute("ZoneR")) or 0
+				local zCX = tonumber(matchInfo:GetAttribute("ZoneCX")) or 0
+				local zCZ = tonumber(matchInfo:GetAttribute("ZoneCZ")) or 0
+				if zR > 10 then
+					zoneRingDrawn = true
+					local stepAng = (math.pi * 2) / RADAR_ZONE_SEGMENTS
+					local function toRadarPt(wx: number, wz: number): (number, number, boolean)
+						local dx = wx - myPos.X
+						local dz = wz - myPos.Z
+						local fwd = (dx * camLookFlat.X + dz * camLookFlat.Z) * METERS_PER_STUD
+						local rgt = (dx * camRightFlat.X + dz * camRightFlat.Z) * METERS_PER_STUD
+						local nx = rgt / rRangeM
+						local ny = -fwd / rRangeM
+						local insideBox = math.abs(nx) <= 1.05 and math.abs(ny) <= 1.05
+						return rCenterX + math.clamp(nx, -1, 1) * halfR, rCenterY + math.clamp(ny, -1, 1) * halfR, insideBox
+					end
+					for i = 1, RADAR_ZONE_SEGMENTS do
+						local a1 = (i - 1) * stepAng
+						local a2 = i * stepAng
+						local x1, y1, in1 = toRadarPt(zCX + math.cos(a1) * zR, zCZ + math.sin(a1) * zR)
+						local x2, y2, in2 = toRadarPt(zCX + math.cos(a2) * zR, zCZ + math.sin(a2) * zR)
+						local ln = radarZoneLines[i]
+						if ln then
+							if in1 or in2 then
+								ln.From = Vector2.new(x1, y1)
+								ln.To = Vector2.new(x2, y2)
+								ln.Visible = true
+							else
+								ln.Visible = false
+							end
+						end
+					end
+				end
+			end
+		end
+		if not zoneRingDrawn then
+			for i = 1, RADAR_ZONE_SEGMENTS do
+				if radarZoneLines[i] then radarZoneLines[i].Visible = false end
+			end
+		end
+
+		-- Draw Vehicles on 2D Radar
+		local radarVehUsed = 0
+		if showRadar and state.radarShowVehicles then
+			for _, vpEntry in ipairs(cachedVehiclePositions) do
+				if radarVehUsed >= 24 then break end
+				local delta = vpEntry.pos - myPos
+				local dm = delta.Magnitude * METERS_PER_STUD
+				if dm <= rRangeM then
+					local fwd = delta:Dot(camLookFlat) * METERS_PER_STUD
+					local rgt = delta:Dot(camRightFlat) * METERS_PER_STUD
+					local bx = rCenterX + math.clamp(rgt / rRangeM, -1, 1) * halfR - 2
+					local by = rCenterY - math.clamp(fwd / rRangeM, -1, 1) * halfR - 2
+					radarVehUsed += 1
+					local vb = getRadarVehBlip(radarVehUsed)
+					if vb then
+						vb.Position = Vector2.new(bx, by)
+						vb.Color = vpEntry.occupied and palette.driver or Color3.fromRGB(56, 189, 248)
+						vb.Visible = true
+					end
+				end
+			end
+		end
+		for i = radarVehUsed + 1, #radarVehBlips do
+			if radarVehBlips[i] then radarVehBlips[i].Visible = false end
 		end
 
 		local triggerCandidate = false
@@ -1225,55 +1625,101 @@ function DropzoneBR.Init(ctx: any)
 						local isKnocked = char:GetAttribute("Knocked") == true
 						local deployState = char:GetAttribute("Deploy")
 						local isPara = (deployState == "Parachute" or deployState == "FreeFall")
+						local inVeh, isDriver, _veh, targetVel, spdKmh = getCharVehicleInfo(char, root)
+
 						local distStuds = (root.Position - myPos).Magnitude
 						local distM = distStuds * METERS_PER_STUD
 
-						-- 2D Radar Blip
+						-- 360° Threat & Aim Warning
+						if state.threatWarning and inCombatView and not teammate and not isKnocked then
+							if distM <= proxLimitM and distM < nearEnemyDist then
+								nearEnemyDist = distM
+								nearEnemyName = tostring(char:GetAttribute("DisplayName") or char.Name)
+								nearEnemyDir = cardinalDir(root.Position - myPos, camLookFlat, camRightFlat)
+							end
+							if distM <= 180 and distM < aimingAtMeDist then
+								local eHead = char:FindFirstChild("Head") :: BasePart?
+								local toMe = (myPos - (eHead and eHead.Position or root.Position))
+								if toMe.Magnitude > 2 and eHead then
+									local dot = eHead.CFrame.LookVector:Dot(toMe.Unit)
+									if dot > 0.968 and (char:GetAttribute("ADS") == true or char:GetAttribute("Aiming") == true or dot > 0.985) then
+										if hasLineOfSight(eHead.Position, myPos + Vector3.new(0, 1.5, 0), inVeh) then
+											aimingAtMeDist = distM
+											aimingAtMeName = tostring(char:GetAttribute("DisplayName") or char.Name)
+										end
+									end
+								end
+							end
+						end
+
+						-- 2D Radar Entity Blip
 						if showRadar and radarUsed < MAX_ESP_SLOTS and distM <= rRangeM then
 							if (teammate and state.espShowTeammates) or (not teammate and ((isBot and state.espShowBots) or (not isBot and state.espShowPlayers))) then
 								local delta = root.Position - myPos
 								local fwd = delta:Dot(camLookFlat) * METERS_PER_STUD
 								local rgt = delta:Dot(camRightFlat) * METERS_PER_STUD
-								local halfR = (rSize * 0.5) - 5
 								local bx = rCenterX + math.clamp(rgt / rRangeM, -1, 1) * halfR
 								local by = rCenterY - math.clamp(fwd / rRangeM, -1, 1) * halfR
 								radarUsed += 1
 								local blip = getRadarBlip(radarUsed)
 								if blip then
 									blip.Position = Vector2.new(bx, by)
-									blip.Color = teammate and Color3.fromRGB(52, 211, 153)
-										or (isKnocked and Color3.fromRGB(250, 204, 21)
-										or (isBot and Color3.fromRGB(251, 146, 60) or Color3.fromRGB(255, 59, 92)))
+									blip.Color = teammate and palette.team
+										or (inVeh and palette.driver
+										or (isKnocked and palette.knocked
+										or (isBot and palette.bot or palette.player)))
 									blip.Visible = true
 								end
 							end
 						end
 
-						-- Aim Lock Target Selection
+						-- Aim Lock Target Selection (Supports Drivers & Passengers Through Vehicles!)
 						if aimActive and not teammate and distM <= aimMaxDistM then
 							local allowAim = ((isBot and state.aimTargetBots) or (not isBot and state.aimTargetPlayers))
 								and (not (state.aimIgnoreKnocked and isKnocked))
 								and (not (state.aimIgnoreParachute and isPara))
+							if inVeh then
+								if not state.aimLockVehicles then
+									allowAim = false
+								elseif state.aimDriversOnlyInVeh and not isDriver then
+									allowAim = false
+								end
+							end
+
 							if allowAim then
 								local part = getAimPartOf(char, cam, state.aimPart or "Head")
 								if part then
 									local sp, onScr = cam:WorldToViewportPoint(part.Position)
 									if onScr and sp.Z > 0 then
 										local screenDist = (Vector2.new(sp.X, sp.Y) - center).Magnitude
-										local effectiveFov = (state.aimSticky and char == lockedTargetChar) and (fovRadius * 1.35) or fovRadius
+										local effectiveFov = (state.aimSticky and char == lockedTargetChar) and (fovRadius * 1.40) or fovRadius
 										if screenDist <= effectiveFov then
-											local visibleOk = (not state.aimVisCheck) or hasLineOfSight(aimOrigin, part.Position)
+											local visibleOk = (not state.aimVisCheck) or hasLineOfSight(aimOrigin, part.Position, inVeh and state.aimLockVehicles)
 											if visibleOk then
 												if state.aimSticky and char == lockedTargetChar then
 													stickyStillValid = true
 													stickyPart = part
-													stickyRoot = root
+													stickyHum = hum
+													stickyVel = targetVel
+													stickyDistM = distM
+													stickyInVeh = inVeh
+													stickyIsDriver = isDriver
+													stickySpdKmh = spdKmh
 												end
-												if screenDist < bestTargetScore then
-													bestTargetScore = screenDist
+												local score = screenDist
+												if state.aimPrioritizeDrivers and inVeh then
+													score = score * (isDriver and 0.35 or 0.60)
+												end
+												if score < bestTargetScore then
+													bestTargetScore = score
 													bestTargetChar = char
 													bestTargetPart = part
-													bestTargetRoot = root
+													bestTargetHum = hum
+													bestTargetVel = targetVel
+													bestTargetDistM = distM
+													bestTargetInVeh = inVeh
+													bestTargetIsDriver = isDriver
+													bestTargetSpdKmh = spdKmh
 												end
 											end
 										end
@@ -1282,10 +1728,11 @@ function DropzoneBR.Init(ctx: any)
 							end
 						end
 
-						-- Triggerbot Crosshair Check (tight cone on enemy)
+						-- Triggerbot Crosshair Check
 						if (state.triggerbot and not state.autoFireOnLock) and inCombatView and not teammate and distM <= (tonumber(state.triggerMaxDist) or 180) then
 							local allowTrig = ((isBot and state.aimTargetBots) or (not isBot and state.aimTargetPlayers))
 								and (not (state.aimIgnoreKnocked and isKnocked))
+								and (not inVeh or state.aimLockVehicles)
 							if allowTrig then
 								local head = char:FindFirstChild("Head") :: BasePart?
 								local torso = (char:FindFirstChild("Torso") or root) :: BasePart?
@@ -1295,7 +1742,7 @@ function DropzoneBR.Init(ctx: any)
 										if onScr and sp.Z > 0 then
 											local pxTol = math.clamp(950 / math.max(sp.Z, 8), 7, 36)
 											if (Vector2.new(sp.X, sp.Y) - center).Magnitude <= pxTol then
-												if hasLineOfSight(aimOrigin, checkPart.Position) then
+												if hasLineOfSight(aimOrigin, checkPart.Position, inVeh and state.aimLockVehicles) then
 													triggerCandidate = true
 													break
 												end
@@ -1306,25 +1753,25 @@ function DropzoneBR.Init(ctx: any)
 							end
 						end
 
-						-- Player / Bot ESP
+						-- Player / Bot / Driver ESP
 						if state.espEnabled and distM <= espMaxDistM then
 							local showEnt = (teammate and state.espShowTeammates)
 								or (not teammate and ((isBot and state.espShowBots) or (not isBot and state.espShowPlayers)))
 							if showEnt then
+								local mainColor = teammate and palette.team
+									or (char == lockedTargetChar and palette.lock
+									or (inVeh and palette.driver
+									or (isKnocked and palette.knocked
+									or (isBot and palette.bot or palette.player))))
+
 								if state.espChams then
-									table.insert(chamCandidates, {
-										char = char,
-										distM = distM,
-										isTeammate = teammate,
-										isBot = isBot,
-										isKnocked = isKnocked,
-									})
+									table.insert(chamCandidates, { char = char, distM = distM, col = mainColor })
 								end
 
 								if espUsed < MAX_ESP_SLOTS then
 									local head = char:FindFirstChild("Head") :: BasePart?
 									local topWorld = (head and head.Position or (root.Position + Vector3.new(0, 1.5, 0))) + Vector3.new(0, 0.9, 0)
-									local botWorld = root.Position - Vector3.new(0, 3.0, 0)
+									local botWorld = root.Position - Vector3.new(0, inVeh and 2.1 or 3.0, 0)
 									local topSp, topOn = cam:WorldToViewportPoint(topWorld)
 									local botSp, botOn = cam:WorldToViewportPoint(botWorld)
 									if (topOn or botOn) and topSp.Z > 0 and botSp.Z > 0 then
@@ -1338,25 +1785,15 @@ function DropzoneBR.Init(ctx: any)
 										local y1 = math.min(topSp.Y, botSp.Y)
 										local y2 = y1 + boxH
 
-										local mainColor = teammate and Color3.fromRGB(52, 211, 153)
-											or (char == lockedTargetChar and Color3.fromRGB(0, 229, 255)
-											or (isKnocked and Color3.fromRGB(250, 204, 21)
-											or (isBot and Color3.fromRGB(251, 146, 60) or Color3.fromRGB(255, 59, 92))))
-
-										-- 8-Corner Brackets
 										if state.espBoxes then
 											local cLen = math.clamp(boxW * 0.28, 4, 16)
 											local cs = slot.corners
-											-- Top-Left
 											cs[1].From = Vector2.new(x1, y1); cs[1].To = Vector2.new(x1 + cLen, y1)
 											cs[2].From = Vector2.new(x1, y1); cs[2].To = Vector2.new(x1, y1 + cLen)
-											-- Top-Right
 											cs[3].From = Vector2.new(x2, y1); cs[3].To = Vector2.new(x2 - cLen, y1)
 											cs[4].From = Vector2.new(x2, y1); cs[4].To = Vector2.new(x2, y1 + cLen)
-											-- Bottom-Left
 											cs[5].From = Vector2.new(x1, y2); cs[5].To = Vector2.new(x1 + cLen, y2)
 											cs[6].From = Vector2.new(x1, y2); cs[6].To = Vector2.new(x1, y2 - cLen)
-											-- Bottom-Right
 											cs[7].From = Vector2.new(x2, y2); cs[7].To = Vector2.new(x2 - cLen, y2)
 											cs[8].From = Vector2.new(x2, y2); cs[8].To = Vector2.new(x2, y2 - cLen)
 											for _, ln in ipairs(cs) do
@@ -1364,12 +1801,9 @@ function DropzoneBR.Init(ctx: any)
 												ln.Visible = true
 											end
 										else
-											for _, ln in ipairs(slot.corners) do
-												ln.Visible = false
-											end
+											for _, ln in ipairs(slot.corners) do ln.Visible = false end
 										end
 
-										-- Health Bar
 										if state.espHealth then
 											local hpFrac = math.clamp(hum.Health / math.max(hum.MaxHealth, 1), 0, 1)
 											local barX = x1 - 5
@@ -1385,7 +1819,6 @@ function DropzoneBR.Init(ctx: any)
 											slot.hpFill.Visible = false
 										end
 
-										-- Tracer
 										if state.espTracers and not teammate then
 											slot.tracer.From = Vector2.new(center.X, vp.Y)
 											slot.tracer.To = Vector2.new(cx, y2)
@@ -1395,16 +1828,14 @@ function DropzoneBR.Init(ctx: any)
 											slot.tracer.Visible = false
 										end
 
-										-- Name + Distance + Status Tags
 										if state.espNames then
 											local dName = tostring(char:GetAttribute("DisplayName") or char.Name)
 											local tag = ""
-											if teammate then
-												tag = "[TEAM] "
-											elseif isBot then
-												tag = "[BOT] "
-											end
-											if isKnocked then
+											if teammate then tag = "[TEAM] "
+											elseif isBot then tag = "[BOT] " end
+											if inVeh then
+												tag = tag .. (isDriver and string.format("[DRV %dkm/h] ", math.floor(spdKmh)) or string.format("[CAR %dkm/h] ", math.floor(spdKmh)))
+											elseif isKnocked then
 												tag = tag .. "[DOWN] "
 											elseif isPara then
 												tag = tag .. "[AIR] "
@@ -1417,18 +1848,13 @@ function DropzoneBR.Init(ctx: any)
 											slot.nameText.Visible = false
 										end
 
-										-- Equipped Gun + Helmet / Vest Tier Badge
 										if state.espWeaponGear then
 											local gun = tostring(char:GetAttribute("Equipped") or "")
 											local hLv = tonumber(char:GetAttribute("HelmetLevel")) or 0
 											local vLv = tonumber(char:GetAttribute("VestLevel")) or 0
 											local infoParts: { string } = {}
-											if gun ~= "" then
-												table.insert(infoParts, gun)
-											end
-											if hLv > 0 or vLv > 0 then
-												table.insert(infoParts, string.format("H%d/V%d", hLv, vLv))
-											end
+											if gun ~= "" then table.insert(infoParts, gun) end
+											if hLv > 0 or vLv > 0 then table.insert(infoParts, string.format("H%d/V%d", hLv, vLv)) end
 											if #infoParts > 0 then
 												slot.subText.Text = table.concat(infoParts, " | ")
 												slot.subText.Position = Vector2.new(cx, y2 + 2)
@@ -1440,7 +1866,6 @@ function DropzoneBR.Init(ctx: any)
 											slot.subText.Visible = false
 										end
 
-										-- Skeleton (R6 & R15 fallback)
 										if state.espSkeleton then
 											local torso = (char:FindFirstChild("Torso") or char:FindFirstChild("UpperTorso")) :: BasePart?
 											local lArm = (char:FindFirstChild("Left Arm") or char:FindFirstChild("LeftUpperArm")) :: BasePart?
@@ -1472,9 +1897,7 @@ function DropzoneBR.Init(ctx: any)
 												end
 											end
 										else
-											for _, ln in ipairs(slot.bones) do
-												ln.Visible = false
-											end
+											for _, ln in ipairs(slot.bones) do ln.Visible = false end
 										end
 									end
 								end
@@ -1485,17 +1908,12 @@ function DropzoneBR.Init(ctx: any)
 			end
 		end
 
-		-- Hide unused ESP & Radar slots
-		for i = espUsed + 1, #espSlots do
-			hideEspSlot(espSlots[i])
-		end
+		for i = espUsed + 1, #espSlots do hideEspSlot(espSlots[i]) end
 		for i = radarUsed + 1, #radarBlips do
-			if radarBlips[i] then
-				radarBlips[i].Visible = false
-			end
+			if radarBlips[i] then radarBlips[i].Visible = false end
 		end
 
-		-- Update Highlight Chams (capped to MAX_CHAM_HIGHLIGHTS closest)
+		-- Highlight Chams
 		if state.espEnabled and state.espChams then
 			table.sort(chamCandidates, function(a, b) return a.distM < b.distM end)
 			local keepMap: { [Model]: boolean } = {}
@@ -1513,11 +1931,8 @@ function DropzoneBR.Init(ctx: any)
 					hl.Parent = chamFolder
 					activeChams[c.char] = hl
 				end
-				local col = c.isTeammate and Color3.fromRGB(52, 211, 153)
-					or (c.isKnocked and Color3.fromRGB(250, 204, 21)
-					or (c.isBot and Color3.fromRGB(251, 146, 60) or Color3.fromRGB(255, 59, 92)))
-				hl.FillColor = col
-				hl.OutlineColor = col
+				hl.FillColor = c.col
+				hl.OutlineColor = c.col
 			end
 			for m, hl in pairs(activeChams) do
 				if not keepMap[m] then
@@ -1529,12 +1944,17 @@ function DropzoneBR.Init(ctx: any)
 			clearAllChams()
 		end
 
-		-- Apply Camera Aim Lock via Native CameraClientService.setViewAngles
+		-- Sticky Target Resolution
 		if aimActive then
-			if stickyStillValid and stickyPart and stickyRoot then
+			if stickyStillValid and stickyPart and stickyHum then
 				bestTargetChar = lockedTargetChar
 				bestTargetPart = stickyPart
-				bestTargetRoot = stickyRoot
+				bestTargetHum = stickyHum
+				bestTargetVel = stickyVel
+				bestTargetDistM = stickyDistM
+				bestTargetInVeh = stickyInVeh
+				bestTargetIsDriver = stickyIsDriver
+				bestTargetSpdKmh = stickySpdKmh
 			else
 				lockedTargetChar = bestTargetChar
 			end
@@ -1542,8 +1962,16 @@ function DropzoneBR.Init(ctx: any)
 			lockedTargetChar = nil
 		end
 
-		if aimActive and bestTargetChar and bestTargetPart and bestTargetRoot and type(CameraService) == "table" and type(CameraService.setViewAngles) == "function" then
-			local aimPt = computeBallisticsPoint(aimOrigin, bestTargetPart, bestTargetRoot)
+		-- Apply Aim Lock + Update Target Lock HUD & Lock Line
+		local lockedFlightMs = 0
+		local aimScreenPos: Vector2? = nil
+		if aimActive and bestTargetChar and bestTargetPart and type(CameraService) == "table" and type(CameraService.setViewAngles) == "function" then
+			local aimPt, flightT = computeBallisticsPoint(aimOrigin, bestTargetPart, bestTargetVel)
+			lockedFlightMs = math.floor(flightT * 1000)
+			local spAim, onAim = cam:WorldToViewportPoint(aimPt)
+			if onAim and spAim.Z > 0 then
+				aimScreenPos = Vector2.new(spAim.X, spAim.Y)
+			end
 			local dir = aimPt - aimOrigin
 			if dir.Magnitude > 0.1 then
 				local targetYaw, targetPitch = dirToYawPitch(dir)
@@ -1551,13 +1979,94 @@ function DropzoneBR.Init(ctx: any)
 				local okP, curPitch = pcall(CameraService.getPitch)
 				ensureIdentity()
 				if okY and okP and type(curYaw) == "number" and type(curPitch) == "number" then
-					local smooth = math.clamp(tonumber(state.aimSmooth) or 0.30, 0.05, 1.0)
+					local smooth = math.clamp(tonumber(state.aimSmooth) or 0.32, 0.05, 1.0)
 					local alpha = smooth >= 0.98 and 1.0 or math.clamp(1 - math.exp(-smooth * 32 * math.max(dt, 0.001)), 0.02, 1.0)
 					local newYaw = (curYaw + angleDeltaDeg(targetYaw, curYaw) * alpha) % 360
 					local newPitch = math.clamp(curPitch + (targetPitch - curPitch) * alpha, -85, 85)
 					pcall(CameraService.setViewAngles, newYaw, newPitch)
 					ensureIdentity()
 				end
+			end
+		end
+
+		-- Lock Line (Crosshair -> Predicted Ballistics Point)
+		if lockLineDraw then
+			if state.lockLine and aimScreenPos and lockedTargetChar then
+				lockLineDraw.From = center
+				lockLineDraw.To = aimScreenPos
+				lockLineDraw.Color = palette.lock
+				lockLineDraw.Visible = true
+			else
+				lockLineDraw.Visible = false
+			end
+		end
+
+		-- Target Lock HUD Card
+		if targetHudBg and targetHudBorder and targetHudText then
+			if state.targetHud and lockedTargetChar and bestTargetHum and inCombatView then
+				local tName = tostring(lockedTargetChar:GetAttribute("DisplayName") or lockedTargetChar.Name)
+				local tHp = math.floor(bestTargetHum.Health)
+				local tMaxHp = math.max(1, math.floor(bestTargetHum.MaxHealth))
+				local hLv = tonumber(lockedTargetChar:GetAttribute("HelmetLevel")) or 0
+				local vLv = tonumber(lockedTargetChar:GetAttribute("VestLevel")) or 0
+				local vehBadge = bestTargetInVeh
+					and (bestTargetIsDriver and string.format(" [DRIVER %dkm/h]", math.floor(bestTargetSpdKmh)) or string.format(" [CAR %dkm/h]", math.floor(bestTargetSpdKmh)))
+					or ""
+				local txt = string.format("LOCK: %s%s | HP %d/%d | %.0fm | Lead %dms | H%d/V%d", tName, vehBadge, tHp, tMaxHp, bestTargetDistM, lockedFlightMs, hLv, vLv)
+				local boxW = math.clamp(#txt * 7.2 + 24, 240, 560)
+				local boxH = 26
+				local bx = center.X - boxW * 0.5
+				local by = vp.Y - 96
+				targetHudBg.Position = Vector2.new(bx, by)
+				targetHudBg.Size = Vector2.new(boxW, boxH)
+				targetHudBg.Visible = true
+				targetHudBorder.Position = Vector2.new(bx, by)
+				targetHudBorder.Size = Vector2.new(boxW, boxH)
+				targetHudBorder.Color = bestTargetInVeh and palette.driver or palette.lock
+				targetHudBorder.Visible = true
+				targetHudText.Text = txt
+				targetHudText.Position = Vector2.new(center.X, by + 6)
+				targetHudText.Visible = true
+			else
+				targetHudBg.Visible = false
+				targetHudBorder.Visible = false
+				targetHudText.Visible = false
+			end
+		end
+
+		-- 360° Threat & Proximity Banner
+		if threatBanner then
+			if state.threatWarning and inCombatView then
+				if aimingAtMeName then
+					threatBanner.Text = string.format("!! AIMING AT YOU: %s (%.0fm) !!", aimingAtMeName, aimingAtMeDist)
+					threatBanner.Color = Color3.fromRGB(255, 55, 75)
+					threatBanner.Position = Vector2.new(center.X, 48)
+					threatBanner.Visible = true
+				elseif nearEnemyName then
+					threatBanner.Text = string.format("NEARBY ENEMY: %s (%.0fm %s)", nearEnemyName, nearEnemyDist, nearEnemyDir)
+					threatBanner.Color = Color3.fromRGB(251, 146, 60)
+					threatBanner.Position = Vector2.new(center.X, 48)
+					threatBanner.Visible = true
+				else
+					threatBanner.Visible = false
+				end
+			else
+				threatBanner.Visible = false
+			end
+		end
+
+		-- Hit / Headshot / Damage Counter Pill
+		if hitHudText then
+			if state.hitCounterHud and inCombatView and (sessionHits > 0 or (tonumber(LocalPlayer:GetAttribute("Damage")) or 0) > 0) then
+				local dmgNow = math.floor(tonumber(LocalPlayer:GetAttribute("Damage")) or 0)
+				local killsNow = tonumber(LocalPlayer:GetAttribute("Kills")) or 0
+				local recent = (os.clock() - lastHitAt) < 2.2 and (" | " .. lastHitText) or ""
+				hitHudText.Text = string.format("HITS: %d | HS: %d | DMG: %d | KILLS: %d%s", sessionHits, sessionHeadshots, dmgNow, killsNow, recent)
+				hitHudText.Position = Vector2.new(center.X, vp.Y - 62)
+				hitHudText.Color = (os.clock() - lastHitAt) < 0.7 and Color3.fromRGB(250, 204, 21) or Color3.fromRGB(148, 226, 255)
+				hitHudText.Visible = true
+			else
+				hitHudText.Visible = false
 			end
 		end
 
@@ -1571,9 +2080,7 @@ function DropzoneBR.Init(ctx: any)
 
 		if shouldFireNow and inCombatView then
 			local now = os.clock()
-			if triggerAcquireAt == 0 then
-				triggerAcquireAt = now
-			end
+			if triggerAcquireAt == 0 then triggerAcquireAt = now end
 			local delaySec = math.clamp(tonumber(state.triggerDelayMs) or 35, 0, 300) / 1000
 			if (now - triggerAcquireAt) >= delaySec then
 				if not triggerFiring and type(InputService) == "table" and type(InputService.trigger) == "function" then
@@ -1591,9 +2098,7 @@ function DropzoneBR.Init(ctx: any)
 		local wUsed = 0
 		if inCombatView then
 			for _, mk in ipairs(cachedWorldMarkers) do
-				if wUsed >= MAX_WORLD_SLOTS then
-					break
-				end
+				if wUsed >= MAX_WORLD_SLOTS then break end
 				local sp, onScr = cam:WorldToViewportPoint(mk.pos)
 				if onScr and sp.Z > 0 then
 					wUsed += 1
@@ -1608,9 +2113,7 @@ function DropzoneBR.Init(ctx: any)
 				end
 			end
 		end
-		for i = wUsed + 1, #worldSlots do
-			hideWorldSlot(worldSlots[i])
-		end
+		for i = wUsed + 1, #worldSlots do hideWorldSlot(worldSlots[i]) end
 
 		-- Safe Zone & Red Barrage HUD Indicators
 		if state.espZoneInfo and inCombatView then
@@ -1631,8 +2134,7 @@ function DropzoneBR.Init(ctx: any)
 				if bR > 0 then
 					local bCX = tonumber(matchInfo:GetAttribute("BarrageCX")) or 0
 					local bCZ = tonumber(matchInfo:GetAttribute("BarrageCZ")) or 0
-					local dB = Vector2.new(myPos.X - bCX, myPos.Z - bCZ).Magnitude
-					inBarrage = dB <= (bR + 40)
+					inBarrage = Vector2.new(myPos.X - bCX, myPos.Z - bCZ).Magnitude <= (bR + 40)
 				end
 
 				if inBarrage then
@@ -1649,7 +2151,6 @@ function DropzoneBR.Init(ctx: any)
 					zoneBanner.Visible = false
 				end
 
-				-- Show on-screen beacon for Next Safe Zone center when outside
 				local nextR = tonumber(matchInfo:GetAttribute("ZoneNextR")) or -1
 				local zCX = nextR > 0 and (tonumber(matchInfo:GetAttribute("ZoneNextCX")) or 0) or (tonumber(matchInfo:GetAttribute("ZoneCX")) or 0)
 				local zCZ = nextR > 0 and (tonumber(matchInfo:GetAttribute("ZoneNextCZ")) or 0) or (tonumber(matchInfo:GetAttribute("ZoneCZ")) or 0)
@@ -1680,7 +2181,7 @@ function DropzoneBR.Init(ctx: any)
 	maid:BindRenderStep("NewsoyesDropzoneBRRender", Enum.RenderPriority.Camera.Value + 5, renderStep)
 
 	-- ============================================================
-	--  Background Loops: World Cache, Smart Auto-Loot, Auto-Heal, Doors, Reload, Scope, Lobby
+	--  Background Loop 1: World Marker Refresh
 	-- ============================================================
 	maid:Spawn(function()
 		while maid:IsAlive() do
@@ -1689,11 +2190,76 @@ function DropzoneBR.Init(ctx: any)
 		end
 	end)
 
-	-- Smart Auto-Loot (100% legitimate LootClientService.getNearby() reach!)
-	local recentPickups: { [number]: number } = {}
+	-- ============================================================
+	--  Background Loop 2: Smart Auto-Loot (Weapons + Attachments + Gear + Crates!)
+	-- ============================================================
+	local function decideWeaponSlot(itemId: string): string?
+		if type(InventoryService) ~= "table" or type(InventoryService.getWeapon) ~= "function" then
+			return nil
+		end
+		local info = WEAPON_META[itemId]
+		local isPistol = (info and info.slot == "Pistol")
+			or (type(ItemConfigMod) == "table" and type(ItemConfigMod.weaponSlotKind) == "function" and ItemConfigMod.weaponSlotKind(itemId) == "Pistol")
+		local combo = state.autoLootWeaponCombo or "AR + Sniper/DMR"
+
+		local w1 = InventoryService.getWeapon("Primary1")
+		local w2 = InventoryService.getWeapon("Primary2")
+		local wp = InventoryService.getWeapon("Pistol")
+		ensureIdentity()
+
+		if isPistol then
+			if not wp then
+				return "Pistol"
+			end
+			if combo ~= "Empty Slots Only" and wp.id ~= itemId then
+				if weaponRoleScore(itemId, combo, "Pistol") > weaponRoleScore(wp.id, combo, "Pistol") + 5 then
+					return "Pistol"
+				end
+			end
+			return nil
+		end
+
+		-- Avoid duplicating the exact same primary weapon unless both slots empty
+		if (w1 and w1.id == itemId) or (w2 and w2.id == itemId) then
+			return nil
+		end
+
+		-- Fill empty Primary slots first (smartly assigning SR/DMR to Primary2 if combo prefers it)
+		if not w1 and not w2 then
+			if combo == "AR + Sniper/DMR" and info and (info.class == "SR" or info.class == "DMR") then
+				return "Primary2"
+			end
+			return "Primary1"
+		elseif not w1 then
+			return "Primary1"
+		elseif not w2 then
+			return "Primary2"
+		end
+
+		if combo == "Empty Slots Only" then
+			return nil
+		end
+
+		-- Both Primary slots filled -> upgrade whichever slot gains the biggest score jump!
+		local s1Cur = weaponRoleScore(w1.id, combo, "Primary1")
+		local s1New = weaponRoleScore(itemId, combo, "Primary1")
+		local s2Cur = weaponRoleScore(w2.id, combo, "Primary2")
+		local s2New = weaponRoleScore(itemId, combo, "Primary2")
+
+		local gain1 = s1New - s1Cur
+		local gain2 = s2New - s2Cur
+		if gain1 >= gain2 and gain1 >= 8 then
+			return "Primary1"
+		elseif gain2 > gain1 and gain2 >= 8 then
+			return "Primary2"
+		end
+		return nil
+	end
+
+	local recentPickups: { [any]: number } = {}
 	maid:Spawn(function()
 		while maid:IsAlive() do
-			if state.autoLoot and type(LootService) == "table" and type(LootService.getNearby) == "function" and type(LootService.pickUp) == "function" then
+			if state.autoLoot and type(LootService) == "table" and type(LootService.getNearby) == "function" then
 				pcall(function()
 					local char = getMyChar()
 					if not char or char:GetAttribute("Knocked") == true or char:GetAttribute("Deploy") ~= nil or char:GetAttribute("InVehicle") == true then
@@ -1702,39 +2268,124 @@ function DropzoneBR.Init(ctx: any)
 					if triggerFiring then
 						return
 					end
+					local now = os.clock()
+
+					-- A) Auto-Loot Open Death Crate / Supply Crate
+					if state.autoLootCrates and type(LootService.getOpenContainer) == "function" and type(InventoryService) == "table" then
+						local container = LootService.getOpenContainer()
+						ensureIdentity()
+						if type(container) == "table" and container.uid and type(container.items) == "table" then
+							local ammoNeeds = type(InventoryService.weaponAmmoIds) == "function" and InventoryService.weaponAmmoIds() or {}
+							ensureIdentity()
+							for idx, cItem in ipairs(container.items) do
+								if type(cItem) == "table" then
+									local cKey = tostring(container.uid) .. ":" .. tostring(idx)
+									if not recentPickups[cKey] or (now - recentPickups[cKey]) > 0.9 then
+										local cid = tostring(cItem.itemId or cItem.id or "")
+										local cWep = cItem.weapon ~= nil or WEAPON_META[cid] ~= nil
+										local cCat = (type(ItemConfigMod) == "table" and ItemConfigMod.categoryOf(cid)) or ""
+										ensureIdentity()
+										if cWep and state.autoLootWeapons then
+											local slot = decideWeaponSlot(cid)
+											if slot and type(InventoryService.take) == "function" then
+												recentPickups[cKey] = now
+												pcall(InventoryService.take, container.uid, idx, 1, slot)
+												ensureIdentity()
+												return
+											end
+										elseif cCat == "Attachment" and state.autoLootAttachments and type(InventoryService.compatibleTargets) == "function" and type(InventoryService.attachFromContainer) == "function" then
+											local targets = InventoryService.compatibleTargets(cid)
+											ensureIdentity()
+											if type(targets) == "table" then
+												for _, tgt in ipairs(targets) do
+													if tgt.occupied == nil then
+														recentPickups[cKey] = now
+														pcall(InventoryService.attachFromContainer, tgt.slot, container.uid, idx)
+														ensureIdentity()
+														return
+													end
+												end
+											end
+										else
+											local isUpg = type(InventoryService.isUpgrade) == "function" and InventoryService.isUpgrade(cid, cItem.dur) or false
+											local fit = type(InventoryService.canFit) == "function" and (tonumber(InventoryService.canFit(cid, cItem.count or 1)) or 0) or 0
+											ensureIdentity()
+											local want = isUpg or (fit > 0 and (cCat == "Heal" or cCat == "Boost" or ammoNeeds[cid] == true or not state.autoLootUpgradesOnly))
+											if want and type(InventoryService.take) == "function" then
+												recentPickups[cKey] = now
+												pcall(InventoryService.take, container.uid, idx, cItem.count or 1)
+												ensureIdentity()
+												return
+											end
+										end
+									end
+								end
+							end
+						end
+					end
+
+					-- B) Ground Loot (Legitimate LootClientService.getNearby() reach!)
 					local nearby = LootService.getNearby()
 					ensureIdentity()
 					if type(nearby) ~= "table" then
 						return
 					end
-					local now = os.clock()
 					for _, item in ipairs(nearby) do
 						local uid = item.uid
 						if type(uid) == "number" and (not recentPickups[uid] or (now - recentPickups[uid]) > 0.85) then
+							local itemId = tostring(item.itemId or "")
 							local canTake = tonumber(item.canTake) or 0
 							local isWeapon = item.weapon ~= nil
 							local cat = tostring(item.category or "")
-							local shouldPick = false
-							if state.autoLootUpgradesOnly then
-								if item.upgrade == true then
-									shouldPick = true
-								elseif not isWeapon and item.need == true and canTake > 0 then
-									shouldPick = true
-								elseif (cat == "Heal" or cat == "Boost") and canTake > 0 then
-									shouldPick = true
+
+							-- 1) Smart Auto-Loot Weapons (Empty Slots + Combo Upgrades)
+							if isWeapon and state.autoLootWeapons then
+								local targetSlot = decideWeaponSlot(itemId)
+								if targetSlot then
+									recentPickups[uid] = now
+									pcall(LootService.pickUp, uid, 1, targetSlot)
+									ensureIdentity()
+									break
 								end
-							else
-								if not isWeapon and canTake > 0 then
-									shouldPick = true
-								elseif item.upgrade == true then
-									shouldPick = true
-								end
-							end
-							if shouldPick then
-								recentPickups[uid] = now
-								pcall(LootService.pickUp, uid)
+							-- 2) Smart Auto-Attach Ground Attachments into empty weapon slots
+							elseif cat == "Attachment" and state.autoLootAttachments and type(InventoryService) == "table" and type(InventoryService.compatibleTargets) == "function" and type(InventoryService.attachFromGround) == "function" then
+								local targets = InventoryService.compatibleTargets(itemId)
 								ensureIdentity()
-								break
+								local attached = false
+								if type(targets) == "table" then
+									for _, tgt in ipairs(targets) do
+										if tgt.occupied == nil then
+											recentPickups[uid] = now
+											pcall(InventoryService.attachFromGround, tgt.slot, uid)
+											ensureIdentity()
+											attached = true
+											break
+										end
+									end
+								end
+								if attached then break end
+							-- 3) Gear Upgrades, Meds, Boosts, Ammo & Needed Items
+							elseif not isWeapon then
+								local shouldPick = false
+								if state.autoLootUpgradesOnly then
+									if item.upgrade == true then
+										shouldPick = true
+									elseif item.need == true and canTake > 0 then
+										shouldPick = true
+									elseif (cat == "Heal" or cat == "Boost") and canTake > 0 then
+										shouldPick = true
+									end
+								else
+									if canTake > 0 or item.upgrade == true then
+										shouldPick = true
+									end
+								end
+								if shouldPick then
+									recentPickups[uid] = now
+									pcall(LootService.pickUp, uid)
+									ensureIdentity()
+									break
+								end
 							end
 						end
 					end
@@ -1744,10 +2395,16 @@ function DropzoneBR.Init(ctx: any)
 		end
 	end)
 
-	-- Auto-Heal, Auto-Boost, Auto-Open Doors, Auto-Reload, Clear Scope, Lobby Auto-Queue
+	-- ============================================================
+	--  Background Loop 3: Heal, Boost, Doors, Revive, Refuel, Full-Auto, Auto-Swap, Scope, Lobby
+	-- ============================================================
 	local lastDoorToggleAt = 0
 	local lastHealTryAt = 0
 	local lastReloadTryAt = 0
+	local lastSwapTryAt = 0
+	local lastFireModeTryAt = 0
+	local lastReviveTryAt = 0
+	local lastRefuelTryAt = 0
 	local lastQueueTryAt = 0
 
 	maid:Spawn(function()
@@ -1760,7 +2417,7 @@ function DropzoneBR.Init(ctx: any)
 					alive, hum = isAliveChar(char)
 				end
 
-				-- Clear Scope Overlay (keeps crosshair reticle, hides black mask frames)
+				-- Clear Scope Vignette
 				local pgui = LocalPlayer:FindFirstChildOfClass("PlayerGui")
 				if pgui then
 					local scopeGui = pgui:FindFirstChild("CombatScope")
@@ -1780,50 +2437,129 @@ function DropzoneBR.Init(ctx: any)
 					end
 				end
 
-				-- Auto-Heal & Auto-Boost
-				if alive and hum and char and char:GetAttribute("Knocked") ~= true and char:GetAttribute("Deploy") == nil and char:GetAttribute("UsingItem") == nil then
-					if type(HealService) == "table" and type(HealService.useBest) == "function" and (now - lastHealTryAt) > 1.2 then
-						local hState = type(HealService.getState) == "function" and HealService.getState() or nil
+				if alive and hum and char and char:GetAttribute("Knocked") ~= true and char:GetAttribute("Deploy") == nil then
+					local usingItem = char:GetAttribute("UsingItem") ~= nil
+
+					-- Weapon Automation: Auto Full-Auto, Auto-Reload, Auto-Swap on Empty, No Sway Sync
+					if type(WeaponService) == "table" and type(WeaponService.getState) == "function" then
+						local ws = WeaponService.getState()
+						local wStats = type(WeaponService.getStats) == "function" and WeaponService.getStats() or nil
 						ensureIdentity()
-						if hState == nil and not triggerFiring then
-							local hpPct = (hum.Health / math.max(hum.MaxHealth, 1)) * 100
-							if state.autoHeal and hpPct <= (tonumber(state.autoHealThreshold) or 65) then
-								lastHealTryAt = now
-								pcall(HealService.useBest, "Heal")
-								ensureIdentity()
-							elseif state.autoBoost then
-								local boost = tonumber(char:GetAttribute("Boost")) or 0
-								if boost <= (tonumber(state.autoBoostThreshold) or 35) then
-									lastHealTryAt = now
-									pcall(HealService.useBest, "Boost")
+
+						if type(wStats) == "table" and type(wStats.sway) == "number" then
+							if savedSwayByStats[wStats] == nil then
+								savedSwayByStats[wStats] = wStats.sway
+							end
+							wStats.sway = state.noSway and 0 or savedSwayByStats[wStats]
+						end
+
+						if type(ws) == "table" and ws.isGun == true then
+							-- Auto Full-Auto Mode
+							if state.autoFullAuto and (now - lastFireModeTryAt) > 0.65 and type(wStats) == "table" and type(wStats.fireModes) == "table" then
+								if table.find(wStats.fireModes, "Auto") and ws.fireMode ~= "Auto" then
+									if type(InputService) == "table" and type(InputService.trigger) == "function" then
+										lastFireModeTryAt = now
+										pcall(InputService.trigger, "FireMode", "Tap")
+										ensureIdentity()
+									end
+								end
+							end
+
+							local curAmmo = tonumber(ws.ammo) or 0
+							local curReserve = tonumber(ws.reserve) or 0
+							if ws.reloading ~= true and curAmmo <= 0 then
+								if state.autoReload and curReserve > 0 and (now - lastReloadTryAt) > 0.7 and not usingItem then
+									lastReloadTryAt = now
+									pcall(WeaponService.reload)
 									ensureIdentity()
+								elseif state.autoSwapOnEmpty and curReserve <= 0 and (now - lastSwapTryAt) > 1.0 and type(WeaponService.equip) == "function" and type(InventoryService) == "table" then
+									for _, candSlot in ipairs({ "Primary1", "Primary2", "Pistol" }) do
+										if candSlot ~= ws.slot then
+											local cw = InventoryService.getWeapon(candSlot)
+											ensureIdentity()
+											if cw and ((tonumber(cw.ammo) or 0) > 0 or (InventoryService.ammoFor(cw.id) or 0) > 0) then
+												lastSwapTryAt = now
+												pcall(WeaponService.equip, candSlot)
+												ensureIdentity()
+												break
+											end
+										end
+									end
 								end
 							end
 						end
 					end
 
-					-- Auto-Open Doors
-					if state.autoOpenDoors and type(DoorService) == "table" and type(DoorService.getTarget) == "function" and type(DoorService.toggle) == "function" then
-						if (now - lastDoorToggleAt) > 0.65 then
-							local doorTarget = DoorService.getTarget()
+					if not usingItem then
+						-- Auto-Heal & Auto-Boost
+						if type(HealService) == "table" and type(HealService.useBest) == "function" and (now - lastHealTryAt) > 1.2 then
+							local hState = type(HealService.getState) == "function" and HealService.getState() or nil
 							ensureIdentity()
-							if typeof(doorTarget) == "Instance" and doorTarget:GetAttribute("Open") ~= true then
-								lastDoorToggleAt = now
-								pcall(DoorService.toggle)
-								ensureIdentity()
+							if hState == nil and not triggerFiring then
+								local hpPct = (hum.Health / math.max(hum.MaxHealth, 1)) * 100
+								if state.autoHeal and hpPct <= (tonumber(state.autoHealThreshold) or 65) then
+									lastHealTryAt = now
+									pcall(HealService.useBest, "Heal")
+									ensureIdentity()
+								elseif state.autoBoost then
+									local boost = tonumber(char:GetAttribute("Boost")) or 0
+									if boost <= (tonumber(state.autoBoostThreshold) or 35) then
+										lastHealTryAt = now
+										pcall(HealService.useBest, "Boost")
+										ensureIdentity()
+									end
+								end
 							end
 						end
-					end
 
-					-- Auto-Reload
-					if state.autoReload and type(WeaponService) == "table" and type(WeaponService.getState) == "function" and type(WeaponService.reload) == "function" then
-						if (now - lastReloadTryAt) > 0.7 then
-							local ws = WeaponService.getState()
-							ensureIdentity()
-							if type(ws) == "table" and ws.isGun == true and ws.reloading ~= true and (tonumber(ws.ammo) or 0) <= 0 and (tonumber(ws.reserve) or 0) > 0 then
-								lastReloadTryAt = now
-								pcall(WeaponService.reload)
+						-- Auto-Open Doors
+						if state.autoOpenDoors and type(DoorService) == "table" and type(DoorService.getTarget) == "function" and type(DoorService.toggle) == "function" then
+							if (now - lastDoorToggleAt) > 0.65 then
+								local doorTarget = DoorService.getTarget()
 								ensureIdentity()
+								if typeof(doorTarget) == "Instance" and doorTarget:GetAttribute("Open") ~= true then
+									lastDoorToggleAt = now
+									pcall(DoorService.toggle)
+									ensureIdentity()
+								end
+							end
+						end
+
+						-- Auto-Revive Downed Teammate
+						if state.autoRevive and not triggerFiring and type(KnockService) == "table" and type(KnockService.isReviving) == "function" and type(KnockService.findTarget) == "function" and type(KnockService.toggleRevive) == "function" then
+							if (now - lastReviveTryAt) > 1.2 then
+								local isRev = KnockService.isReviving()
+								ensureIdentity()
+								if not isRev then
+									local revTgt = KnockService.findTarget()
+									ensureIdentity()
+									if revTgt then
+										lastReviveTryAt = now
+										pcall(KnockService.toggleRevive)
+										ensureIdentity()
+									end
+								end
+							end
+						end
+
+						-- Auto-Refuel Low-Fuel Vehicle (when carrying GasCan)
+						if state.autoRefuel and not triggerFiring and type(VehicleService) == "table" and type(VehicleService.refuel) == "function" and type(InventoryService) == "table" then
+							if (now - lastRefuelTryAt) > 2.0 then
+								local gasCount = tonumber(InventoryService.count("GasCan")) or 0
+								ensureIdentity()
+								if gasCount > 0 then
+									local veh = (type(VehicleService.getVehicle) == "function" and VehicleService.getVehicle())
+										or (type(VehicleService.getInteractTarget) == "function" and VehicleService.getInteractTarget())
+									ensureIdentity()
+									if typeof(veh) == "Instance" then
+										local fuel = tonumber(veh:GetAttribute("Fuel")) or 100
+										if fuel < 75 then
+											lastRefuelTryAt = now
+											pcall(VehicleService.refuel)
+											ensureIdentity()
+										end
+									end
+								end
 							end
 						end
 					end
@@ -1847,10 +2583,82 @@ function DropzoneBR.Init(ctx: any)
 	end)
 
 	-- ============================================================
+	--  Preset Applier Helper (Updates State + Saves + Notifies)
+	-- ============================================================
+	local function applyPreset(name: string, patch: { [string]: any })
+		for k, v in pairs(patch) do
+			state[k] = v
+		end
+		autoSave()
+		ensureIdentity()
+		WindUI:Notify({
+			Title = "Preset Applied  •  " .. name,
+			Content = "ปรับค่า Combat เรียบร้อย! (เปิดแท็บใหม่หรือโหลดโปรไฟล์ซ้ำหากต้องการเห็นแถบสไลเดอร์ขยับตาม)",
+			Icon = "sparkles",
+			Duration = 3,
+		})
+	end
+
+	-- ============================================================
 	--  WindUI Tabs & Controls
 	-- ============================================================
 	local CombatTab = Window:Tab({ Title = "Combat", Icon = "crosshair" })
-	CombatTab:Section({ Title = "Ballistics Camera Aim Lock (Anti-Cheat Safe)" })
+
+	CombatTab:Section({ Title = "1-Click Combat Presets" })
+	CombatTab:Button({
+		Title = "Preset: Legit Ranked (เนียนลงแรงก์)",
+		Desc = "Smooth 0.18 | FOV 130 | Recoil 65% | Spread 50% | VisCheck ON",
+		Icon = "shield-check",
+		Callback = function()
+			applyPreset("Legit Ranked", {
+				aimLock = true, aimSmooth = 0.18, aimFov = 130, aimMaxDist = 380, aimVisCheck = true,
+				aimBallistics = true, aimLockVehicles = true, aimPrioritizeDrivers = false,
+				recoilControl = true, recoilReduction = 65, spreadControl = true, spreadReduction = 50,
+				noSway = true, triggerbot = false, autoFireOnLock = false,
+			})
+		end,
+	})
+	CombatTab:Button({
+		Title = "Preset: Balanced PvP (แนะนำ)",
+		Desc = "Smooth 0.35 | FOV 190 | Recoil 85% | Spread 75% | Vehicle Lock ON",
+		Icon = "crosshair",
+		Callback = function()
+			applyPreset("Balanced PvP", {
+				aimLock = true, aimSmooth = 0.35, aimFov = 190, aimMaxDist = 500, aimVisCheck = true,
+				aimBallistics = true, aimLockVehicles = true, aimPrioritizeDrivers = true,
+				recoilControl = true, recoilReduction = 85, spreadControl = true, spreadReduction = 75,
+				noSway = true, triggerbot = false, autoFireOnLock = false,
+			})
+		end,
+	})
+	CombatTab:Button({
+		Title = "Preset: Aggressive Lock + Auto-Fire",
+		Desc = "Smooth 0.78 | FOV 280 | Recoil 100% | Spread 100% | Auto-Fire & Driver Priority ON",
+		Icon = "flame",
+		Callback = function()
+			applyPreset("Aggressive Lock", {
+				aimLock = true, aimSmooth = 0.78, aimFov = 280, aimMaxDist = 600, aimVisCheck = true,
+				aimBallistics = true, aimLockVehicles = true, aimPrioritizeDrivers = true,
+				recoilControl = true, recoilReduction = 100, spreadControl = true, spreadReduction = 100,
+				noSway = true, autoFireOnLock = true, triggerDelayMs = 20,
+			})
+		end,
+	})
+	CombatTab:Button({
+		Title = "Preset: Long-Range Sniper",
+		Desc = "MaxDist 850m | Ballistics + Zeroing Lead | No Sway + Auto Breath + Clear Scope ON",
+		Icon = "target",
+		Callback = function()
+			applyPreset("Long-Range Sniper", {
+				aimLock = true, aimPart = "Head", aimSmooth = 0.42, aimFov = 210, aimMaxDist = 850,
+				aimVisCheck = true, aimBallistics = true, aimLeadScale = 1.0, aimLockVehicles = true,
+				recoilControl = true, recoilReduction = 90, spreadControl = true, spreadReduction = 100,
+				noSway = true, autoHoldBreath = true, clearScope = true, autoFireOnLock = false,
+			})
+		end,
+	})
+
+	CombatTab:Section({ Title = "Ballistics Camera Aim Lock & Vehicle Lock" })
 	CombatTab:Toggle({
 		Title = "Enable Aim Lock",
 		Desc = "ใช้ CameraClientService ของเกมโดยตรง (เนียนไม่กระตุก)",
@@ -1863,6 +2671,12 @@ function DropzoneBR.Init(ctx: any)
 		Values = { "Hold RMB", "ADS / Aim", "Toggle Key", "Always" },
 		Value = state.aimTriggerMode,
 		Callback = function(v: string) state.aimTriggerMode = v autoSave() end,
+	})
+	CombatTab:Dropdown({
+		Title = "Aim Toggle Keybind (สำหรับโหมด Toggle Key)",
+		Values = { "Q", "E", "F", "X", "Z", "C", "V", "LeftAlt", "LeftShift", "Tab" },
+		Value = state.aimToggleKey,
+		Callback = function(v: string) state.aimToggleKey = v autoSave() end,
 	})
 	CombatTab:Dropdown({
 		Title = "Target Hitbox Part",
@@ -1889,8 +2703,27 @@ function DropzoneBR.Init(ctx: any)
 		Callback = function(v: number) state.aimMaxDist = v autoSave() end,
 	})
 	CombatTab:Toggle({
+		Title = "Lock Vehicle Drivers & Passengers (ทะลุตัวรถ + ดักความเร็วรถ)",
+		Desc = "ยกเว้นตัวรถตอน Wall Check และใช้ความเร็วรถจริงคำนวณ Ballistics Lead",
+		Icon = "navigation",
+		Value = state.aimLockVehicles,
+		Callback = function(v: boolean) state.aimLockVehicles = v autoSave() end,
+	})
+	CombatTab:Toggle({
+		Title = "Prioritize Vehicle Drivers (เน้นล็อคคนขับรถก่อน)",
+		Icon = "zap",
+		Value = state.aimPrioritizeDrivers,
+		Callback = function(v: boolean) state.aimPrioritizeDrivers = v autoSave() end,
+	})
+	CombatTab:Toggle({
+		Title = "Drivers Only Inside Vehicles (ข้ามผู้โดยสาร ยิงคนขับก่อน)",
+		Icon = "user",
+		Value = state.aimDriversOnlyInVeh,
+		Callback = function(v: boolean) state.aimDriversOnlyInVeh = v autoSave() end,
+	})
+	CombatTab:Toggle({
 		Title = "Ballistics Drop & Velocity Lead",
-		Desc = "คำนวณแรงโน้มถ่วง แรงต้านอากาศ ระยะ Zeroing และดักหน้าเป้าจริง",
+		Desc = "คำนวณแรงโน้มถ่วง แรงต้านอากาศ ระยะ Zeroing และดักหน้าเป้า/รถจริง",
 		Icon = "target",
 		Value = state.aimBallistics,
 		Callback = function(v: boolean) state.aimBallistics = v autoSave() end,
@@ -1904,67 +2737,43 @@ function DropzoneBR.Init(ctx: any)
 	CombatTab:Toggle({ Title = "Sticky Target Lock", Icon = "lock", Value = state.aimSticky, Callback = function(v: boolean) state.aimSticky = v autoSave() end })
 	CombatTab:Toggle({ Title = "Visibility / Wall Check", Icon = "eye", Value = state.aimVisCheck, Callback = function(v: boolean) state.aimVisCheck = v autoSave() end })
 	CombatTab:Toggle({ Title = "Show FOV Circle", Icon = "circle", Value = state.showFovCircle, Callback = function(v: boolean) state.showFovCircle = v autoSave() end })
+	CombatTab:Toggle({ Title = "Target Lock HUD Card (ชื่อ/HP/ระยะ/ความเร็วรถ/Lead ms)", Icon = "info", Value = state.targetHud, Callback = function(v: boolean) state.targetHud = v autoSave() end })
+	CombatTab:Toggle({ Title = "Aim Lock Snap Line (เส้นชี้จุดดักเป้า)", Icon = "activity", Value = state.lockLine, Callback = function(v: boolean) state.lockLine = v autoSave() end })
 	CombatTab:Toggle({ Title = "Target Real Players", Icon = "user", Value = state.aimTargetPlayers, Callback = function(v: boolean) state.aimTargetPlayers = v autoSave() end })
 	CombatTab:Toggle({ Title = "Target AI Bots", Icon = "bot", Value = state.aimTargetBots, Callback = function(v: boolean) state.aimTargetBots = v autoSave() end })
 	CombatTab:Toggle({ Title = "Ignore Knocked / Downed", Icon = "shield", Value = state.aimIgnoreKnocked, Callback = function(v: boolean) state.aimIgnoreKnocked = v autoSave() end })
 	CombatTab:Toggle({ Title = "Ignore Parachuting Players", Icon = "plane", Value = state.aimIgnoreParachute, Callback = function(v: boolean) state.aimIgnoreParachute = v autoSave() end })
 
-	CombatTab:Section({ Title = "Recoil, Spread & Auto-Fire" })
-	CombatTab:Toggle({
-		Title = "Recoil & Camera Kick Control",
-		Icon = "sliders-horizontal",
-		Value = state.recoilControl,
-		Callback = function(v: boolean) state.recoilControl = v autoSave() end,
-	})
-	CombatTab:Slider({
-		Title = "Recoil Reduction (%)",
-		Step = 5,
-		Value = { Min = 0, Max = 100, Default = state.recoilReduction },
-		Callback = function(v: number) state.recoilReduction = v autoSave() end,
-	})
-	CombatTab:Toggle({
-		Title = "Bullet Spread Control",
-		Icon = "wind",
-		Value = state.spreadControl,
-		Callback = function(v: boolean) state.spreadControl = v autoSave() end,
-	})
-	CombatTab:Slider({
-		Title = "Spread Reduction (%)",
-		Step = 5,
-		Value = { Min = 0, Max = 100, Default = state.spreadReduction },
-		Callback = function(v: number) state.spreadReduction = v autoSave() end,
-	})
+	CombatTab:Section({ Title = "Recoil, Spread, Sway & Auto-Fire" })
+	CombatTab:Toggle({ Title = "Recoil & Camera Kick Control", Icon = "sliders-horizontal", Value = state.recoilControl, Callback = function(v: boolean) state.recoilControl = v autoSave() end })
+	CombatTab:Slider({ Title = "Recoil Reduction (%)", Step = 5, Value = { Min = 0, Max = 100, Default = state.recoilReduction }, Callback = function(v: number) state.recoilReduction = v autoSave() end })
+	CombatTab:Toggle({ Title = "Bullet Spread Control", Icon = "wind", Value = state.spreadControl, Callback = function(v: boolean) state.spreadControl = v autoSave() end })
+	CombatTab:Slider({ Title = "Spread Reduction (%)", Step = 5, Value = { Min = 0, Max = 100, Default = state.spreadReduction }, Callback = function(v: number) state.spreadReduction = v autoSave() end })
+	CombatTab:Toggle({ Title = "No Scope Sway (สโคปนิ่งสนิทไม่ส่าย)", Icon = "target", Value = state.noSway, Callback = function(v: boolean) state.noSway = v autoSave() end })
+	CombatTab:Toggle({ Title = "Auto Full-Auto Fire Mode (สลับ AR/SMG เป็นรัวอัตโนมัติ)", Icon = "repeat", Value = state.autoFullAuto, Callback = function(v: boolean) state.autoFullAuto = v autoSave() end })
 	CombatTab:Toggle({ Title = "Auto Hold Breath (ADS Stability)", Icon = "activity", Value = state.autoHoldBreath, Callback = function(v: boolean) state.autoHoldBreath = v autoSave() end })
 	CombatTab:Toggle({ Title = "Auto Reload When Mag Empty", Icon = "rotate-cw", Value = state.autoReload, Callback = function(v: boolean) state.autoReload = v autoSave() end })
+	CombatTab:Toggle({ Title = "Auto-Swap Weapon When Out of Ammo", Icon = "refresh-cw", Value = state.autoSwapOnEmpty, Callback = function(v: boolean) state.autoSwapOnEmpty = v autoSave() end })
 	CombatTab:Toggle({ Title = "Triggerbot (Auto-Shoot On Crosshair)", Icon = "zap", Value = state.triggerbot, Callback = function(v: boolean) state.triggerbot = v autoSave() end })
 	CombatTab:Toggle({ Title = "Auto-Fire While Aim Locked", Icon = "flame", Value = state.autoFireOnLock, Callback = function(v: boolean) state.autoFireOnLock = v autoSave() end })
-	CombatTab:Slider({
-		Title = "Triggerbot Reaction Delay (ms)",
-		Step = 5,
-		Value = { Min = 0, Max = 250, Default = state.triggerDelayMs },
-		Callback = function(v: number) state.triggerDelayMs = v autoSave() end,
-	})
-	CombatTab:Slider({
-		Title = "Triggerbot Max Distance (m)",
-		Step = 20,
-		Value = { Min = 30, Max = 400, Default = state.triggerMaxDist },
-		Callback = function(v: number) state.triggerMaxDist = v autoSave() end,
-	})
+	CombatTab:Slider({ Title = "Triggerbot Reaction Delay (ms)", Step = 5, Value = { Min = 0, Max = 250, Default = state.triggerDelayMs }, Callback = function(v: number) state.triggerDelayMs = v autoSave() end })
+	CombatTab:Slider({ Title = "Triggerbot Max Distance (m)", Step = 20, Value = { Min = 30, Max = 400, Default = state.triggerMaxDist }, Callback = function(v: number) state.triggerMaxDist = v autoSave() end })
 
 	local EspTab = Window:Tab({ Title = "ESP & Radar", Icon = "eye" })
-	EspTab:Section({ Title = "Players & Bots ESP" })
+	EspTab:Section({ Title = "Players, Bots & Vehicle Drivers ESP" })
 	EspTab:Toggle({ Title = "Enable Player / Bot ESP", Icon = "eye", Value = state.espEnabled, Callback = function(v: boolean) state.espEnabled = v autoSave() end })
-	EspTab:Slider({
-		Title = "ESP Max Distance (m)",
-		Step = 25,
-		Value = { Min = 100, Max = 1000, Default = state.espMaxDist },
-		Callback = function(v: number) state.espMaxDist = v autoSave() end,
+	EspTab:Dropdown({
+		Title = "ESP Color Palette (ชุดสีตัดกับแมพหิมะ)",
+		Values = { "Snow Contrast", "Cyber Neon", "Tactical Military", "Stealth Minimal" },
+		Value = state.espPalette,
+		Callback = function(v: string) state.espPalette = v autoSave() end,
 	})
-	EspTab:Toggle({ Title = "Show Real Players (Red)", Icon = "user", Value = state.espShowPlayers, Callback = function(v: boolean) state.espShowPlayers = v autoSave() end })
-	EspTab:Toggle({ Title = "Show AI Bots (Orange)", Icon = "bot", Value = state.espShowBots, Callback = function(v: boolean) state.espShowBots = v autoSave() end })
-	EspTab:Toggle({ Title = "Show Teammates (Green)", Icon = "users", Value = state.espShowTeammates, Callback = function(v: boolean) state.espShowTeammates = v autoSave() end })
+	EspTab:Slider({ Title = "ESP Max Distance (m)", Step = 25, Value = { Min = 100, Max = 1000, Default = state.espMaxDist }, Callback = function(v: number) state.espMaxDist = v autoSave() end })
+	EspTab:Toggle({ Title = "Show Real Players", Icon = "user", Value = state.espShowPlayers, Callback = function(v: boolean) state.espShowPlayers = v autoSave() end })
+	EspTab:Toggle({ Title = "Show AI Bots", Icon = "bot", Value = state.espShowBots, Callback = function(v: boolean) state.espShowBots = v autoSave() end })
+	EspTab:Toggle({ Title = "Show Teammates", Icon = "users", Value = state.espShowTeammates, Callback = function(v: boolean) state.espShowTeammates = v autoSave() end })
 	EspTab:Toggle({ Title = "8-Corner Tactical Boxes", Icon = "square", Value = state.espBoxes, Callback = function(v: boolean) state.espBoxes = v autoSave() end })
-	EspTab:Toggle({ Title = "Names, Distance & Status Tags", Icon = "tag", Value = state.espNames, Callback = function(v: boolean) state.espNames = v autoSave() end })
+	EspTab:Toggle({ Title = "Names, Distance & [DRV km/h] Tags", Icon = "tag", Value = state.espNames, Callback = function(v: boolean) state.espNames = v autoSave() end })
 	EspTab:Toggle({ Title = "Equipped Gun & Armor (H/V Level)", Icon = "shield", Value = state.espWeaponGear, Callback = function(v: boolean) state.espWeaponGear = v autoSave() end })
 	EspTab:Toggle({ Title = "Health Bars", Icon = "heart", Value = state.espHealth, Callback = function(v: boolean) state.espHealth = v autoSave() end })
 	EspTab:Toggle({ Title = "Bone Skeleton Lines", Icon = "activity", Value = state.espSkeleton, Callback = function(v: boolean) state.espSkeleton = v autoSave() end })
@@ -1977,31 +2786,34 @@ function DropzoneBR.Init(ctx: any)
 		Callback = function(v: boolean) state.espChams = v autoSave() end,
 	})
 
+	EspTab:Section({ Title = "Tactical Alerts & Hit Counter" })
+	EspTab:Toggle({
+		Title = "360° Threat & Enemy Aiming Warning",
+		Desc = "เตือนบนจอเมื่อมีศัตรูเข้าใกล้หรือกำลังเล็งปืนมาทางเรา",
+		Icon = "bell",
+		Value = state.threatWarning,
+		Callback = function(v: boolean) state.threatWarning = v autoSave() end,
+	})
+	EspTab:Slider({ Title = "Proximity Threat Distance (m)", Step = 5, Value = { Min = 15, Max = 80, Default = state.threatProximityDist }, Callback = function(v: number) state.threatProximityDist = v autoSave() end })
+	EspTab:Toggle({ Title = "Live Hit / Headshot / Damage Counter HUD", Icon = "trending-up", Value = state.hitCounterHud, Callback = function(v: boolean) state.hitCounterHud = v autoSave() end })
+
 	EspTab:Section({ Title = "2D Tactical Radar" })
 	EspTab:Toggle({ Title = "Enable 2D Minimap Radar", Icon = "radar", Value = state.radarEnabled, Callback = function(v: boolean) state.radarEnabled = v autoSave() end })
-	EspTab:Slider({
-		Title = "Radar Box Size (px)",
-		Step = 10,
-		Value = { Min = 100, Max = 260, Default = state.radarSize },
-		Callback = function(v: number) state.radarSize = v autoSave() end,
-	})
-	EspTab:Slider({
-		Title = "Radar Scan Range (m)",
-		Step = 25,
-		Value = { Min = 75, Max = 500, Default = state.radarRange },
-		Callback = function(v: number) state.radarRange = v autoSave() end,
-	})
+	EspTab:Toggle({ Title = "Draw Safe Zone Circle on Radar", Icon = "circle", Value = state.radarShowZone, Callback = function(v: boolean) state.radarShowZone = v autoSave() end })
+	EspTab:Toggle({ Title = "Draw Vehicles on Radar (Occupied = Purple)", Icon = "compass", Value = state.radarShowVehicles, Callback = function(v: boolean) state.radarShowVehicles = v autoSave() end })
+	EspTab:Slider({ Title = "Radar Box Size (px)", Step = 10, Value = { Min = 100, Max = 260, Default = state.radarSize }, Callback = function(v: number) state.radarSize = v autoSave() end })
+	EspTab:Slider({ Title = "Radar Scan Range (m)", Step = 25, Value = { Min = 75, Max = 500, Default = state.radarRange }, Callback = function(v: number) state.radarRange = v autoSave() end })
 
 	local WorldTab = Window:Tab({ Title = "World & Loot", Icon = "package" })
 	WorldTab:Section({ Title = "World, Vehicles & Event ESP" })
 	WorldTab:Toggle({ Title = "Supply Airdrops & Death Crates", Icon = "box", Value = state.espCrates, Callback = function(v: boolean) state.espCrates = v autoSave() end })
-	WorldTab:Toggle({ Title = "Vehicles ESP (Dacia/UAZ/Buggy/Moto)", Icon = "compass", Value = state.espVehicles, Callback = function(v: boolean) state.espVehicles = v autoSave() end })
+	WorldTab:Toggle({ Title = "Vehicles ESP (Driver/Speed/HP/Fuel)", Icon = "compass", Value = state.espVehicles, Callback = function(v: boolean) state.espVehicles = v autoSave() end })
 	WorldTab:Toggle({ Title = "Christmas Socks ESP", Icon = "gift", Value = state.espSocks, Callback = function(v: boolean) state.espSocks = v autoSave() end })
 	WorldTab:Toggle({ Title = "Recall Uplink Towers ESP", Icon = "flag", Value = state.espRecall, Callback = function(v: boolean) state.espRecall = v autoSave() end })
 	WorldTab:Toggle({ Title = "Grenade / Explosive Danger ESP", Icon = "triangle-alert", Value = state.espGrenades, Callback = function(v: boolean) state.espGrenades = v autoSave() end })
 	WorldTab:Toggle({ Title = "Safe Zone & Red Barrage HUD Alert", Icon = "map-pin", Value = state.espZoneInfo, Callback = function(v: boolean) state.espZoneInfo = v autoSave() end })
 
-	WorldTab:Section({ Title = "Ground Loot Filter" })
+	WorldTab:Section({ Title = "Ground Loot ESP Filter" })
 	WorldTab:Toggle({ Title = "Enable Ground Loot ESP", Icon = "package", Value = state.espLoot, Callback = function(v: boolean) state.espLoot = v autoSave() end })
 	WorldTab:Dropdown({
 		Title = "Loot Filter Tier",
@@ -2009,54 +2821,60 @@ function DropzoneBR.Init(ctx: any)
 		Value = state.espLootTier,
 		Callback = function(v: string) state.espLootTier = v autoSave() end,
 	})
-	WorldTab:Slider({
-		Title = "Loot ESP Max Distance (m)",
-		Step = 10,
-		Value = { Min = 30, Max = 250, Default = state.espLootMaxDist },
-		Callback = function(v: number) state.espLootMaxDist = v autoSave() end,
-	})
+	WorldTab:Slider({ Title = "Loot ESP Max Distance (m)", Step = 10, Value = { Min = 30, Max = 250, Default = state.espLootMaxDist }, Callback = function(v: number) state.espLootMaxDist = v autoSave() end })
 
 	local AutoTab = Window:Tab({ Title = "Auto & QoL", Icon = "zap" })
 	local statusPara = AutoTab:Paragraph({ Title = "Live Match Telemetry", Desc = "Loading match data..." })
-	AutoTab:Section({ Title = "Anti-Cheat Safe Automation" })
+
+	AutoTab:Section({ Title = "Smart Auto-Loot (Weapons, Attachments, Crates & Gear)" })
 	AutoTab:Toggle({
-		Title = "Smart Auto-Loot (Legit Reach)",
-		Desc = "เก็บอัตโนมัติเฉพาะของที่อยู่ในระยะเอื้อมจริงผ่าน LootClientService",
+		Title = "Master Smart Auto-Loot (Legit Reach)",
+		Desc = "เก็บอัตโนมัติเฉพาะของในระยะเอื้อมจริงผ่าน LootClientService",
 		Icon = "package",
 		Value = state.autoLoot,
 		Callback = function(v: boolean) state.autoLoot = v autoSave() end,
 	})
 	AutoTab:Toggle({
-		Title = "Only Auto-Loot Upgrades / Needs / Meds",
+		Title = "Auto-Loot Weapons (เก็บปืนเข้าช่องว่าง & อัปเกรดอัตโนมัติ)",
+		Desc = "เก็บปืนเข้า Primary1/Primary2/Pistol อัตโนมัติตาม Combo ด้านล่าง",
+		Icon = "swords",
+		Value = state.autoLootWeapons,
+		Callback = function(v: boolean) state.autoLootWeapons = v autoSave() end,
+	})
+	AutoTab:Dropdown({
+		Title = "Weapon Loadout Combo",
+		Values = { "AR + Sniper/DMR", "Double AR", "AR + SMG", "Meta Tier", "Empty Slots Only" },
+		Value = state.autoLootWeaponCombo,
+		Callback = function(v: string) state.autoLootWeaponCombo = v autoSave() end,
+	})
+	AutoTab:Toggle({
+		Title = "Auto-Attach Ground Attachments (ใส่ของแต่งปืนอัตโนมัติ)",
+		Icon = "wrench",
+		Value = state.autoLootAttachments,
+		Callback = function(v: boolean) state.autoLootAttachments = v autoSave() end,
+	})
+	AutoTab:Toggle({
+		Title = "Auto-Loot Open Death Crates / Airdrops",
+		Desc = "ดึงของอัปเกรด/ปืน/กระสุน/ยา อัตโนมัติทันทีเมื่อเปิดกล่องศพหรือ Airdrop",
+		Icon = "box",
+		Value = state.autoLootCrates,
+		Callback = function(v: boolean) state.autoLootCrates = v autoSave() end,
+	})
+	AutoTab:Toggle({
+		Title = "Only Auto-Loot Upgrades / Needs / Meds (กันกระเป๋าเต็ม)",
 		Icon = "square-check",
 		Value = state.autoLootUpgradesOnly,
 		Callback = function(v: boolean) state.autoLootUpgradesOnly = v autoSave() end,
 	})
-	AutoTab:Toggle({
-		Title = "Auto-Heal (Best MedKit/FirstAid/Bandage)",
-		Icon = "heart-pulse",
-		Value = state.autoHeal,
-		Callback = function(v: boolean) state.autoHeal = v autoSave() end,
-	})
-	AutoTab:Slider({
-		Title = "Auto-Heal HP Threshold (%)",
-		Step = 5,
-		Value = { Min = 20, Max = 90, Default = state.autoHealThreshold },
-		Callback = function(v: number) state.autoHealThreshold = v autoSave() end,
-	})
-	AutoTab:Toggle({
-		Title = "Auto-Boost (Energy Drink / Painkiller)",
-		Icon = "sparkles",
-		Value = state.autoBoost,
-		Callback = function(v: boolean) state.autoBoost = v autoSave() end,
-	})
-	AutoTab:Slider({
-		Title = "Auto-Boost Threshold",
-		Step = 5,
-		Value = { Min = 10, Max = 80, Default = state.autoBoostThreshold },
-		Callback = function(v: number) state.autoBoostThreshold = v autoSave() end,
-	})
+
+	AutoTab:Section({ Title = "Survival, Team & Vehicle Automation" })
+	AutoTab:Toggle({ Title = "Auto-Heal (Best MedKit/FirstAid/Bandage)", Icon = "heart-pulse", Value = state.autoHeal, Callback = function(v: boolean) state.autoHeal = v autoSave() end })
+	AutoTab:Slider({ Title = "Auto-Heal HP Threshold (%)", Step = 5, Value = { Min = 20, Max = 90, Default = state.autoHealThreshold }, Callback = function(v: number) state.autoHealThreshold = v autoSave() end })
+	AutoTab:Toggle({ Title = "Auto-Boost (Energy Drink / Painkiller)", Icon = "sparkles", Value = state.autoBoost, Callback = function(v: boolean) state.autoBoost = v autoSave() end })
+	AutoTab:Slider({ Title = "Auto-Boost Threshold", Step = 5, Value = { Min = 10, Max = 80, Default = state.autoBoostThreshold }, Callback = function(v: number) state.autoBoostThreshold = v autoSave() end })
 	AutoTab:Toggle({ Title = "Auto-Open Doors On Approach", Icon = "folder-open", Value = state.autoOpenDoors, Callback = function(v: boolean) state.autoOpenDoors = v autoSave() end })
+	AutoTab:Toggle({ Title = "Auto-Revive Downed Teammates", Icon = "user-plus", Value = state.autoRevive, Callback = function(v: boolean) state.autoRevive = v autoSave() end })
+	AutoTab:Toggle({ Title = "Auto-Refuel Vehicle (เมื่อถือถังน้ำมันใกล้รถ)", Icon = "gauge", Value = state.autoRefuel, Callback = function(v: boolean) state.autoRefuel = v autoSave() end })
 	AutoTab:Toggle({ Title = "Lobby Auto-Queue (Auto Ready)", Icon = "play", Value = state.lobbyAutoQueue, Callback = function(v: boolean) state.lobbyAutoQueue = v autoSave() end })
 
 	AutoTab:Section({ Title = "Visual Clarity" })
@@ -2073,7 +2891,7 @@ function DropzoneBR.Init(ctx: any)
 	})
 	AutoTab:Toggle({ Title = "Disable Zone Screen Blur", Icon = "sun", Value = state.noZoneBlur, Callback = function(v: boolean) state.noZoneBlur = v autoSave() end })
 
-	-- Live Telemetry & Mini-HUD Subtitle (English-only for HUD font!)
+	-- Live Telemetry & Mini-HUD Subtitle (English-only!)
 	maid:Spawn(function()
 		while maid:IsAlive() do
 			pcall(function()
@@ -2093,24 +2911,25 @@ function DropzoneBR.Init(ctx: any)
 					local okW, ws = pcall(WeaponService.getState)
 					ensureIdentity()
 					if okW and type(ws) == "table" and ws.weaponId then
-						gunText = string.format("%s (%d/%d | %dm)", tostring(ws.weaponId), tonumber(ws.ammo) or 0, tonumber(ws.reserve) or 0, tonumber(ws.zeroing) or 100)
+						gunText = string.format("%s [%s] (%d/%d | %dm)", tostring(ws.weaponId), tostring(ws.fireMode or "-"), tonumber(ws.ammo) or 0, tonumber(ws.reserve) or 0, tonumber(ws.zeroing) or 100)
 					end
 				end
 
 				local liveFolderNow = Workspace:FindFirstChild("Live")
-				local humans, bots = 0, 0
+				local humans, bots, inCars = 0, 0, 0
 				if liveFolderNow then
 					for _, c in ipairs(liveFolderNow:GetChildren()) do
 						if c:IsA("Model") and c:GetAttribute("Eliminated") ~= true then
 							if c:GetAttribute("IsBot") == true then bots += 1 else humans += 1 end
+							if c:GetAttribute("InVehicle") == true then inCars += 1 end
 						end
 					end
 				end
 
 				ensureIdentity()
 				statusPara:SetDesc(string.format(
-					"Map: %s (%s) | Alive: %d (%d Teams)\nEntities: %d Players / %d Bots | Zone P%d (%s)\nWeapon: %s\nKills: %d | Damage: %d | Socks: %d",
-					mapId, role, aliveCnt, teamsCnt, humans, bots, zPhase, zState, gunText, kills, dmg, socks
+					"Map: %s (%s) | Alive: %d (%d Teams)\nEntities: %d Players / %d Bots / %d In Vehicles\nZone P%d (%s) | Weapon: %s\nKills: %d | Damage: %d | Hits: %d (HS %d) | Socks: %d",
+					mapId, role, aliveCnt, teamsCnt, humans, bots, inCars, zPhase, zState, gunText, kills, dmg, sessionHits, sessionHeadshots, socks
 				))
 				overlay.SetSubtitle(string.format("Dropzone %s | Alive:%d (%dP/%dB) | K:%d", mapId, aliveCnt, humans, bots, kills))
 			end)
@@ -2118,7 +2937,6 @@ function DropzoneBR.Init(ctx: any)
 		end
 	end)
 
-	-- Shared Universal Movement/Visuals + Profiles/Themes/Switch Game/Unload Tabs
 	UF.BuildPlayerAndUtilityTabs(ctx, Window, state, engine, autoSave, true)
 	UF.BuildSharedFooterTabs(
 		ctx, Window, entry.id, activeProfile,
@@ -2133,8 +2951,8 @@ function DropzoneBR.Init(ctx: any)
 
 	ensureIdentity()
 	WindUI:Notify({
-		Title = "Newsoyes Hub  •  Dropzone BR",
-		Content = "โหลด Dropzone Battle Royale (AC-Safe Suite) สำเร็จโดย Team Newsoyes!",
+		Title = "Newsoyes Hub v" .. entry.version .. "  •  Dropzone BR",
+		Content = "โหลด Dropzone BR PRO (Vehicle Lock + Auto-Loot Weapons + Presets) สำเร็จ!",
 		Icon = "crown",
 		Duration = 3,
 	})

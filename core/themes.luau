@@ -2,7 +2,7 @@
 
 local Themes = {}
 
-Themes.VERSION = "3.9.0"
+Themes.VERSION = "3.10.0"
 
 Themes.CUSTOM_THEMES = {
 	{
@@ -80,7 +80,20 @@ Themes.LIST = {
 	"Light",
 }
 
-Themes.CHANGELOG = [[v3.9.0 — Dropzone Battle Royale (KOBALT/Deathmatch/Lobby), 7-Game Hub & Instant Smart-SHA Short Loader (Team Newsoyes)
+Themes.CHANGELOG = [[v3.10.0 — Dropzone BR Pro Update: Vehicle Driver Lock, Smart Weapon/Crate Auto-Loot, Tactical Alerts & 1-Click Presets (Team Newsoyes)
+• อัปเกรดระบบล็อคเป้าหมายในรถ (Vehicle Driver & Passenger Lock):
+  - แยก Raycast Wall Check สำหรับคนในรถให้ทะลุตัวรถ/กระจก (สอดคล้องกับ VehicleFire.throughHit ของเกม) พร้อมดึงความเร็ว 3 มิติของรถจริงเข้าสูตร Ballistics Lead ยิงคนขับที่กำลังซิ่งโดนแม่นยำ
+  - เพิ่มสวิตช์เลือกเน้นล็อคคนขับก่อน (Prioritize Vehicle Drivers) / ล็อคเฉพาะคนขับ + ป้าย ESP [DRV km/h] และสีเฉพาะรถที่มีคนขับบน ESP และ 2D Radar
+• เพิ่มระบบ Smart Auto-Loot Weapons, Attachments & Open Crates:
+  - เก็บปืนเข้าช่องว่าง (Primary1 / Primary2 / Pistol) และอัปเกรดปืนอัตโนมัติตามชุด Loadout Combo ที่เลือกได้ 5 แบบ (AR + Sniper/DMR, Double AR, AR + SMG, Meta Tier, Empty Slots Only) ครอบคลุมปืนทั้ง 29 กระบอก
+  - ออโต้ใส่ของแต่งปืนจากพื้นเข้าช่องว่าง (Auto-Attach) และออโต้ดึงของอัปเกรด/ปืน/กระสุน/ยาจากกล่องศพและ Airdrop ทันทีที่เปิดกล่อง
+• เพิ่มฟีเจอร์เสริม Tactical & Team QoL:
+  - No Scope Sway (สโคปนิ่งสนิท), Auto Full-Auto (สลับ AR/SMG เป็นโหมดรัวอัตโนมัติ), Auto-Swap ปืนสำรองเมื่อกระสุนหมดเกลี้ยง
+  - 360° Threat & Enemy Aiming Warning (เตือนศัตรูเข้าใกล้/กำลังเล็งมาหาเรา), Live Hit/Headshot/Damage Counter HUD, วาดวง Safe Zone + จุดรถบน 2D Radar
+  - Auto-Revive เพื่อนร่วมทีมที่ล้มเมื่อเดินเข้าใกล้ และ Auto-Refuel เติมน้ำมันรถอัตโนมัติเมื่อถือถังน้ำมัน
+• เพิ่มการปรับแต่ง UI & HUD ครบชุด: ปุ่ม Preset 1 คลิก 4 สาย (Legit Ranked / Balanced PvP / Aggressive Lock / Long-Range Sniper), เลือกปุ่มลัด Aim Keybind เอง, ชุดสี ESP 4 ธีม (ค่าเริ่มต้น Snow Contrast ตัดกับหิมะแมพ KOBALT ชัดเจน) และ Target Lock HUD Card + Snap Line
+
+v3.9.0 — Dropzone Battle Royale (KOBALT/Deathmatch/Lobby), 7-Game Hub & Instant Smart-SHA Short Loader (Team Newsoyes)
 • เพิ่มเกมใหม่ Dropzone Battle Royale (Universe 10769850944 — รองรับครบทั้ง Lobby, KOBALT และ Deathmatch WAREHOUSE) แบบ AC-Safe Full Suite:
   - Camera Aim Lock ผ่าน CameraClientService จริง + คำนวณ Ballistics (แรงโน้มถ่วง, แรงต้านอากาศ, หักล้างระยะ Zeroing อัตโนมัติ, ดักหน้าความเร็วเป้าหมาย) พร้อม Wall Check, Sticky Lock, FOV Circle และตัวกรองคน/บอท/คนล้ม/ร่มชูชีพ
   - Recoil & Camera Kick/Shake Control (0-100%) + Bullet Spread Control (0-100%) + Auto Hold Breath + Auto Reload + Triggerbot / Auto-Fire ผ่าน InputClientService จริง
