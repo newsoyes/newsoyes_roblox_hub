@@ -883,17 +883,11 @@ function HoodRivals.Init(ctx: any)
 		end
 
 		if state.targetNpcs then
-			for _, obj in ipairs(Workspace:GetChildren()) do
-				if obj:IsA("Model") and obj ~= LocalPlayer.Character and not Players:GetPlayerFromCharacter(obj) and isAliveCharacter(obj) then
-					table.insert(candidates, obj)
-				end
-			end
-			local gr = Workspace:FindFirstChild("GunRange")
-			local npcs = gr and gr:FindFirstChild("Npcs")
-			if npcs then
-				for _, npc in ipairs(npcs:GetChildren()) do
-					if npc:IsA("Model") and isAliveCharacter(npc) then
-						table.insert(candidates, npc)
+			for _, obj in ipairs(Workspace:GetDescendants()) do
+				if obj:IsA("Humanoid") and obj.Health > 0 then
+					local model = obj.Parent
+					if model and model:IsA("Model") and model ~= LocalPlayer.Character and not Players:GetPlayerFromCharacter(model) then
+						table.insert(candidates, model)
 					end
 				end
 			end
@@ -916,9 +910,16 @@ function HoodRivals.Init(ctx: any)
 		end
 
 		if bestPart then
-			local targetCF = CFrame.lookAt(cam.CFrame.Position, bestPart.Position)
+			local screenPos = cam:WorldToViewportPoint(bestPart.Position)
 			local alpha = math.clamp((dt * 60) / math.max(state.aimSmooth, 1), 0, 1)
-			cam.CFrame = cam.CFrame:Lerp(targetCF, alpha)
+			if typeof(mousemoverel) == "function" and UserInputService.MouseBehavior == Enum.MouseBehavior.LockCenter then
+				local dx = (screenPos.X - mousePos.X) * alpha
+				local dy = (screenPos.Y - mousePos.Y) * alpha
+				pcall(mousemoverel, dx, dy)
+			else
+				local targetCF = CFrame.lookAt(cam.CFrame.Position, bestPart.Position)
+				cam.CFrame = cam.CFrame:Lerp(targetCF, alpha)
+			end
 		end
 	end)
 
@@ -927,6 +928,8 @@ function HoodRivals.Init(ctx: any)
 	local reloadRemote = gunRemotes and gunRemotes:FindFirstChild("Reload")
 	local lastReloadTick = 0
 	local lastQueueTick = 0
+	local lastCollectTick = 0
+	local collectedCooldowns: { [Instance]: number } = {}
 
 	maid:Connect(RunService.RenderStepped, function(dt: number)
 		local cam = Workspace.CurrentCamera
@@ -997,28 +1000,40 @@ function HoodRivals.Init(ctx: any)
 			end
 		end
 
-		-- Auto Collect Drops / Items & Auto Open Cases (throttled 1s)
-		if (state.autoCollect or state.autoOpenCases) and (os.clock() - lastReloadTick) > 1.0 then
-			lastReloadTick = os.clock()
+		-- Auto Collect Drops / Items & Armor & Auto Open Cases (throttled 1.5s)
+		if (state.autoCollect or state.autoOpenCases) and (os.clock() - lastCollectTick) > 1.5 then
+			lastCollectTick = os.clock()
 			if state.autoCollect then
 				local char = LocalPlayer.Character
 				local hrp = char and char:FindFirstChild("HumanoidRootPart") :: BasePart?
 				if hrp then
 					local bestTier = getBestOwnedWeaponTier()
+					local now = os.clock()
 					for _, obj in ipairs(Workspace:GetDescendants()) do
-						if obj:IsA("Tool") and obj:FindFirstChild("Handle") and not obj:FindFirstAncestorOfClass("Model") then
-							if getWeaponTier(obj.Name) > bestTier then
-								local handle = obj:FindFirstChild("Handle")
-								if handle and handle:IsA("BasePart") and typeof(firetouchinterest) == "function" then
-									pcall(firetouchinterest, hrp, handle, 0)
-									pcall(firetouchinterest, hrp, handle, 1)
+						local lastTouched = collectedCooldowns[obj]
+						if not lastTouched or (now - lastTouched) > 5.0 then
+							local lowerName = obj.Name:lower()
+							local isArmor = lowerName:find("armor") or lowerName:find("shield") or lowerName:find("vest") or lowerName:find("kevlar")
+							if obj:IsA("Tool") and obj:FindFirstChild("Handle") and not obj:FindFirstAncestorOfClass("Model") then
+								if isArmor or getWeaponTier(obj.Name) > bestTier then
+									local handle = obj:FindFirstChild("Handle")
+									if handle and handle:IsA("BasePart") and (handle.Position - hrp.Position).Magnitude <= 45 and typeof(firetouchinterest) == "function" then
+										collectedCooldowns[obj] = now
+										pcall(firetouchinterest, hrp, handle, 0)
+										pcall(firetouchinterest, hrp, handle, 1)
+									end
 								end
-							end
-						elseif obj:IsA("ProximityPrompt") and obj.Enabled and obj.Name ~= "SeatPrompt" then
-							local parentPart = obj.Parent
-							if parentPart and parentPart:IsA("BasePart") and (parentPart.Position - hrp.Position).Magnitude <= 35 then
-								if typeof(fireproximityprompt) == "function" then
-									pcall(fireproximityprompt, obj)
+							elseif isArmor and obj:IsA("BasePart") and obj:FindFirstChildOfClass("TouchTransmitter") and (obj.Position - hrp.Position).Magnitude <= 45 and typeof(firetouchinterest) == "function" then
+								collectedCooldowns[obj] = now
+								pcall(firetouchinterest, hrp, obj, 0)
+								pcall(firetouchinterest, hrp, obj, 1)
+							elseif obj:IsA("ProximityPrompt") and obj.Enabled and obj.Name ~= "SeatPrompt" then
+								local parentPart = obj.Parent
+								if parentPart and parentPart:IsA("BasePart") and (parentPart.Position - hrp.Position).Magnitude <= 25 then
+									if typeof(fireproximityprompt) == "function" then
+										collectedCooldowns[obj] = now
+										pcall(fireproximityprompt, obj)
+									end
 								end
 							end
 						end
