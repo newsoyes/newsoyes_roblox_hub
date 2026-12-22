@@ -1,7 +1,7 @@
 -- ============================================================
 --  Newsoyes Hub v3.12.0 (Bundled Single-File Release)
 --  Team: Newsoyes
---  Built: 2026-12-22 22:34:10
+--  Built: 2026-12-22 22:47:34
 --  DO NOT EDIT DIRECTLY -- edit core/ or games/ and run: python build.py
 -- ============================================================
 
@@ -9901,7 +9901,7 @@ function HoodRivals.Init(ctx: any)
 		end)
 	end
 
-	maid:GiveTask(UserInputService.JumpRequest:Connect(function()
+	maid:Connect(UserInputService.JumpRequest, function()
 		if state.infJump then
 			local char = LocalPlayer.Character
 			local hum = char and char:FindFirstChildOfClass("Humanoid")
@@ -9909,7 +9909,7 @@ function HoodRivals.Init(ctx: any)
 				hum:ChangeState(Enum.HumanoidStateType.Jumping)
 			end
 		end
-	end))
+	end)
 
 	local espCache: { [Model]: { Box: any, Name: any, HealthBg: any, HealthBar: any } } = {}
 	local function removeEspEntry(model: Model)
@@ -9971,7 +9971,7 @@ function HoodRivals.Init(ctx: any)
 	local lastReloadTick = 0
 	local lastQueueTick = 0
 
-	maid:GiveTask(RunService.RenderStepped:Connect(function(dt: number)
+	maid:Connect(RunService.RenderStepped, function(dt: number)
 		local cam = Workspace.CurrentCamera
 		if not cam then
 			return
@@ -10275,9 +10275,9 @@ function HoodRivals.Init(ctx: any)
 				removeEspEntry(model)
 			end
 		end
-	end))
+	end)
 
-	maid:GiveTask(function()
+	maid:Add(function()
 		if fovCircle then
 			pcall(function()
 				fovCircle:Remove()
@@ -10302,7 +10302,7 @@ function HoodRivals.Init(ctx: any)
 
 	Window:OnDestroy(function()
 		autoSave(true)
-		maid:DoCleaning()
+		maid:Destroy()
 	end)
 end
 
