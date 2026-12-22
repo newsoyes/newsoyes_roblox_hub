@@ -17,7 +17,7 @@ local HoodRivals = {}
 local AIM_PARTS = { "HeadHitbox", "Head", "UpperTorso", "HumanoidRootPart" }
 local AIM_MODES = { "Hold Right Mouse", "Always On", "While Firing" }
 local HITBOX_PARTS = { "HeadHitbox", "Head", "HumanoidRootPart" }
-local QUEUE_MODES = { "1v1", "2v2", "3v1", "3v3" }
+local QUEUE_MODES = { "1v1", "Ranked 1v1", "2v2", "3v1", "3v3" }
 
 local WEAPON_TIERS: { [string]: number } = {
 	Raygun = 100,
