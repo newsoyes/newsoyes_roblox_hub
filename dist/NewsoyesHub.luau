@@ -1,7 +1,7 @@
 -- ============================================================
 --  Newsoyes Hub v3.12.0 (Bundled Single-File Release)
 --  Team: Newsoyes
---  Built: 2026-12-22 23:13:35
+--  Built: 2026-12-22 23:31:44
 --  DO NOT EDIT DIRECTLY -- edit core/ or games/ and run: python build.py
 -- ============================================================
 
@@ -9284,6 +9284,8 @@ local function getDefaultState(universalDefaults: { [string]: any }): { [string]
 		targetNpcs = true,
 		-- Weapon
 		noRecoil = false,
+		noSpread = false,
+		infAmmo = false,
 		autoReload = false,
 		triggerbot = false,
 		rapidFire = false,
@@ -9557,6 +9559,26 @@ function HoodRivals.Init(ctx: any)
 		Value = state.rapidFire,
 		Callback = function(v: boolean)
 			state.rapidFire = v
+			autoSave()
+		end,
+	})
+
+	CombatTab:Toggle({
+		Title = "No Spread",
+		Desc = "Zeroes weapon spread for laser accuracy",
+		Value = state.noSpread,
+		Callback = function(v: boolean)
+			state.noSpread = v
+			autoSave()
+		end,
+	})
+
+	CombatTab:Toggle({
+		Title = "Infinite Ammo (Clip)",
+		Desc = "Locks clip ammo to max capacity",
+		Value = state.infAmmo,
+		Callback = function(v: boolean)
+			state.infAmmo = v
 			autoSave()
 		end,
 	})
@@ -10173,14 +10195,34 @@ function HoodRivals.Init(ctx: any)
 			end
 		end
 
-		-- Rapid Fire
-		if state.rapidFire then
+		-- Rapid Fire / No Spread / Infinite Ammo
+		if state.rapidFire or state.noSpread or state.infAmmo then
 			local tool = getEquippedTool()
-			if tool then
-				local stats = tool:FindFirstChild("Stats")
-				local fr = stats and stats:FindFirstChild("FireRate")
-				if fr and fr:IsA("NumberValue") and fr.Value > 0.03 then
-					fr.Value = 0.03
+			local stats = tool and tool:FindFirstChild("Stats")
+			if stats then
+				if state.rapidFire then
+					local fr = stats:FindFirstChild("FireRate")
+					if fr and fr:IsA("NumberValue") and fr.Value > 0.03 then
+						fr.Value = 0.03
+					end
+				end
+				if state.noSpread then
+					for _, key in ipairs({ "Spread", "MaxSpread", "MinSpread", "Recoil" }) do
+						local v = stats:FindFirstChild(key)
+						if v and (v:IsA("NumberValue") or v:IsA("IntValue")) then
+							v.Value = 0
+						end
+					end
+				end
+				if state.infAmmo then
+					local clip = stats:FindFirstChild("ClipSize")
+					if clip and clip:IsA("IntValue") then
+						local orig = clip:FindFirstChild("Original")
+						local maxVal = if orig and orig:IsA("IntValue") then orig.Value else 999
+						if clip.Value < maxVal then
+							clip.Value = maxVal
+						end
+					end
 				end
 			end
 		end
