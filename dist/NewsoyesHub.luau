@@ -1,7 +1,7 @@
 -- ============================================================
 --  Newsoyes Hub v3.12.0 (Bundled Single-File Release)
 --  Team: Newsoyes
---  Built: 2026-12-22 23:31:44
+--  Built: 2026-12-22 23:38:18
 --  DO NOT EDIT DIRECTLY -- edit core/ or games/ and run: python build.py
 -- ============================================================
 
@@ -10133,7 +10133,10 @@ function HoodRivals.Init(ctx: any)
 		if bestPart then
 			local screenPos = cam:WorldToViewportPoint(bestPart.Position)
 			local alpha = math.clamp((dt * 60) / math.max(state.aimSmooth, 1), 0, 1)
-			if typeof(mousemoverel) == "function" and UserInputService.MouseBehavior == Enum.MouseBehavior.LockCenter then
+			local char = LocalPlayer.Character
+			local head = char and char:FindFirstChild("Head") :: BasePart?
+			local isFirstPerson = head ~= nil and (cam.CFrame.Position - head.Position).Magnitude < 2.2
+			if not isFirstPerson and typeof(mousemoverel) == "function" and UserInputService.MouseBehavior == Enum.MouseBehavior.LockCenter then
 				local dx = (screenPos.X - mousePos.X) * alpha
 				local dy = (screenPos.Y - mousePos.Y) * alpha
 				pcall(mousemoverel, dx, dy)
