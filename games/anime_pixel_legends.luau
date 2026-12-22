@@ -12,10 +12,22 @@ local AnimePixelLegends = {}
 local function getDefaultState(universalDefaults: { [string]: any }): { [string]: any }
 	local s: { [string]: any } = {
 		autoReady = false,
+		autoBattle = false,
+		autoTarget = false,
 		autoSpecial = false,
 		autoGear = false,
+		autoRevive = false,
 		autoClaim = false,
 		autoRoll = false,
+		autoStory = false,
+		autoRush = false,
+		autoWorldBoss = false,
+		autoArena = false,
+		autoEvolve = false,
+		autoSkill = false,
+		autoBond = false,
+		autoGearUpgrade = false,
+		autoTavern = false,
 		battleSpeed = 2,
 	}
 	for k, v in pairs(universalDefaults) do
@@ -86,6 +98,36 @@ function AnimePixelLegends.Init(ctx: any)
 		Value = state.autoReady,
 		Callback = function(v: boolean)
 			state.autoReady = v
+			autoSave()
+		end,
+	})
+
+	FarmTab:Toggle({
+		Title = "Auto Battle Start",
+		Desc = "Automatically fires Battle remote",
+		Value = state.autoBattle,
+		Callback = function(v: boolean)
+			state.autoBattle = v
+			autoSave()
+		end,
+	})
+
+	FarmTab:Toggle({
+		Title = "Auto Target",
+		Desc = "Automatically fires Target remote",
+		Value = state.autoTarget,
+		Callback = function(v: boolean)
+			state.autoTarget = v
+			autoSave()
+		end,
+	})
+
+	FarmTab:Toggle({
+		Title = "Auto Revive",
+		Desc = "Automatically revives when downed",
+		Value = state.autoRevive,
+		Callback = function(v: boolean)
+			state.autoRevive = v
 			autoSave()
 		end,
 	})
@@ -169,6 +211,91 @@ function AnimePixelLegends.Init(ctx: any)
 		end,
 	})
 
+	GachaTab:Section({ Title = "Auto Modes" })
+
+	GachaTab:Toggle({
+		Title = "Auto Story",
+		Value = state.autoStory,
+		Callback = function(v: boolean)
+			state.autoStory = v
+			autoSave()
+		end,
+	})
+
+	GachaTab:Toggle({
+		Title = "Auto Rush",
+		Value = state.autoRush,
+		Callback = function(v: boolean)
+			state.autoRush = v
+			autoSave()
+		end,
+	})
+
+	GachaTab:Toggle({
+		Title = "Auto WorldBoss",
+		Value = state.autoWorldBoss,
+		Callback = function(v: boolean)
+			state.autoWorldBoss = v
+			autoSave()
+		end,
+	})
+
+	GachaTab:Toggle({
+		Title = "Auto Arena",
+		Value = state.autoArena,
+		Callback = function(v: boolean)
+			state.autoArena = v
+			autoSave()
+		end,
+	})
+
+	GachaTab:Section({ Title = "Auto Upgrades" })
+
+	GachaTab:Toggle({
+		Title = "Auto Evolve",
+		Value = state.autoEvolve,
+		Callback = function(v: boolean)
+			state.autoEvolve = v
+			autoSave()
+		end,
+	})
+
+	GachaTab:Toggle({
+		Title = "Auto Skill Upgrade",
+		Value = state.autoSkill,
+		Callback = function(v: boolean)
+			state.autoSkill = v
+			autoSave()
+		end,
+	})
+
+	GachaTab:Toggle({
+		Title = "Auto Bond",
+		Value = state.autoBond,
+		Callback = function(v: boolean)
+			state.autoBond = v
+			autoSave()
+		end,
+	})
+
+	GachaTab:Toggle({
+		Title = "Auto Gear Upgrade",
+		Value = state.autoGearUpgrade,
+		Callback = function(v: boolean)
+			state.autoGearUpgrade = v
+			autoSave()
+		end,
+	})
+
+	GachaTab:Toggle({
+		Title = "Auto Tavern",
+		Value = state.autoTavern,
+		Callback = function(v: boolean)
+			state.autoTavern = v
+			autoSave()
+		end,
+	})
+
 	GachaTab:Section({ Title = "Script Control" })
 
 	GachaTab:Button({
@@ -205,30 +332,47 @@ function AnimePixelLegends.Init(ctx: any)
 		end
 		lastTick = now
 
-		if state.autoReady then
-			local r = getRemote("Ready")
-			if r and r:IsA("RemoteEvent") then
-				pcall(function()
-					r:FireServer()
-				end)
+		local eventMap = {
+			{ flag = state.autoReady, name = "Ready" },
+			{ flag = state.autoBattle, name = "Battle" },
+			{ flag = state.autoTarget, name = "Target" },
+			{ flag = state.autoSpecial, name = "Special" },
+			{ flag = state.autoGear, name = "GearAbility" },
+		}
+		for _, item in ipairs(eventMap) do
+			if item.flag then
+				local r = getRemote(item.name)
+				if r and r:IsA("RemoteEvent") then
+					pcall(function()
+						r:FireServer()
+					end)
+				end
 			end
 		end
 
-		if state.autoSpecial then
-			local r = getRemote("Special")
-			if r and r:IsA("RemoteEvent") then
-				pcall(function()
-					r:FireServer()
-				end)
-			end
-		end
-
-		if state.autoGear then
-			local r = getRemote("GearAbility")
-			if r and r:IsA("RemoteEvent") then
-				pcall(function()
-					r:FireServer()
-				end)
+		local fnMap = {
+			{ flag = state.autoRevive, name = "Revive" },
+			{ flag = state.autoRoll, name = "Roll" },
+			{ flag = state.autoStory, name = "Story" },
+			{ flag = state.autoRush, name = "Rush" },
+			{ flag = state.autoWorldBoss, name = "WorldBoss" },
+			{ flag = state.autoArena, name = "Arena" },
+			{ flag = state.autoEvolve, name = "Evolve" },
+			{ flag = state.autoSkill, name = "Skill" },
+			{ flag = state.autoBond, name = "Bond" },
+			{ flag = state.autoGearUpgrade, name = "Gear" },
+			{ flag = state.autoTavern, name = "Tavern" },
+		}
+		for _, item in ipairs(fnMap) do
+			if item.flag then
+				local r = getRemote(item.name)
+				if r and r:IsA("RemoteFunction") then
+					task.spawn(function()
+						pcall(function()
+							r:InvokeServer()
+						end)
+					end)
+				end
 			end
 		end
 
@@ -242,17 +386,6 @@ function AnimePixelLegends.Init(ctx: any)
 						end)
 					end)
 				end
-			end
-		end
-
-		if state.autoRoll then
-			local r = getRemote("Roll")
-			if r and r:IsA("RemoteFunction") then
-				task.spawn(function()
-					pcall(function()
-						r:InvokeServer()
-					end)
-				end)
 			end
 		end
 	end)
