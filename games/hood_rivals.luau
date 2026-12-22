@@ -17,7 +17,14 @@ local HoodRivals = {}
 local AIM_PARTS = { "HeadHitbox", "Head", "UpperTorso", "HumanoidRootPart" }
 local AIM_MODES = { "Hold Right Mouse", "Always On", "While Firing" }
 local HITBOX_PARTS = { "HeadHitbox", "Head", "HumanoidRootPart" }
-local QUEUE_MODES = { "1v1", "Ranked 1v1", "2v2", "3v1", "3v3" }
+local QUEUE_MODES = { "1v1", "Ranked 1v1", "2v2", "3v3", "Royale" }
+
+local function parseQueueArgs(mode: string): (string, string)
+	if mode == "Ranked 1v1" then
+		return "1v1", "Ranked"
+	end
+	return mode, "Casual"
+end
 
 local WEAPON_TIERS: { [string]: number } = {
 	Raygun = 100,
@@ -591,9 +598,10 @@ function HoodRivals.Init(ctx: any)
 			local mm = ReplicatedStorage:FindFirstChild("MatchmakingRemotes")
 			local join = mm and mm:FindFirstChild("JoinQueue")
 			if join and join:IsA("RemoteFunction") then
+				local gm, qt = parseQueueArgs(state.queueMode)
 				task.spawn(function()
 					pcall(function()
-						join:InvokeServer(state.queueMode)
+						join:InvokeServer(gm, qt)
 					end)
 				end)
 			end
@@ -992,9 +1000,10 @@ function HoodRivals.Init(ctx: any)
 			local mm = ReplicatedStorage:FindFirstChild("MatchmakingRemotes")
 			local join = mm and mm:FindFirstChild("JoinQueue")
 			if join and join:IsA("RemoteFunction") then
+				local gm, qt = parseQueueArgs(state.queueMode)
 				task.spawn(function()
 					pcall(function()
-						join:InvokeServer(state.queueMode)
+						join:InvokeServer(gm, qt)
 					end)
 				end)
 			end
