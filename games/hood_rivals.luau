@@ -63,6 +63,8 @@ local function getDefaultState(universalDefaults: { [string]: any }): { [string]
 		queueMode = "1v1",
 		autoQueue = false,
 		autoRespawn = false,
+		autoCollect = false,
+		autoOpenCases = false,
 	}
 	for k, v in pairs(universalDefaults) do
 		s[k] = v
@@ -656,6 +658,26 @@ function HoodRivals.Init(ctx: any)
 		end,
 	})
 
+	UtilityTab:Toggle({
+		Title = "Auto Collect Drops / Items",
+		Desc = "Auto-collects nearby dropped tools, ammo & prompts",
+		Value = state.autoCollect,
+		Callback = function(v: boolean)
+			state.autoCollect = v
+			autoSave()
+		end,
+	})
+
+	UtilityTab:Toggle({
+		Title = "Auto Open Crates / Cases",
+		Desc = "Automatically opens owned cases in Lobby",
+		Value = state.autoOpenCases,
+		Callback = function(v: boolean)
+			state.autoOpenCases = v
+			autoSave()
+		end,
+	})
+
 	UtilityTab:Section({ Title = "Script Control" })
 
 	UtilityTab:Button({
@@ -914,6 +936,44 @@ function HoodRivals.Init(ctx: any)
 						join:InvokeServer(state.queueMode)
 					end)
 				end)
+			end
+		end
+
+		-- Auto Collect Drops / Items & Auto Open Cases (throttled 1s)
+		if (state.autoCollect or state.autoOpenCases) and (os.clock() - lastReloadTick) > 1.0 then
+			lastReloadTick = os.clock()
+			if state.autoCollect then
+				local char = LocalPlayer.Character
+				local hrp = char and char:FindFirstChild("HumanoidRootPart") :: BasePart?
+				if hrp then
+					for _, obj in ipairs(Workspace:GetDescendants()) do
+						if obj:IsA("Tool") and obj:FindFirstChild("Handle") and not obj:FindFirstAncestorOfClass("Model") then
+							local handle = obj:FindFirstChild("Handle")
+							if handle and handle:IsA("BasePart") and typeof(firetouchinterest) == "function" then
+								pcall(firetouchinterest, hrp, handle, 0)
+								pcall(firetouchinterest, hrp, handle, 1)
+							end
+						elseif obj:IsA("ProximityPrompt") and obj.Enabled and obj.Name ~= "SeatPrompt" then
+							local parentPart = obj.Parent
+							if parentPart and parentPart:IsA("BasePart") and (parentPart.Position - hrp.Position).Magnitude <= 35 then
+								if typeof(fireproximityprompt) == "function" then
+									pcall(fireproximityprompt, obj)
+								end
+							end
+						end
+					end
+				end
+			end
+			if state.autoOpenCases then
+				local dr = ReplicatedStorage:FindFirstChild("DataRemotes")
+				local invAction = dr and dr:FindFirstChild("InventoryAction")
+				if invAction and invAction:IsA("RemoteFunction") then
+					task.spawn(function()
+						pcall(function()
+							invAction:InvokeServer("OpenCase")
+						end)
+					end)
+				end
 			end
 		end
 
