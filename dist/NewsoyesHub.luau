@@ -1,7 +1,7 @@
 -- ============================================================
 --  Newsoyes Hub v3.12.0 (Bundled Single-File Release)
 --  Team: Newsoyes
---  Built: 2026-12-22 22:47:34
+--  Built: 2026-12-22 22:57:25
 --  DO NOT EDIT DIRECTLY -- edit core/ or games/ and run: python build.py
 -- ============================================================
 
@@ -9965,6 +9965,74 @@ function HoodRivals.Init(ctx: any)
 		return nil
 	end
 
+	maid:BindRenderStep("HoodRivalsAimbot", Enum.RenderPriority.Camera.Value + 10, function(dt: number)
+		if not state.aimbot then
+			return
+		end
+		local cam = Workspace.CurrentCamera
+		if not cam then
+			return
+		end
+
+		local active = false
+		if state.aimMode == "Always On" then
+			active = true
+		elseif state.aimMode == "Hold Right Mouse" then
+			active = UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton2)
+		elseif state.aimMode == "While Firing" then
+			active = UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton1)
+		end
+
+		if not active then
+			return
+		end
+
+		local mousePos = UserInputService:GetMouseLocation()
+		local bestPart: BasePart? = nil
+		local bestDist = state.aimFov
+		local candidates: { Model } = {}
+
+		for _, plr in ipairs(Players:GetPlayers()) do
+			if isEnemyPlayer(plr, state.teamCheck) and isAliveCharacter(plr.Character) then
+				table.insert(candidates, plr.Character :: Model)
+			end
+		end
+
+		if state.targetNpcs then
+			local gr = Workspace:FindFirstChild("GunRange")
+			local npcs = gr and gr:FindFirstChild("Npcs")
+			if npcs then
+				for _, npc in ipairs(npcs:GetChildren()) do
+					if npc:IsA("Model") and isAliveCharacter(npc) then
+						table.insert(candidates, npc)
+					end
+				end
+			end
+		end
+
+		for _, char in ipairs(candidates) do
+			local part = getTargetPart(char, state.aimPart)
+			if part then
+				local screenPos, onScreen = cam:WorldToViewportPoint(part.Position)
+				if onScreen then
+					local dist2D = (Vector2.new(screenPos.X, screenPos.Y) - mousePos).Magnitude
+					if dist2D < bestDist then
+						if not state.wallCheck or hasLineOfSight(cam.CFrame.Position, part, char) then
+							bestDist = dist2D
+							bestPart = part
+						end
+					end
+				end
+			end
+		end
+
+		if bestPart then
+			local targetCF = CFrame.lookAt(cam.CFrame.Position, bestPart.Position)
+			local alpha = math.clamp((dt * 60) / math.max(state.aimSmooth, 1), 0, 1)
+			cam.CFrame = cam.CFrame:Lerp(targetCF, alpha)
+		end
+	end)
+
 	local weaponModule = ReplicatedStorage:FindFirstChild("Weapon_Module")
 	local gunRemotes = ReplicatedStorage:FindFirstChild("GunRemotes")
 	local reloadRemote = gunRemotes and gunRemotes:FindFirstChild("Reload")
@@ -10102,63 +10170,7 @@ function HoodRivals.Init(ctx: any)
 			end
 		end
 
-		-- Aimbot
-		if state.aimbot then
-			local active = false
-			if state.aimMode == "Always On" then
-				active = true
-			elseif state.aimMode == "Hold Right Mouse" then
-				active = UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton2)
-			elseif state.aimMode == "While Firing" then
-				active = UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton1)
-			end
-
-			if active then
-				local bestPart: BasePart? = nil
-				local bestDist = state.aimFov
-				local candidates: { Model } = {}
-
-				for _, plr in ipairs(Players:GetPlayers()) do
-					if isEnemyPlayer(plr, state.teamCheck) and isAliveCharacter(plr.Character) then
-						table.insert(candidates, plr.Character :: Model)
-					end
-				end
-
-				if state.targetNpcs then
-					local gr = Workspace:FindFirstChild("GunRange")
-					local npcs = gr and gr:FindFirstChild("Npcs")
-					if npcs then
-						for _, npc in ipairs(npcs:GetChildren()) do
-							if npc:IsA("Model") and isAliveCharacter(npc) then
-								table.insert(candidates, npc)
-							end
-						end
-					end
-				end
-
-				for _, char in ipairs(candidates) do
-					local part = getTargetPart(char, state.aimPart)
-					if part then
-						local screenPos, onScreen = cam:WorldToViewportPoint(part.Position)
-						if onScreen then
-							local dist2D = (Vector2.new(screenPos.X, screenPos.Y) - mousePos).Magnitude
-							if dist2D < bestDist then
-								if not state.wallCheck or hasLineOfSight(cam.CFrame.Position, part, char) then
-									bestDist = dist2D
-									bestPart = part
-								end
-							end
-						end
-					end
-				end
-
-				if bestPart then
-					local targetCF = CFrame.lookAt(cam.CFrame.Position, bestPart.Position)
-					local alpha = math.clamp((dt * 60) / math.max(state.aimSmooth, 1), 0, 1)
-					cam.CFrame = cam.CFrame:Lerp(targetCF, alpha)
-				end
-			end
-		end
+		-- Aimbot handled in BindRenderStep (Camera + 10)
 
 		-- Hitbox Expander
 		if state.hitboxExpand then
