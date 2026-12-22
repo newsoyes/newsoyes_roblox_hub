@@ -1,7 +1,7 @@
 -- ============================================================
 --  Newsoyes Hub v3.12.0 (Bundled Single-File Release)
 --  Team: Newsoyes
---  Built: 2026-12-22 23:00:33
+--  Built: 2026-12-22 23:03:11
 --  DO NOT EDIT DIRECTLY -- edit core/ or games/ and run: python build.py
 -- ============================================================
 
@@ -9210,6 +9210,59 @@ local AIM_MODES = { "Hold Right Mouse", "Always On", "While Firing" }
 local HITBOX_PARTS = { "HeadHitbox", "Head", "HumanoidRootPart" }
 local QUEUE_MODES = { "1v1", "2v2", "3v1", "3v3" }
 
+local WEAPON_TIERS: { [string]: number } = {
+	Raygun = 100,
+	RPG = 95,
+	M249SAW = 90,
+	[".50Caliber"] = 88,
+	R700 = 85,
+	["AR-DRUM"] = 82,
+	ASVALD = 80,
+	ASVAL = 78,
+	[".300BLKRifle"] = 75,
+	AK74U = 72,
+	AR15Binary = 70,
+	ARP = 68,
+	["223Rifle"] = 65,
+	Deagle = 60,
+	FNEXT = 55,
+	Roni = 52,
+	PumpShotgun = 50,
+	Sawedoff = 48,
+	Magnum = 45,
+	Glock20Auto = 42,
+	BabyARP = 40,
+	P320 = 35,
+	Glock = 30,
+	Killtec = 25,
+	Medkit = 20,
+}
+
+local function getWeaponTier(name: string): number
+	return WEAPON_TIERS[name] or 10
+end
+
+local function getBestOwnedWeaponTier(): number
+	local best = 0
+	local lp = LocalPlayer
+	if lp.Character then
+		for _, c in ipairs(lp.Character:GetChildren()) do
+			if c:IsA("Tool") then
+				best = math.max(best, getWeaponTier(c.Name))
+			end
+		end
+	end
+	local bp = lp:FindFirstChild("Backpack")
+	if bp then
+		for _, c in ipairs(bp:GetChildren()) do
+			if c:IsA("Tool") then
+				best = math.max(best, getWeaponTier(c.Name))
+			end
+		end
+	end
+	return best
+end
+
 local function getDefaultState(universalDefaults: { [string]: any }): { [string]: any }
 	local s: { [string]: any } = {
 		-- Combat
@@ -10021,6 +10074,11 @@ function HoodRivals.Init(ctx: any)
 		end
 
 		if state.targetNpcs then
+			for _, obj in ipairs(Workspace:GetChildren()) do
+				if obj:IsA("Model") and obj ~= LocalPlayer.Character and not Players:GetPlayerFromCharacter(obj) and isAliveCharacter(obj) then
+					table.insert(candidates, obj)
+				end
+			end
 			local gr = Workspace:FindFirstChild("GunRange")
 			local npcs = gr and gr:FindFirstChild("Npcs")
 			if npcs then
@@ -10137,12 +10195,15 @@ function HoodRivals.Init(ctx: any)
 				local char = LocalPlayer.Character
 				local hrp = char and char:FindFirstChild("HumanoidRootPart") :: BasePart?
 				if hrp then
+					local bestTier = getBestOwnedWeaponTier()
 					for _, obj in ipairs(Workspace:GetDescendants()) do
 						if obj:IsA("Tool") and obj:FindFirstChild("Handle") and not obj:FindFirstAncestorOfClass("Model") then
-							local handle = obj:FindFirstChild("Handle")
-							if handle and handle:IsA("BasePart") and typeof(firetouchinterest) == "function" then
-								pcall(firetouchinterest, hrp, handle, 0)
-								pcall(firetouchinterest, hrp, handle, 1)
+							if getWeaponTier(obj.Name) > bestTier then
+								local handle = obj:FindFirstChild("Handle")
+								if handle and handle:IsA("BasePart") and typeof(firetouchinterest) == "function" then
+									pcall(firetouchinterest, hrp, handle, 0)
+									pcall(firetouchinterest, hrp, handle, 1)
+								end
 							end
 						elseif obj:IsA("ProximityPrompt") and obj.Enabled and obj.Name ~= "SeatPrompt" then
 							local parentPart = obj.Parent
