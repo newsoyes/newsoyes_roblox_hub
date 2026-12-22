@@ -2,7 +2,7 @@
   "name": "Newsoyes Hub",
   "team": "Team Newsoyes",
   "version": "3.12.0",
-  "builtAt": "2026-12-23 00:15:39",
+  "builtAt": "2026-12-23 00:24:22",
   "bundle": "dist/NewsoyesHub.luau",
   "coreModules": [
     "core/maid.luau",

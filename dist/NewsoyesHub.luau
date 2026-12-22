@@ -1,7 +1,7 @@
 -- ============================================================
 --  Newsoyes Hub v3.12.0 (Bundled Single-File Release)
 --  Team: Newsoyes
---  Built: 2026-12-23 00:15:39
+--  Built: 2026-12-23 00:24:22
 --  DO NOT EDIT DIRECTLY -- edit core/ or games/ and run: python build.py
 -- ============================================================
 
@@ -3804,6 +3804,10 @@ local function getDefaultState(universalDefaults: { [string]: any }): { [string]
 		autoBond = false,
 		autoGearUpgrade = false,
 		autoTavern = false,
+		smartUpgrade = false,
+		autoOpenBanners = false,
+		bannerChoice = "All",
+		autoClaimAll = false,
 		battleSpeed = 2,
 	}
 	for k, v in pairs(universalDefaults) do
@@ -4095,6 +4099,48 @@ function AnimePixelLegends.Init(ctx: any)
 		end,
 	})
 
+	GachaTab:Section({ Title = "Smart Systems" })
+
+	GachaTab:Toggle({
+		Title = "Auto Smart Upgrade (All)",
+		Desc = "Safely cycles Evolve, Skill, Bond, Gear without blocking",
+		Value = state.smartUpgrade,
+		Callback = function(v: boolean)
+			state.smartUpgrade = v
+			autoSave()
+		end,
+	})
+
+	GachaTab:Dropdown({
+		Title = "Banner / Case Target",
+		Values = { "All", "Roll", "PixelmasCrystal", "Tavern" },
+		Value = state.bannerChoice,
+		Callback = function(v: string)
+			state.bannerChoice = v
+			autoSave()
+		end,
+	})
+
+	GachaTab:Toggle({
+		Title = "Auto Open Banners / Cases",
+		Desc = "Opens selected banners/cases automatically",
+		Value = state.autoOpenBanners,
+		Callback = function(v: boolean)
+			state.autoOpenBanners = v
+			autoSave()
+		end,
+	})
+
+	GachaTab:Toggle({
+		Title = "Auto Claim All (Events & Rewards)",
+		Desc = "Claims Claim, PixelmasClaim, and GiveReward",
+		Value = state.autoClaimAll,
+		Callback = function(v: boolean)
+			state.autoClaimAll = v
+			autoSave()
+		end,
+	})
+
 	GachaTab:Section({ Title = "Script Control" })
 
 	GachaTab:Button({
@@ -4177,8 +4223,45 @@ function AnimePixelLegends.Init(ctx: any)
 			end
 		end
 
-		if op or state.autoClaim then
+		if op or state.autoClaim or state.autoClaimAll then
 			for _, name in ipairs({ "Claim", "PixelmasClaim" }) do
+				local r = getRemote(name)
+				if r and r:IsA("RemoteFunction") then
+					task.spawn(function()
+						pcall(function()
+							r:InvokeServer()
+						end)
+					end)
+				end
+			end
+			if state.autoClaimAll then
+				local gr = getRemote("GiveReward")
+				if gr and gr:IsA("RemoteEvent") then
+					pcall(function()
+						gr:FireServer()
+					end)
+				end
+			end
+		end
+
+		if state.smartUpgrade then
+			for _, name in ipairs({ "Evolve", "Skill", "Bond", "Gear" }) do
+				local r = getRemote(name)
+				if r and r:IsA("RemoteFunction") then
+					task.spawn(function()
+						pcall(function()
+							r:InvokeServer()
+						end)
+					end)
+				end
+			end
+		end
+
+		if state.autoOpenBanners then
+			local targets = if state.bannerChoice == "All"
+				then { "Roll", "PixelmasCrystal", "Tavern" }
+				else { state.bannerChoice }
+			for _, name in ipairs(targets) do
 				local r = getRemote(name)
 				if r and r:IsA("RemoteFunction") then
 					task.spawn(function()
