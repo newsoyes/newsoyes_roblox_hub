@@ -1,7 +1,7 @@
 -- ============================================================
 --  Newsoyes Hub v3.12.0 (Bundled Single-File Release)
 --  Team: Newsoyes
---  Built: 2026-12-23 00:04:20
+--  Built: 2026-12-23 00:15:39
 --  DO NOT EDIT DIRECTLY -- edit core/ or games/ and run: python build.py
 -- ============================================================
 
@@ -3786,6 +3786,8 @@ local AnimePixelLegends = {}
 local function getDefaultState(universalDefaults: { [string]: any }): { [string]: any }
 	local s: { [string]: any } = {
 		autoReady = false,
+		opAutoMode = false,
+		fastLoop = false,
 		autoBattle = false,
 		autoTarget = false,
 		autoSpecial = false,
@@ -3864,6 +3866,29 @@ function AnimePixelLegends.Init(ctx: any)
 	--  Battle & Farm Tab
 	-- ============================================================
 	local FarmTab = Window:Tab({ Title = "Battle & Farm", Icon = "swords" })
+	FarmTab:Section({ Title = "OP Auto Mode & Speed" })
+
+	FarmTab:Toggle({
+		Title = "OP Auto-All (โหมดออโต้โหดๆ)",
+		Desc = "Auto Ready, Battle, Target, Special, Gear, Revive & Claim (0.15s)",
+		Value = state.opAutoMode,
+		Callback = function(v: boolean)
+			state.opAutoMode = v
+			state.fastLoop = v
+			autoSave()
+		end,
+	})
+
+	FarmTab:Button({
+		Title = "Boost Game FPS (240 FPS)",
+		Desc = "Unlocks FPS cap for faster animations & ticks",
+		Callback = function()
+			if typeof(setfpscap) == "function" then
+				pcall(setfpscap, 240)
+			end
+		end,
+	})
+
 	FarmTab:Section({ Title = "Auto Combat" })
 
 	FarmTab:Toggle({
@@ -4101,17 +4126,19 @@ function AnimePixelLegends.Init(ctx: any)
 	local lastTick = 0
 	maid:Connect(RunService.Heartbeat, function()
 		local now = os.clock()
-		if (now - lastTick) < 1.0 then
+		local interval = if (state.opAutoMode or state.fastLoop) then 0.15 else 1.0
+		if (now - lastTick) < interval then
 			return
 		end
 		lastTick = now
 
+		local op = state.opAutoMode
 		local eventMap = {
-			{ flag = state.autoReady, name = "Ready" },
-			{ flag = state.autoBattle, name = "Battle" },
-			{ flag = state.autoTarget, name = "Target" },
-			{ flag = state.autoSpecial, name = "Special" },
-			{ flag = state.autoGear, name = "GearAbility" },
+			{ flag = op or state.autoReady, name = "Ready" },
+			{ flag = op or state.autoBattle, name = "Battle" },
+			{ flag = op or state.autoTarget, name = "Target" },
+			{ flag = op or state.autoSpecial, name = "Special" },
+			{ flag = op or state.autoGear, name = "GearAbility" },
 		}
 		for _, item in ipairs(eventMap) do
 			if item.flag then
@@ -4125,7 +4152,7 @@ function AnimePixelLegends.Init(ctx: any)
 		end
 
 		local fnMap = {
-			{ flag = state.autoRevive, name = "Revive" },
+			{ flag = op or state.autoRevive, name = "Revive" },
 			{ flag = state.autoRoll, name = "Roll" },
 			{ flag = state.autoStory, name = "Story" },
 			{ flag = state.autoRush, name = "Rush" },
@@ -4150,7 +4177,7 @@ function AnimePixelLegends.Init(ctx: any)
 			end
 		end
 
-		if state.autoClaim then
+		if op or state.autoClaim then
 			for _, name in ipairs({ "Claim", "PixelmasClaim" }) do
 				local r = getRemote(name)
 				if r and r:IsA("RemoteFunction") then
